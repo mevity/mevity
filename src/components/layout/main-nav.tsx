@@ -20,11 +20,10 @@ import {
   Compass,
   UserCheck,
   ShieldCheck,
+  Settings,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
-import { Button } from '@/components/ui/button';
-import Image from 'next/image';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
@@ -33,6 +32,7 @@ const navItems = [
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
   { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
+  { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function MainNav() {
@@ -51,7 +51,7 @@ export default function MainNav() {
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-background" />
+          <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-card" />
         </div>
       </SidebarHeader>
       <SidebarContent>
