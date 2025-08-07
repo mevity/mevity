@@ -1,11 +1,11 @@
 
 'use client';
 
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { useEffect, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const modalitiesData = [
-  {
+    {
     category: 'Holistic & Alternative Medicine',
     items: [
       'Ayurvedic Practitioners',
@@ -119,20 +119,27 @@ const createSlug = (text: string) => {
 export default function ModalityList() {
     const sections = useMemo(() => modalitiesData.map(m => ({ heading: m.category, items: m.items })), []);
 
-    const balanceModalities = useCallback(() => {
-        const grid = document.getElementById('modalitiesGrid');
-        const bin = document.getElementById('measureBin');
-        if (!grid || !bin) return;
+    const balanceModalities = useCallback(async (sections, {
+        maxShortfallLines = 3,
+        lineHeightPx = 24,
+        rootId = 'modalitiesRoot',
+        gridId = 'modalitiesGrid',
+        measureId = 'measureBin'
+    } = {}) => {
+        const root = document.getElementById(rootId);
+        const grid = document.getElementById(gridId);
+        const bin = document.getElementById(measureId);
+        if (!root || !grid || !bin) return;
 
         const getColumnCount = () => {
             if (window.innerWidth <= 640) return 1;
             if (window.innerWidth <= 1024) return 2;
             return 3;
         };
-        const numCols = getColumnCount();
+        const cols = getColumnCount();
 
-        const htmlForSection = (s: { heading: string; items: string[] }) => {
-            return `
+        if (cols === 1) {
+            const sectionHTML = (s: { heading: string, items: string[]}) => `
                 <div class="section mb-6 break-inside-avoid">
                     <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
                     <ul class="space-y-0">
@@ -144,43 +151,89 @@ export default function ModalityList() {
                             </li>`).join('')}
                     </ul>
                 </div>`;
-        };
+            grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
+            return;
+        }
 
-        const measureHeightsOffscreen = (sections: any[], measureBin: HTMLElement) => {
-            measureBin.innerHTML = sections.map(htmlForSection).join('');
-            const nodes = Array.from(measureBin.children) as HTMLElement[];
-            return nodes.map((el, i) => ({
-                index: i,
-                heightPx: el.getBoundingClientRect().height,
-                html: el.outerHTML
-            }));
-        };
+        const gridRect = grid.getBoundingClientRect();
+        const styles = getComputedStyle(grid);
+        const gap = parseFloat(styles.columnGap || styles.gap || '32') || 32;
+        const colWidth = (gridRect.width - gap * (cols - 1)) / cols;
 
-        const packColumns = (blocks: any[], columnCount: number) => {
-             if (columnCount === 1) {
-                return [blocks];
-            }
-            const columns = Array.from({ length: columnCount }, (): any[] => []);
-            const columnHeights = Array(columnCount).fill(0);
+        bin.style.width = `${colWidth}px`;
+        if (styles.font) bin.style.font = styles.font;
+        bin.style.lineHeight = styles.lineHeight;
 
-            blocks.forEach(block => {
-                const minHeightIndex = columnHeights.indexOf(Math.min(...columnHeights));
-                columns[minHeightIndex].push(block);
-                columnHeights[minHeightIndex] += block.heightPx;
-            });
-            return columns;
-        };
+        if (document.fonts && document.fonts.status !== 'loaded') {
+            try { await document.fonts.ready; } catch {}
+        }
 
-        const renderColumns = (grid: HTMLElement, packed: any[][]) => {
-            const colHtml = (col: any[]) => `<div class="modality-col">${col.map(b => b.html).join('')}</div>`;
-            grid.innerHTML = packed.map(colHtml).join('');
-        };
+        const sectionHTML = (s: { heading: string, items: string[]}) => `
+            <div class="section mb-6 break-inside-avoid">
+                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
+                <ul class="space-y-0">
+                    ${(s.items || []).map(i => `
+                        <li class="border-b border-border">
+                            <a href="/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                ${i}
+                            </a>
+                        </li>`).join('')}
+                </ul>
+            </div>`;
+
+        bin.innerHTML = sections.map(sectionHTML).join('');
+        const nodes = Array.from(bin.children) as HTMLElement[];
+        const blocks = nodes.map((el, i) => ({
+            idx: i,
+            height: el.getBoundingClientRect().height,
+            html: el.outerHTML
+        }));
+
+        if (!blocks.length) return;
+
+        const total = blocks.reduce((a, b) => a + b.height, 0);
+        const target = Math.ceil(total / cols);
+        const columns: { height: number; blocks: typeof blocks }[] = Array.from({ length: cols }, () => ({ height: 0, blocks: [] }));
         
-        const blocks = measureHeightsOffscreen(sections, bin);
-        const packed = packColumns(blocks, numCols);
-        renderColumns(grid, packed);
+        for (const b of blocks.sort((a,b)=>b.height - a.height)) {
+            const lightestCol = columns.reduce((lightest, current) => current.height < lightest.height ? current : lightest, columns[0]);
+            lightestCol.blocks.push(b);
+            lightestCol.height += b.height;
+        }
 
-    }, [sections]);
+        if (cols === 3) {
+            const sum = (arr: typeof blocks) => arr.reduce((a,b)=>a+b.height,0);
+            const maxShortfallPx = maxShortfallLines * lineHeightPx;
+
+            let c1 = columns[0].blocks;
+            let c2 = columns[1].blocks;
+            let c3 = columns[2].blocks;
+
+            let safety = 50;
+            while (safety-- > 0) {
+                let h1 = sum(c1);
+                let h2 = sum(c2);
+                let h3 = sum(c3);
+                const taller = h1 >= h2 ? {arr:c1, h:h1} : {arr:c2, h:h2};
+                const shortfall = taller.h - h3;
+                if (shortfall <= maxShortfallPx) break;
+
+                if (!taller.arr.length) break;
+                const smallest = [...taller.arr].sort((a,b)=>a.height - b.height)[0];
+                if (!smallest || h3 + smallest.height >= taller.h) break;
+
+                taller.arr.splice(taller.arr.indexOf(smallest), 1);
+                c3.unshift(smallest);
+            }
+             grid.innerHTML = [c1, c2, c3]
+            .map(col => `<div class="modality-col">${col.map(b=>b.html).join('')}</div>`)
+            .join('');
+        } else {
+             grid.innerHTML = columns
+            .map(col => `<div class="modality-col">${col.blocks.map(b=>b.html).join('')}</div>`)
+            .join('');
+        }
+    }, []);
 
     useEffect(() => {
         const debounce = (func: Function, delay: number) => {
@@ -191,18 +244,18 @@ export default function ModalityList() {
             };
         };
 
-        const handleResize = debounce(balanceModalities, 150);
+        const handleResize = debounce(() => balanceModalities(sections), 150);
 
-        balanceModalities();
+        balanceModalities(sections);
         window.addEventListener('resize', handleResize);
         if (document.fonts) {
-            document.fonts.ready.then(balanceModalities);
+            document.fonts.ready.then(() => balanceModalities(sections));
         }
 
         return () => {
             window.removeEventListener('resize', handleResize);
         };
-    }, [balanceModalities]);
+    }, [sections, balanceModalities]);
 
 
     return (
@@ -229,7 +282,7 @@ export default function ModalityList() {
                     <div id="modalitiesGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
                         {/* Content is injected by JS */}
                     </div>
-                    <div id="measureBin" className="absolute -left-[9999px] top-0 invisible pointer-events-none w-[350px] md:w-[450px] lg:w-[300px]" aria-hidden="true">
+                    <div id="measureBin" className="absolute -left-[9999px] top-0 invisible pointer-events-none" aria-hidden="true">
                         {/* Offscreen measurement occurs here */}
                     </div>
                 </section>
