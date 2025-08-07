@@ -40,13 +40,13 @@ export default function MainNav() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between px-2 pt-2">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-xl font-bold">Mevity</span>
             </Link>
           <ThemeToggle />
         </div>
-         <div className="relative">
+         <div className="relative p-2 pt-0">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <SidebarInput placeholder="Search" className="h-10 rounded-full pl-10 bg-white dark:bg-card" />
         </div>
