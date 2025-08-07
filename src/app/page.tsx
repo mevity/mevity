@@ -112,7 +112,7 @@ export default function LandingPage() {
                                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                                 <Input
                                                     placeholder="Search by practitioner, health topic, or modality..."
-                                                    className="pl-10 h-12 text-base bg-white"
+                                                    className="pl-10 h-12 text-base"
                                                 />
                                             </div>
                                         </div>
