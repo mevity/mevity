@@ -3,22 +3,43 @@
 
 import { posts } from '@/lib/mock-data';
 import PostCard from '@/components/post-card';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 export default function TrendingPosts() {
-  // Using more posts to demonstrate scrolling
-  const trending = [...posts, ...posts]; 
+  const trending = [...posts, ...posts, ...posts];
 
   return (
     <section>
-      <h2 className="text-2xl font-bold mb-4 font-headline">Trending Posts</h2>
-      <ScrollArea className="h-[700px] w-full pr-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          {trending.map((post, index) => (
-            <PostCard key={`${post.id}-${index}`} post={post} />
-          ))}
+      <div className="flex justify-between items-center mb-4">
+        <h2 className="text-2xl font-bold font-headline">Trending Posts</h2>
+        <div className="hidden md:flex gap-2">
+            <CarouselPrevious />
+            <CarouselNext />
         </div>
-      </ScrollArea>
+      </div>
+      <Carousel
+        opts={{
+          align: 'start',
+          loop: true,
+        }}
+        className="w-full"
+      >
+        <CarouselContent className="-ml-4">
+          {trending.map((post, index) => (
+            <CarouselItem key={`${post.id}-${index}`} className="pl-4 md:basis-1/2 lg:basis-1/3">
+              <div className="p-1">
+                <PostCard post={post} />
+              </div>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
     </section>
   );
 }
