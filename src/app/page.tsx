@@ -8,6 +8,7 @@ import { ArrowRight, Filter, MapPin, Search, LocateFixed, User, ChevronDown } fr
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import PractitionerSection from '@/components/practitioner-section';
 
 
 function LandingHeader() {
@@ -55,14 +56,13 @@ function LandingHeader() {
 export default function LandingPage() {
     return (
         <div className="bg-[#F2F8F1]">
-            <div className="relative">
+             <div className="relative">
                 <div className="absolute inset-0">
                     <Image
                         src="https://i.ibb.co/3kCbcC9/image.png"
                         alt="Woman smiling"
-                        layout="fill"
-                        objectFit="cover"
-                        className="z-0"
+                        fill
+                        className="object-cover"
                         data-ai-hint="woman smiling"
                     />
                     <div className="absolute inset-0 bg-black/30 z-0"></div>
@@ -128,6 +128,7 @@ export default function LandingPage() {
                     </main>
                 </div>
             </div>
+            <PractitionerSection />
         </div>
     );
 }
