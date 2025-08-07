@@ -65,7 +65,7 @@ export default function WriteReviewDialog({ practitioner, isOpen, onOpenChange }
             Share your experience to help others in the community.
           </DialogDescription>
         </DialogHeader>
-        <div className="p-6 bg-muted/30">
+        <div className="p-6">
             <div className="space-y-6">
                 <div className="space-y-2">
                     <Label>Your Rating</Label>
@@ -92,7 +92,7 @@ export default function WriteReviewDialog({ practitioner, isOpen, onOpenChange }
                     placeholder={`What did you like or dislike about your experience with ${practitioner.name}?`}
                     value={reviewText}
                     onChange={(e) => setReviewText(e.target.value)}
-                    className="min-h-32 bg-white dark:bg-neutral-900"
+                    className="min-h-32 bg-muted/30 dark:bg-neutral-900"
                     />
                 </div>
             </div>
