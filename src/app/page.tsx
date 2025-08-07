@@ -20,9 +20,9 @@ function LandingHeader() {
                         </Link>
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
-                        <Link href="/practitioners" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Find Practitioners</Link>
-                        <Link href="/groups" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Community</Link>
-                        <Link href="#" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Wellness Hub</Link>
+                        <Link href="/practitioners" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors font-semibold">Find Practitioners</Link>
+                        <Link href="/groups" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors font-semibold">Community</Link>
+                        <Link href="#" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors font-semibold">Wellness Hub</Link>
                     </nav>
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
