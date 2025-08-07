@@ -8,7 +8,6 @@ import { ArrowRight, Filter, Search, User, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import { useSearch } from '@/contexts/SearchContext';
 import { useRouter } from 'next/navigation';
 
 function LandingHeader() {
@@ -54,10 +53,11 @@ function LandingHeader() {
 }
 
 export default function LandingPage() {
-    const { searchQuery, setSearchQuery } = useSearch();
     const router = useRouter();
 
     const handleSearch = () => {
+        // This is a placeholder for search functionality.
+        // For now, it will just navigate to the practitioners page.
         router.push('/practitioners');
     };
 
@@ -104,10 +104,8 @@ export default function LandingPage() {
                                             <div className="relative flex-grow">
                                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                                 <Input
-                                                    placeholder="Search by specialty, name, or location..."
+                                                    placeholder="Search by practitioner, health topic, or modality..."
                                                     className="pl-10 h-12 text-base"
-                                                    value={searchQuery}
-                                                    onChange={(e) => setSearchQuery(e.target.value)}
                                                 />
                                             </div>
                                         </div>
