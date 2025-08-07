@@ -31,30 +31,33 @@ function AustraliaFlag() {
 function LandingHeader() {
     return (
         <header className="absolute top-0 left-0 right-0 z-10 text-white">
-            <div className="container mx-auto flex justify-between items-center p-4">
-                <div className="flex items-center gap-6">
-                    <Link href="/" className="text-2xl font-bold">
-                        mevity
-                    </Link>
-                    <div className="hidden md:flex items-center gap-2">
-                        <AustraliaFlag />
-                        <span>Australia</span>
-                        <ChevronDown className="h-4 w-4" />
+            <div className="container mx-auto p-4">
+                <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-6">
+                        <Link href="/" className="text-2xl font-bold">
+                            mevity
+                        </Link>
+                        <div className="hidden md:flex items-center gap-2">
+                            <AustraliaFlag />
+                            <span>Australia</span>
+                            <ChevronDown className="h-4 w-4" />
+                        </div>
+                    </div>
+                    <nav className="hidden md:flex items-center gap-6 text-sm">
+                        <Link href="/practitioners" className="hover:underline">Find Practitioners</Link>
+                        <Link href="/groups" className="hover:underline">Community</Link>
+                        <Link href="#" className="hover:underline">Wellness Hub</Link>
+                    </nav>
+                    <div className="flex items-center gap-2">
+                        <Link href="/login">
+                            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">Sign In</Button>
+                        </Link>
+                        <Link href="/login">
+                            <Button className="bg-primary hover:bg-primary/90">Get Started</Button>
+                        </Link>
                     </div>
                 </div>
-                <nav className="hidden md:flex items-center gap-6 text-sm">
-                    <Link href="/practitioners" className="hover:underline">Find Practitioners</Link>
-                    <Link href="/groups" className="hover:underline">Community</Link>
-                    <Link href="#" className="hover:underline">Wellness Hub</Link>
-                </nav>
-                <div className="flex items-center gap-2">
-                    <Link href="/login">
-                        <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">Sign In</Button>
-                    </Link>
-                    <Link href="/login">
-                        <Button className="bg-primary hover:bg-primary/90">Get Started</Button>
-                    </Link>
-                </div>
+                 <div className="mt-4 border-b border-white/20"></div>
             </div>
         </header>
     );
