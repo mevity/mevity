@@ -92,12 +92,16 @@ body {
     animation: scroll 40s linear infinite;
   }
 
+  .scrolling-container:hover .scroll-animation {
+    animation-play-state: paused;
+  }
+
   @keyframes scroll {
     0% {
       transform: translateX(0);
     }
     100% {
-      transform: translateX(calc(-250px * 7));
+      transform: translateX(calc(-274px * 7));
     }
   }
 }
