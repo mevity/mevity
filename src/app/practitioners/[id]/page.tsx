@@ -47,8 +47,8 @@ export default function PractitionerProfilePage() {
     <div className="container mx-auto p-6 md:p-8">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2">
-          <div className="bg-card rounded-lg shadow-sm p-8">
-            <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8">
+          <div className="bg-card rounded-lg shadow-sm p-8 flex flex-col">
+            <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8 flex-grow">
               <div className="flex flex-col items-center gap-4">
                 <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
                   <Image 
@@ -71,8 +71,10 @@ export default function PractitionerProfilePage() {
                 <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
                 <p className="text-lg text-primary">{practitioner.specialty}</p>
                 <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
-                <div className="flex flex-wrap items-center gap-2 md:gap-6 mt-4">
-                  <div className="flex flex-wrap items-center gap-6">
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-6 border-t">
+                <div className="flex flex-wrap items-center gap-6">
                     <div className="text-left">
                       <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
                       <p className="text-sm text-muted-foreground">Followers</p>
@@ -83,16 +85,14 @@ export default function PractitionerProfilePage() {
                       </div>
                       <p className="text-sm text-muted-foreground">Rating</p>
                     </div>
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
                     <Button variant="outline" className="rounded-full">
                       <MessageCircle className="h-4 w-4" />
                       Message
                     </Button>
                     <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
-                  </div>
                 </div>
-              </div>
             </div>
           </div>
 
