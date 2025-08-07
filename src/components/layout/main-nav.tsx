@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -34,7 +35,7 @@ export default function MainNav() {
 
   return (
     <>
-      <SidebarHeader>
+      <SidebarHeader className="px-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
@@ -47,7 +48,7 @@ export default function MainNav() {
           <ThemeToggle />
         </div>
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="px-4">
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
@@ -67,7 +68,7 @@ export default function MainNav() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter>
+      <SidebarFooter className="px-4">
          <UserNav />
       </SidebarFooter>
     </>
