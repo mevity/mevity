@@ -32,9 +32,9 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               <AvatarImage src={p.avatarUrl} alt={p.name} />
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div className="flex-grow">
+            <div className="flex-grow min-w-0">
               <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
-              <p className="text-sm text-muted-foreground">{p.specialty}</p>
+              <p className="text-sm text-muted-foreground truncate">{p.specialty}</p>
             </div>
             <Button
                 variant={isFollowing(p.id) ? 'outline' : 'default'}
