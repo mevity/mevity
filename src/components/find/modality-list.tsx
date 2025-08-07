@@ -31,19 +31,6 @@ const modalitiesData = [
       'Reflexologists',
     ],
   },
-   {
-    category: 'Nutrition & Herbal Therapies',
-    items: [
-      'Aromatherapists',
-      'Flower Essence Therapists',
-      'Nutritionists',
-      'Functional Nutritionists',
-      'Ayurvedic Nutritionists',
-      'Dietitians',
-      'Weight Loss Coaches',
-      'Allergy Specialists',
-    ],
-  },
   {
     category: 'Massage & Bodywork Therapies',
     items: [
@@ -69,6 +56,19 @@ const modalitiesData = [
       'Physical Therapists',
       'Alexander Technique Teachers',
       'Feldenkrais Practitioners',
+    ],
+  },
+  {
+    category: 'Nutrition & Herbal Therapies',
+    items: [
+      'Aromatherapists',
+      'Flower Essence Therapists',
+      'Nutritionists',
+      'Functional Nutritionists',
+      'Ayurvedic Nutritionists',
+      'Dietitians',
+      'Weight Loss Coaches',
+      'Allergy Specialists',
     ],
   },
   {
@@ -122,16 +122,23 @@ export default function ModalityList() {
     const balanceModalities = useCallback(async (sections, {
         maxShortfallLines = 3,
         lineHeightPx = 24,
-        rootId = 'modalitiesRoot',
         gridId = 'modalitiesGrid',
         measureId = 'measureBin'
     } = {}) => {
-        const root = document.getElementById(rootId);
         const grid = document.getElementById(gridId);
-        const bin = document.getElementById(measureId);
-        if (!root || !grid || !bin) return;
+        if (!grid) return;
+
+        let bin = document.getElementById(measureId);
+        if (!bin) {
+            bin = document.createElement('div');
+            bin.id = measureId;
+            bin.className = "absolute -left-[9999px] top-0 invisible pointer-events-none";
+            bin.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(bin);
+        }
 
         const getColumnCount = () => {
+            if (typeof window === 'undefined') return 3;
             if (window.innerWidth <= 640) return 1;
             if (window.innerWidth <= 1024) return 2;
             return 3;
@@ -154,17 +161,21 @@ export default function ModalityList() {
         if (cols < 3) {
              const gridClass = cols === 2 ? 'md:grid-cols-2' : 'grid-cols-1';
             grid.className = `grid ${gridClass} gap-x-8 items-start`;
-            grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
-             if (cols === 2) {
-                const tempGrid = document.createElement('div');
-                tempGrid.innerHTML = sections.map(sectionHTML).join('');
-                const blocks = Array.from(tempGrid.children).map(el => ({html: (el as HTMLElement).outerHTML}));
+
+            if (cols === 1) {
+                grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
+                return;
+            }
+            if (cols === 2) {
+                bin.innerHTML = sections.map(sectionHTML).join('');
+                const blocks = Array.from(bin.children).map(el => ({html: el.outerHTML}));
                 const mid = Math.ceil(blocks.length / 2);
                 const col1Blocks = blocks.slice(0, mid);
                 const col2Blocks = blocks.slice(mid);
                 grid.innerHTML = `<div class="modality-col">${col1Blocks.map(b=>b.html).join('')}</div><div class="modality-col">${col2Blocks.map(b=>b.html).join('')}</div>`
-             }
-            return;
+                bin.innerHTML = '';
+                return;
+            }
         }
         
         grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start';
@@ -189,6 +200,7 @@ export default function ModalityList() {
             height: el.getBoundingClientRect().height,
             html: el.outerHTML
         }));
+        bin.innerHTML = '';
 
         if (!blocks.length) return;
 
@@ -246,12 +258,16 @@ export default function ModalityList() {
 
         return () => {
             window.removeEventListener('resize', handleResize);
+            const bin = document.getElementById('measureBin');
+            if (bin && bin.parentElement === document.body) {
+                document.body.removeChild(bin);
+            }
         };
     }, [sections, balanceModalities]);
 
 
     return (
-        <Card className="relative">
+        <Card>
             <CardHeader className="bg-muted/30 p-8">
                 <div className="flex items-center justify-between">
                     <div>
@@ -270,15 +286,10 @@ export default function ModalityList() {
                 </div>
             </CardHeader>
             <CardContent className="p-8">
-                <section id="modalitiesRoot">
-                    <div id="modalitiesGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
-                        {/* Content is injected by JS */}
-                    </div>
-                </section>
+                <div id="modalitiesGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
+                    {/* Content is injected by JS */}
+                </div>
             </CardContent>
-            <div id="measureBin" className="absolute -left-[9999px] top-0 invisible pointer-events-none" aria-hidden="true">
-                {/* Offscreen measurement occurs here */}
-            </div>
         </Card>
     );
 }
