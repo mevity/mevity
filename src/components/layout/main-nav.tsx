@@ -39,8 +39,8 @@ export default function MainNav() {
 
   return (
     <>
-      <SidebarHeader>
-        <div className="flex items-start justify-between">
+      <SidebarHeader className="p-0">
+        <div className="flex items-start justify-between p-2">
           <div className="flex flex-col gap-2 w-full">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-xl font-bold">Mevity</span>
