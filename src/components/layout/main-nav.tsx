@@ -53,7 +53,7 @@ export default function MainNav() {
         </div>
         <SidebarInput
           placeholder="Search..."
-          className="pl-12 h-10 rounded-full bg-white"
+          className="pl-12 h-10 rounded-full"
         />
       </div>
       <SidebarContent>
