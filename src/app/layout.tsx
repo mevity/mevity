@@ -5,6 +5,7 @@ import MainNav from '@/components/layout/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { FollowProvider } from '@/contexts/FollowContext';
+import { GroupProvider } from '@/contexts/GroupContext';
 
 export const metadata: Metadata = {
   title: 'Mevity Connect',
@@ -34,12 +35,14 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <FollowProvider>
-            <SidebarProvider>
-              <Sidebar>
-                <MainNav />
-              </Sidebar>
-              <SidebarInset>{children}</SidebarInset>
-            </SidebarProvider>
+            <GroupProvider>
+              <SidebarProvider>
+                <Sidebar>
+                  <MainNav />
+                </Sidebar>
+                <SidebarInset>{children}</SidebarInset>
+              </SidebarProvider>
+            </GroupProvider>
           </FollowProvider>
           <Toaster />
         </ThemeProvider>

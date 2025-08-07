@@ -8,10 +8,12 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PostCard from '@/components/post-card';
 import { Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useGroup } from '@/contexts/GroupContext';
 
 export default function GroupDetailPage() {
   const params = useParams();
   const group = groups.find((p) => p.id === params.id);
+  const { isMember, toggleJoin } = useGroup();
 
   if (!group) {
     notFound();
@@ -42,7 +44,9 @@ export default function GroupDetailPage() {
       <div className="container mx-auto py-8">
         <div className="flex justify-between items-center mb-6">
             <p className="text-muted-foreground max-w-prose">{group.description}</p>
-            <Button>Join Group</Button>
+            <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'outline' : 'default'}>
+              {isMember(group.id) ? 'Leave Group' : 'Join Group'}
+            </Button>
         </div>
 
         <Tabs defaultValue="discussion" className="w-full">
