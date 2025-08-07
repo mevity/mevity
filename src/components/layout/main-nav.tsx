@@ -27,7 +27,6 @@ import {
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
 import { Badge } from '@/components/ui/badge';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 
 const navItems = [
@@ -39,19 +38,6 @@ const navItems = [
 
 ];
 
-function MevityLogo() {
-    return (
-        <Image
-            src="https://i.ibb.co/3740jB1/mevity-logo.png"
-            alt="Mevity Logo"
-            width={90}
-            height={32}
-            className="text-primary"
-            priority
-        />
-    );
-}
-
 export default function MainNav() {
   const pathname = usePathname();
 
@@ -61,7 +47,7 @@ export default function MainNav() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Link href="/" className="flex items-center gap-2">
-              <MevityLogo />
+              <span className="text-xl font-bold">Mevity</span>
             </Link>
           </div>
           <ThemeToggle />
