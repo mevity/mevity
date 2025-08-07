@@ -9,7 +9,7 @@ import { practitioners } from '@/lib/mock-data';
 import { Star, Plus } from 'lucide-react';
 import { useFollow } from '@/contexts/FollowContext';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import ModalityList from '@/components/practitioners/modality-list';
+import ModalityList from '@/components/find/modality-list';
 
 export default function PractitionersPage() {
   const { isFollowing, toggleFollow } = useFollow();

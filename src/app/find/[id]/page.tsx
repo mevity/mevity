@@ -13,7 +13,7 @@ import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
 import type { Practitioner } from '@/lib/mock-data';
-import SimilarPractitioners from '@/components/practitioners/similar-practitioners';
+import SimilarPractitioners from '@/components/find/similar-practitioners';
 import {
   Carousel,
   CarouselContent,
@@ -21,8 +21,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import ReviewCard from '@/components/practitioners/review-card';
-import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
+import ReviewCard from '@/components/find/review-card';
+import WriteReviewDialog from '@/components/find/write-review-dialog';
 import { useFollow } from '@/contexts/FollowContext';
 import { Card, CardContent } from '@/components/ui/card';
 
