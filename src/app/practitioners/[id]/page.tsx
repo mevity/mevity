@@ -24,6 +24,7 @@ import {
 import ReviewCard from '@/components/practitioners/review-card';
 import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
 import { useFollow } from '@/contexts/FollowContext';
+import { Card, CardContent } from '@/components/ui/card';
 
 export default function PractitionerProfilePage() {
   const { id } = useParams();
@@ -101,8 +102,9 @@ export default function PractitionerProfilePage() {
           </div>
 
           <Tabs defaultValue="posts" className="mt-8">
-            <TabsList className="grid w-full grid-cols-4">
+            <TabsList className="grid w-full grid-cols-5">
               <TabsTrigger value="posts">Posts</TabsTrigger>
+              <TabsTrigger value="about">About</TabsTrigger>
               <TabsTrigger value="courses">Courses</TabsTrigger>
               <TabsTrigger value="events">Events</TabsTrigger>
               <TabsTrigger value="reviews">Reviews</TabsTrigger>
@@ -115,6 +117,14 @@ export default function PractitionerProfilePage() {
                   <p className="text-center text-muted-foreground py-8">No posts yet.</p>
                 )}
               </div>
+            </TabsContent>
+            <TabsContent value="about" className="mt-6">
+              <Card>
+                <CardContent className="pt-6">
+                  <h3 className="text-xl font-bold font-headline mb-4">About {practitioner.name}</h3>
+                  <p className="text-muted-foreground whitespace-pre-wrap">{practitioner.bio}</p>
+                </CardContent>
+              </Card>
             </TabsContent>
             <TabsContent value="courses" className="mt-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
