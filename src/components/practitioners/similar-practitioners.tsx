@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -32,19 +33,19 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col items-start w-full">
-                <div className="w-full">
-                    <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline block truncate">{p.name}</Link>
-                    <p className="text-sm text-muted-foreground truncate">{p.specialty}</p>
-                </div>
-                <Button
-                    variant={isFollowing(p.id) ? 'outline' : 'default'}
-                    size="sm"
-                    className="rounded-full mt-2"
-                    onClick={() => toggleFollow(p.id)}
-                >
-                    {!isFollowing(p.id) && <Plus className="mr-1 h-4 w-4" />}
-                    {isFollowing(p.id) ? 'Following' : 'Follow'}
-                </Button>
+              <div className="w-full">
+                <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
+                <p className="text-sm text-muted-foreground">{p.specialty}</p>
+              </div>
+              <Button
+                variant={isFollowing(p.id) ? 'outline' : 'default'}
+                size="sm"
+                className="rounded-full mt-2"
+                onClick={() => toggleFollow(p.id)}
+              >
+                {!isFollowing(p.id) && <Plus className="mr-1 h-4 w-4" />}
+                {isFollowing(p.id) ? 'Following' : 'Follow'}
+              </Button>
             </div>
           </div>
         ))}
