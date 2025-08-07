@@ -15,7 +15,7 @@ export default function TrendingPractitioners() {
   return (
     <section>
       <h2 className="text-2xl font-bold mb-4 font-headline">Trending Practitioners</h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
         {trending.map((p) => (
           <Card key={p.id} className="text-center p-4">
             <CardContent className="flex flex-col items-center gap-3">
