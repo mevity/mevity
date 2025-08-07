@@ -89,7 +89,7 @@ export default function CreatePost() {
             />
           </div>
         </div>
-        <DialogFooter className="flex-col sm:flex-col sm:space-x-0 items-start gap-4">
+        <DialogFooter className="flex-col sm:flex-row sm:justify-between items-start gap-4">
           <div className="flex items-center gap-2 text-muted-foreground">
             <Button variant="ghost" size="icon">
               <ImageIcon className="h-5 w-5" />
@@ -104,7 +104,7 @@ export default function CreatePost() {
               <Smile className="h-5 w-5" />
             </Button>
           </div>
-          <div className="flex w-full items-center justify-end gap-4">
+          <div className="flex w-full sm:w-auto items-center justify-end gap-4">
              <div className="flex items-center gap-2 text-sm">
                 <span className="text-muted-foreground">Posting in:</span>
                  <Select defaultValue="feed">
