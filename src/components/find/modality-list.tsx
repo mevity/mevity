@@ -5,7 +5,7 @@ import { useEffect, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const modalitiesData = [
-  {
+    {
     category: 'Holistic & Alternative Medicine',
     items: [
       'Ayurvedic Practitioners',
@@ -159,32 +159,18 @@ export default function ModalityList() {
                 </ul>
             </div>`;
         
-        if (cols < 3) {
-             const gridClass = cols === 2 ? 'md:grid-cols-2' : 'grid-cols-1';
-            grid.className = `grid ${gridClass} gap-x-8 items-start`;
-
-            if (cols === 1) {
-                grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
-                return;
-            }
-            if (cols === 2) {
-                bin.innerHTML = sections.map(sectionHTML).join('');
-                const blocks = Array.from(bin.children).map(el => ({html: el.outerHTML}));
-                const mid = Math.ceil(blocks.length / 2);
-                const col1Blocks = blocks.slice(0, mid);
-                const col2Blocks = blocks.slice(mid);
-                grid.innerHTML = `<div class="modality-col">${col1Blocks.map(b=>b.html).join('')}</div><div class="modality-col">${col2Blocks.map(b=>b.html).join('')}</div>`
-                bin.innerHTML = '';
-                return;
-            }
+        if (cols === 1) {
+            grid.className = 'grid grid-cols-1 gap-x-8 items-start';
+            grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
+            return;
         }
-        
-        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start';
 
         const gridRect = grid.getBoundingClientRect();
         const styles = getComputedStyle(grid);
         const gap = parseFloat(styles.columnGap || styles.gap || '32') || 32;
         const colWidth = (gridRect.width - gap * (cols - 1)) / cols;
+        
+        grid.className = `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start`;
 
         bin.style.width = `${colWidth}px`;
         if (styles.font) bin.style.font = styles.font;
@@ -207,37 +193,51 @@ export default function ModalityList() {
 
         const total = blocks.reduce((a, b) => a + b.height, 0);
         const target = Math.ceil(total / cols);
-        const c1: any[] = [], c2: any[] = [], c3: any[] = [];
-        let h1=0, h2=0;
-
-        for (const b of blocks.sort((a,b)=>b.height - a.height)) {
-            if (h1 < target) { c1.push(b); h1 += b.height; continue; }
-            if (h2 < target) { c2.push(b); h2 += b.height; continue; }
-            c3.push(b);
-        }
-
-        const sum = (arr: any[]) => arr.reduce((a,b)=>a+b.height,0);
-        const maxShortfallPx = maxShortfallLines * lineHeightPx;
-
-        let safety = 50;
-        while (safety-- > 0) {
-            h1 = sum(c1); h2 = sum(c2);
-            let h3 = sum(c3);
-            const taller = h1 >= h2 ? {arr:c1, h:h1} : {arr:c2, h:h2};
-            const shortfall = taller.h - h3;
-            if (shortfall <= maxShortfallPx) break;
-
-            if (!taller.arr.length) break;
-            const smallest = [...taller.arr].sort((a,b)=>a.height - b.height)[0];
-            if (!smallest || h3 + smallest.height >= taller.h) break;
-
-            taller.arr.splice(taller.arr.indexOf(smallest), 1);
-            c3.unshift(smallest);
-        }
         
-         grid.innerHTML = [c1, c2, c3]
-            .map(col => `<div class="modality-col">${col.map(b=>b.html).join('')}</div>`)
-            .join('');
+        const columns = Array.from({ length: cols }, () => ({ blocks: [] as any[], height: 0 }));
+
+        blocks.sort((a, b) => b.height - a.height);
+        
+        for (const block of blocks) {
+            const lightestColumn = columns.reduce((prev, curr) => (curr.height < prev.height ? curr : prev));
+            lightestColumn.blocks.push(block);
+            lightestColumn.height += block.height;
+        }
+
+        if (cols === 3) {
+            const c = columns.map(col => col.blocks);
+            let [c1, c2, c3] = c;
+
+            const sum = (arr: any[]) => arr.reduce((a,b)=>a+b.height,0);
+            const maxShortfallPx = maxShortfallLines * lineHeightPx;
+            
+            let safety = 50;
+            while (safety-- > 0) {
+                let h1 = sum(c1); let h2 = sum(c2); let h3 = sum(c3);
+                const heights = [{arr:c1, h:h1}, {arr:c2, h:h2}, {arr:c3, h:h3}].sort((a,b) => a.h - b.h);
+                const shortest = heights[0];
+                const tallest = heights[2];
+
+                const shortfall = tallest.h - shortest.h;
+                if (shortfall <= maxShortfallPx) break;
+
+                if (!tallest.arr.length) break;
+                const smallestInTallest = [...tallest.arr].sort((a,b)=>a.height - b.height)[0];
+
+                if (!smallestInTallest || shortest.h + smallestInTallest.height >= tallest.h) break;
+
+                tallest.arr.splice(tallest.arr.indexOf(smallestInTallest), 1);
+                shortest.arr.unshift(smallestInTallest);
+            }
+             grid.innerHTML = [c1, c2, c3]
+                .map(col => `<div class="modality-col">${col.map(b=>b.html).join('')}</div>`)
+                .join('');
+        } else {
+             grid.innerHTML = columns
+                .map(col => `<div class="modality-col">${col.blocks.map(b=>b.html).join('')}</div>`)
+                .join('');
+        }
+
     }, []);
 
     useEffect(() => {
@@ -294,4 +294,4 @@ export default function ModalityList() {
         </Card>
     );
 
-    
+}
