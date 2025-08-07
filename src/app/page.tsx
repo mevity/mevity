@@ -21,7 +21,7 @@ function LandingHeader() {
                         </Link>
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
-                        <Link href="/practitioners" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
+                        <Link href="/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
                         <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
                         <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
                     </nav>
@@ -58,7 +58,7 @@ export default function LandingPage() {
     const handleSearch = () => {
         // This is a placeholder for search functionality.
         // For now, it will just navigate to the practitioners page.
-        router.push('/practitioners');
+        router.push('/find');
     };
     
     const popularTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss", "Gut Health", "Hormone Balance"];
@@ -92,7 +92,7 @@ export default function LandingPage() {
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
                                     </Button>
                                 </Link>
-                                <Link href="/practitioners">
+                                <Link href="/find">
                                     <Button size="lg" variant="ghost" className="text-white hover:text-white hover:bg-white/10 font-semibold text-base w-full sm:w-auto">
                                         Find a Practitioner
                                     </Button>
@@ -137,7 +137,7 @@ export default function LandingPage() {
                                                     variant="outline" 
                                                     size="sm" 
                                                     className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
-                                                    onClick={() => router.push('/practitioners')}
+                                                    onClick={() => router.push('/find')}
                                                 >
                                                     {topic}
                                                 </Button>

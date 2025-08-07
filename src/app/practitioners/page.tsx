@@ -53,7 +53,7 @@ export default function PractitionersPage() {
                   </div>
                 </CardContent>
                 <div className="p-6 pt-0 flex items-center gap-2">
-                  <Link href={`/practitioners/${p.username}`} passHref className="flex-1">
+                  <Link href={`/find/${p.username}`} passHref className="flex-1">
                     <Button className="w-full rounded-full">View Profile</Button>
                   </Link>
                   <Button

@@ -34,7 +34,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
             </Avatar>
             <div className="flex flex-col items-start w-full">
               <div className="w-full">
-                <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
+                <Link href={`/find/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
                 <p className="text-sm text-muted-foreground">{p.specialty}</p>
               </div>
               <Button

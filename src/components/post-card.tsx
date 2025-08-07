@@ -29,7 +29,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
 
   const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
     const href = post.author.role === 'practitioner' 
-      ? `/practitioners/${post.author.username}` 
+      ? `/find/${post.author.username}` 
       : `/user/${post.author.username}`;
     return <Link href={href} className={className}>{children}</Link>;
   }
