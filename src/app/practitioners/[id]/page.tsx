@@ -77,7 +77,7 @@ export default function PractitionerProfilePage() {
                       <Plus className="h-4 w-4" />
                       Follow
                     </Button>
-                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground border border-input hover:bg-primary hover:text-primary-foreground hover:border-transparent">Book a Session</Button>
+                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-input hover:border-transparent">Book a Session</Button>
                   </div>
                 </div>
               </div>
@@ -128,7 +128,7 @@ export default function PractitionerProfilePage() {
                 <div className="flex justify-between items-center mb-4">
                     <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
                     <div className="flex items-center gap-2">
-                        <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)}>Write a Review</Button>
+                        <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)} className="rounded-full">Write a Review</Button>
                         <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
                         <CarouselNext className="relative top-auto right-auto -translate-y-0" />
                     </div>
