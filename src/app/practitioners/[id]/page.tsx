@@ -34,11 +34,15 @@ export default function PractitionerProfilePage() {
   return (
     <div className="container mx-auto p-6 md:p-8">
       <div className="bg-card rounded-lg shadow-sm p-8">
-        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] items-start gap-8">
-          <Avatar className="h-32 w-32 rounded-lg">
-            <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} className="rounded-lg" />
-            <AvatarFallback className="rounded-lg">{practitioner.name.charAt(0)}</AvatarFallback>
-          </Avatar>
+        <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8">
+          <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
+             <Image 
+                src={practitioner.avatarUrl} 
+                alt={practitioner.name} 
+                fill
+                className="object-cover"
+              />
+          </div>
           <div className="text-left">
             <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
             <p className="text-lg text-primary">{practitioner.specialty}</p>
