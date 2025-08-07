@@ -141,7 +141,7 @@ export default function ModalityList() {
                 {category.items.map((item) => (
                     <li key={item}>
                     <Link href={`/practitioners?modality=${encodeURIComponent(item)}`}>
-                        <p className="text-muted-foreground hover:text-primary pb-2 border-b border-border transition-all duration-300">
+                        <p className="text-muted-foreground hover:text-card-foreground pb-2 border-b border-border transition-all duration-300">
                         {item}
                         </p>
                     </Link>
