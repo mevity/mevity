@@ -18,17 +18,13 @@ export default function TrendingPosts() {
     <section>
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-2xl font-bold font-headline">Trending Posts</h2>
-        <div className="hidden md:flex gap-2">
-            <CarouselPrevious />
-            <CarouselNext />
-        </div>
       </div>
       <Carousel
         opts={{
           align: 'start',
           loop: true,
         }}
-        className="w-full"
+        className="w-full relative"
       >
         <CarouselContent className="-ml-4">
           {trending.map((post, index) => (
@@ -39,6 +35,8 @@ export default function TrendingPosts() {
             </CarouselItem>
           ))}
         </CarouselContent>
+        <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 hidden md:flex" />
+        <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 hidden md:flex" />
       </Carousel>
     </section>
   );
