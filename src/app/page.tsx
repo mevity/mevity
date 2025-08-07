@@ -28,8 +28,8 @@ function LandingHeader() {
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10">
-                                    <div className="bg-muted rounded-full p-1">
+                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-border/50">
+                                    <div className="bg-muted rounded-full p-1.5">
                                         <User className="h-5 w-5 text-muted-foreground" />
                                     </div>
                                     <ChevronDown className="h-5 w-5 text-muted-foreground" />
