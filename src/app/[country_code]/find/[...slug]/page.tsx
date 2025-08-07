@@ -9,7 +9,7 @@ import { practitioners } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 import { useParams } from 'next/navigation';
 
-export default function LocationModalityPage() {
+export default function PractitionerResultsPage() {
   const params = useParams();
   const slug = (params?.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
@@ -23,14 +23,18 @@ export default function LocationModalityPage() {
     return str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
   }
   
-  // URL structure: /{country_code}/find/{modality_slug}/{state_slug}/{city_slug?}
-  const modality = slug[0] ? toTitleCase(slug[0]) : '';
+  // URL structure: /{country_code}/find/{modality_slug}/{state_slug?}/{city_slug?}
+  const modality = slug[0] ? toTitleCase(slug[0]) : 'Best';
   const state = slug[1] ? toTitleCase(slug[1]) : '';
   const city = slug[2] && slug[2] !== 'near-me' ? toTitleCase(slug[2]) : '';
 
-  const pageTitle = city 
-    ? `${modality} Practitioners in ${city}, ${state}`
-    : `${modality} Practitioners in ${state}`;
+  let pageTitle = `${modality} Practitioners`;
+  if (city && state) {
+    pageTitle = `${modality} Practitioners in ${city}, ${state}`;
+  } else if (state) {
+    pageTitle = `${modality} Practitioners in ${state}`;
+  }
+
 
   return (
     <div className="container mx-auto p-6 md:p-8">
