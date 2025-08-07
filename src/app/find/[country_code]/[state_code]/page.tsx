@@ -23,7 +23,7 @@ export default function StatePage() {
         return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
     };
     
-    const countryPath = `/${country.code}`;
+    const countryPath = country.code === 'us' ? '' : `/${country.code}`;
 
     return (
         <div className="container mx-auto p-6 md:p-8">
