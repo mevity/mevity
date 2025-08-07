@@ -17,7 +17,6 @@ import {
   Users,
   Search,
   LayoutGrid,
-  User,
   Compass,
   UserCheck,
 } from 'lucide-react';
@@ -30,7 +29,6 @@ const navItems = [
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
-  { href: '/moderation', icon: User, label: 'Moderation' },
 ];
 
 export default function MainNav() {
@@ -49,7 +47,7 @@ export default function MainNav() {
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-white dark:text-black" />
+          <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-background" />
         </div>
       </SidebarHeader>
       <SidebarContent>
