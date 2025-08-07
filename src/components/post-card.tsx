@@ -89,7 +89,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary/10">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
               <Heart className="h-5 w-5" />
             </div>
           </Button>
@@ -97,7 +97,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={() => !compact && setShowComments(!showComments)}>
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary/10">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
                 <MessageCircle className="h-5 w-5" />
             </div>
           </Button>
@@ -105,7 +105,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary/10">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
                 <Bookmark className="h-5 w-5" />
             </div>
           </Button>
@@ -113,7 +113,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary/10">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
                 <Share2 className="h-5 w-5" />
             </div>
           </Button>
