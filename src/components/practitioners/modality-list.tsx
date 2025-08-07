@@ -5,21 +5,6 @@ import { Separator } from '@/components/ui/separator';
 
 const modalities = [
     {
-      category: 'Holistic & Alternative Medicine',
-      items: [
-        'Ayurvedic Practitioners',
-        'Ayurvedic Bodyworkers',
-        'Traditional Chinese Medicine Practitioners',
-        'Acupuncturists',
-        'Naturopaths',
-        'Homeopaths',
-        'Herbalists',
-        'Integrative Medicine Practitioners',
-        'Functional Medicine Practitioners',
-        'Tibetan Medicine Practitioners',
-      ],
-    },
-    {
       category: 'Massage & Bodywork Therapies',
       items: [
         'Massage Therapists',
@@ -37,14 +22,31 @@ const modalities = [
       ],
     },
     {
-      category: 'Holistic Coaching & Wellness',
+      category: 'Holistic & Alternative Medicine',
       items: [
-        'Life Coaches',
-        'Health Coaches',
-        'Wellness Coaches',
-        'Relationship Coaches',
-        'NLP Coaches',
-        'Spiritual Coaches',
+        'Ayurvedic Practitioners',
+        'Ayurvedic Bodyworkers',
+        'Traditional Chinese Medicine Practitioners',
+        'Acupuncturists',
+        'Naturopaths',
+        'Homeopaths',
+        'Herbalists',
+        'Integrative Medicine Practitioners',
+        'Functional Medicine Practitioners',
+        'Tibetan Medicine Practitioners',
+      ],
+    },
+    {
+      category: 'Nutrition & Herbal Therapies',
+      items: [
+        'Aromatherapists',
+        'Flower Essence Therapists',
+        'Nutritionists',
+        'Functional Nutritionists',
+        'Ayurvedic Nutritionists',
+        'Dietitians',
+        'Weight Loss Coaches',
+        'Allergy Specialists',
       ],
     },
     {
@@ -59,6 +61,17 @@ const modalities = [
       ],
     },
     {
+      category: 'Holistic Coaching & Wellness',
+      items: [
+        'Life Coaches',
+        'Health Coaches',
+        'Wellness Coaches',
+        'Relationship Coaches',
+        'NLP Coaches',
+        'Spiritual Coaches',
+      ],
+    },
+    {
       category: 'Chiropractic & Osteopathy',
       items: [
         'Chiropractors',
@@ -69,58 +82,41 @@ const modalities = [
       ],
     },
     {
-        category: 'Mind-Body & Movement Therapies',
-        items: [
-          'Meditation Teachers',
-          'Yoga Instructors',
-          'Tai Chi & Qigong Instructors',
-          'Breathwork Facilitators',
-          'Somatic Therapists',
-        ],
-      },
-      {
-        category: 'Counseling & Mental Health',
-        items: [
-          'Counselors',
-          'Psychologists',
-          'Psychotherapists',
-          'Hypnotherapists',
-        ],
-      },
-      {
-        category: 'Pregnancy & Child Wellness Services',
-        items: [
-          'Prenatal Educators',
-          'Doulas',
-          'Prenatal Yoga Instructors',
-          'Infant Massage Therapists',
-        ],
-      },
-      {
-        category: 'Nutrition & Herbal Therapies',
-        items: [
-          'Aromatherapists',
-          'Flower Essence Therapists',
-          'Nutritionists',
-          'Functional Nutritionists',
-          'Ayurvedic Nutritionists',
-          'Dietitians',
-          'Weight Loss Coaches',
-          'Allergy Specialists',
-        ],
-      },
+      category: 'Mind-Body & Movement Therapies',
+      items: [
+        'Meditation Teachers',
+        'Yoga Instructors',
+        'Tai Chi & Qigong Instructors',
+        'Breathwork Facilitators',
+        'Somatic Therapists',
+      ],
+    },
+    {
+      category: 'Counseling & Mental Health',
+      items: [
+        'Counselors',
+        'Psychologists',
+        'Psychotherapists',
+        'Hypnotherapists',
+      ],
+    },
+    {
+      category: 'Pregnancy & Child Wellness Services',
+      items: [
+        'Prenatal Educators',
+        'Doulas',
+        'Prenatal Yoga Instructors',
+        'Infant Massage Therapists',
+      ],
+    },
   ];
   
-  // Distribute categories into three columns
-  const columns: typeof modalities[] = [[], [], []];
-  const groupSizes = [4, 3, 2]; 
-
-  let currentCategoryIndex = 0;
-  for (let i = 0; i < 3; i++) {
-    const groupSize = groupSizes[i];
-    columns[i] = modalities.slice(currentCategoryIndex, currentCategoryIndex + groupSize);
-    currentCategoryIndex += groupSize;
-  }
+  // Distribute categories into three columns for better visual balance
+  const columns: typeof modalities[] = [
+    modalities.slice(0, 3), 
+    modalities.slice(3, 6),
+    modalities.slice(6, 9)
+  ];
   
 
 export default function ModalityList() {
