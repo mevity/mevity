@@ -112,7 +112,7 @@ export default function LandingPage() {
                                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                                 <Input
                                                     placeholder="Search by practitioner, health topic, or modality..."
-                                                    className="pl-10 h-12 text-base"
+                                                    className="pl-10 h-12 text-base bg-white dark:bg-input"
                                                 />
                                             </div>
                                         </div>
@@ -136,7 +136,7 @@ export default function LandingPage() {
                                                     key={topic} 
                                                     variant="outline" 
                                                     size="sm" 
-                                                    className="text-muted-foreground bg-background hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
+                                                    className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
                                                     onClick={() => router.push('/practitioners')}
                                                 >
                                                     {topic}
