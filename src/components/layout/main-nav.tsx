@@ -19,9 +19,12 @@ import {
   LayoutGrid,
   Compass,
   UserCheck,
+  ShieldCheck,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
+import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
@@ -29,6 +32,7 @@ const navItems = [
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
+  { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
 ];
 
 export default function MainNav() {
