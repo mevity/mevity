@@ -25,10 +25,10 @@ function LandingHeader() {
                     </nav>
                     <div className="flex items-center gap-2">
                         <Link href="/login">
-                            <Button variant="ghost" className="text-white hover:bg-white/10 hover:text-white">Sign In</Button>
+                            <Button variant="outline" className="text-white border-white hover:bg-white/10 hover:text-white">Sign In</Button>
                         </Link>
                         <Link href="/login">
-                            <Button className="bg-primary hover:bg-primary/90">Get Started</Button>
+                            <Button className="bg-white text-primary hover:bg-gray-100">Get Started</Button>
                         </Link>
                     </div>
                 </div>
