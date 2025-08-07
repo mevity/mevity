@@ -66,7 +66,7 @@ export default function MainNav() {
                 }}
               >
                 <Link href={item.href}>
-                  <item.icon />
+                  <item.icon className="h-6 w-6" />
                   <span>{item.label}</span>
                 </Link>
               </SidebarMenuButton>
