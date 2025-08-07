@@ -1,12 +1,16 @@
+
+'use client';
+
 import { groups, posts } from '@/lib/mock-data';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import PostCard from '@/components/post-card';
 import { Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-export default function GroupDetailPage({ params }: { params: { id: string } }) {
+export default function GroupDetailPage() {
+  const params = useParams();
   const group = groups.find((p) => p.id === params.id);
 
   if (!group) {

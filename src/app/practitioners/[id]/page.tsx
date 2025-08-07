@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { practitioners, posts, courses, events } from '@/lib/mock-data';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -14,7 +14,8 @@ import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
 
-export default function PractitionerProfilePage({ params }: { params: { id: string } }) {
+export default function PractitionerProfilePage() {
+  const params = useParams();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const practitioner = practitioners.find((p) => p.id === params.id);
 
