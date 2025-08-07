@@ -36,7 +36,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
               <p className="text-sm text-muted-foreground line-clamp-2">{p.specialty}</p>
               <Button
-                variant={isFollowing(p.id) ? 'default' : 'outline'}
+                variant={isFollowing(p.id) ? 'outline' : 'default'}
                 size="sm"
                 className="mt-2 rounded-full"
                 onClick={() => toggleFollow(p.id)}
