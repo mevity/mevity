@@ -56,7 +56,7 @@ export default function LandingPage() {
         <div className="relative flex flex-col min-h-screen bg-[#F2F8F1]">
             <LandingHeader />
             <main className="flex-1">
-                <section className="relative w-full h-[90vh] md:h-screen flex items-center pt-20 md:pt-0">
+                <section className="relative w-full h-[90vh] md:h-screen flex items-center pt-24 md:pt-0">
                     <Image
                         src="https://i.ibb.co/3kCbcC9/image.png"
                         alt="Woman smiling"
