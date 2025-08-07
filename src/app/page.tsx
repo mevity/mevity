@@ -89,21 +89,26 @@ export default function LandingPage() {
                                 <CardHeader>
                                     <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Practitioners Near You</CardTitle>
                                 </CardHeader>
-                                <CardContent className="space-y-4">
-                                    <div className="relative">
-                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                        <Input placeholder="Search by specialty (e.g. Yoga, Gut Health)" className="pl-10" />
-                                    </div>
-                                    <div className="relative">
-                                        <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                        <Input placeholder="City, state or zip code" className="pl-10" />
-                                        <Button variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8">
-                                            <LocateFixed className="h-5 w-5 text-muted-foreground" />
+                                <CardContent>
+                                    <div className="flex flex-col sm:flex-row gap-2">
+                                        <div className="relative flex-grow">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                            <Input 
+                                                placeholder="Specialty or practitioner name..." 
+                                                className="pl-10 h-12 text-base" 
+                                            />
+                                        </div>
+                                        <Button className="h-12 w-full sm:w-auto" size="lg">
+                                            Search
                                         </Button>
                                     </div>
-                                    <Button className="w-full bg-primary hover:bg-primary/90" size="lg">
-                                        FIND
-                                    </Button>
+                                    <div className="mt-4 flex items-center justify-between">
+                                        <div className="flex items-center gap-2">
+                                            <MapPin className="h-5 w-5 text-muted-foreground" />
+                                            <span className="text-sm text-muted-foreground">New York, NY</span>
+                                        </div>
+                                        <Button variant="link" className="p-0 h-auto text-primary">Change location</Button>
+                                    </div>
                                 </CardContent>
                             </Card>
                         </div>
