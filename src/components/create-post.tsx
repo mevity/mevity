@@ -26,6 +26,7 @@ import {
   X,
 } from 'lucide-react';
 import { groups } from '@/lib/mock-data';
+import { Card } from '@/components/ui/card';
 
 export default function CreatePost() {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +46,7 @@ export default function CreatePost() {
           </div>
         </Card>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl">
+      <DialogContent className="sm:max-w-2xl bg-card">
         <DialogHeader>
           <div className="flex items-center gap-3">
             <Avatar>
@@ -79,12 +80,12 @@ export default function CreatePost() {
             </DialogClose>
           </div>
         </DialogHeader>
-        <div className="py-4">
+        <div className="py-4 bg-background rounded-lg">
           <div className="space-y-2">
-            <Input placeholder="Short title of this post" className="text-lg border-none focus-visible:ring-0 px-2" />
+            <Input placeholder="Short title of this post" className="text-lg border-none focus-visible:ring-0 px-2 bg-transparent" />
             <Textarea
               placeholder="What's happening, Jane?"
-              className="min-h-32 border-none focus-visible:ring-0 px-2"
+              className="min-h-32 border-none focus-visible:ring-0 px-2 bg-transparent"
             />
           </div>
         </div>
@@ -127,6 +128,3 @@ export default function CreatePost() {
     </Dialog>
   );
 }
-
-// Re-add Card for the trigger
-import { Card } from '@/components/ui/card';
