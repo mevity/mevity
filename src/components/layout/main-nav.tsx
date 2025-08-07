@@ -35,7 +35,7 @@ export default function MainNav() {
 
   return (
     <>
-      <SidebarHeader className="px-4">
+      <SidebarHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
@@ -48,7 +48,7 @@ export default function MainNav() {
           <ThemeToggle />
         </div>
       </SidebarHeader>
-      <SidebarContent className="px-4">
+      <SidebarContent>
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
@@ -68,7 +68,7 @@ export default function MainNav() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="px-4">
+      <SidebarFooter>
          <UserNav />
       </SidebarFooter>
     </>
