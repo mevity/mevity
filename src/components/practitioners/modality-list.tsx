@@ -37,14 +37,16 @@ const modalities = [
       ],
     },
     {
-      category: 'Energy Healing & Spiritual Therapies',
+      category: 'Nutrition & Herbal Therapies',
       items: [
-        'Reiki Practitioners',
-        'Pranic Healing Practitioners',
-        'Crystal Healers',
-        'Sound Healers',
-        'Polarity Therapists',
-        'Reflexologists',
+        'Aromatherapists',
+        'Flower Essence Therapists',
+        'Nutritionists',
+        'Functional Nutritionists',
+        'Ayurvedic Nutritionists',
+        'Dietitians',
+        'Weight Loss Coaches',
+        'Allergy Specialists',
       ],
     },
     {
@@ -56,6 +58,17 @@ const modalities = [
         'Relationship Coaches',
         'NLP Coaches',
         'Spiritual Coaches',
+      ],
+    },
+    {
+      category: 'Energy Healing & Spiritual Therapies',
+      items: [
+        'Reiki Practitioners',
+        'Pranic Healing Practitioners',
+        'Crystal Healers',
+        'Sound Healers',
+        'Polarity Therapists',
+        'Reflexologists',
       ],
     },
     {
@@ -94,19 +107,6 @@ const modalities = [
         'Doulas',
         'Prenatal Yoga Instructors',
         'Infant Massage Therapists',
-      ],
-    },
-    {
-      category: 'Nutrition & Herbal Therapies',
-      items: [
-        'Aromatherapists',
-        'Flower Essence Therapists',
-        'Nutritionists',
-        'Functional Nutritionists',
-        'Ayurvedic Nutritionists',
-        'Dietitians',
-        'Weight Loss Coaches',
-        'Allergy Specialists',
       ],
     },
   ];
