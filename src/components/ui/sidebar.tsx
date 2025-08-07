@@ -320,7 +320,7 @@ const SidebarRail = React.forwardRef<
 SidebarRail.displayName = "SidebarRail"
 
 
-const protectedRoutes = ['/feed', '/following', '/discover', '/moderation', '/settings'];
+const protectedRoutes = ['/feed', '/following', '/moderation', '/settings'];
 
 const SidebarInset = React.forwardRef<
   HTMLDivElement,
@@ -564,7 +564,7 @@ const sidebarMenuButtonVariants = cva(
       size: {
         default: "h-8 text-sm",
         sm: "h-7 text-xs",
-        lg: "h-12 text-base group-data-[collapsible=icon]:!p-0",
+        lg: "h-12 text-base font-semibold group-data-[collapsible=icon]:!p-0",
       },
     },
     defaultVariants: {
