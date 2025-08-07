@@ -5,7 +5,7 @@ import { useEffect, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const modalitiesData = [
-    {
+  {
     category: 'Holistic & Alternative Medicine',
     items: [
       'Ayurvedic Practitioners',
@@ -18,6 +18,30 @@ const modalitiesData = [
       'Integrative Medicine Practitioners',
       'Functional Medicine Practitioners',
       'Tibetan Medicine Practitioners',
+    ],
+  },
+  {
+    category: 'Energy Healing & Spiritual Therapies',
+    items: [
+      'Reiki Practitioners',
+      'Pranic Healing Practitioners',
+      'Crystal Healers',
+      'Sound Healers',
+      'Polarity Therapists',
+      'Reflexologists',
+    ],
+  },
+   {
+    category: 'Nutrition & Herbal Therapies',
+    items: [
+      'Aromatherapists',
+      'Flower Essence Therapists',
+      'Nutritionists',
+      'Functional Nutritionists',
+      'Ayurvedic Nutritionists',
+      'Dietitians',
+      'Weight Loss Coaches',
+      'Allergy Specialists',
     ],
   },
   {
@@ -64,30 +88,6 @@ const modalitiesData = [
       'Psychologists',
       'Psychotherapists',
       'Hypnotherapists',
-    ],
-  },
-  {
-    category: 'Energy Healing & Spiritual Therapies',
-    items: [
-      'Reiki Practitioners',
-      'Pranic Healing Practitioners',
-      'Crystal Healers',
-      'Sound Healers',
-      'Polarity Therapists',
-      'Reflexologists',
-    ],
-  },
-  {
-    category: 'Nutrition & Herbal Therapies',
-    items: [
-      'Aromatherapists',
-      'Flower Essence Therapists',
-      'Nutritionists',
-      'Functional Nutritionists',
-      'Ayurvedic Nutritionists',
-      'Dietitians',
-      'Weight Loss Coaches',
-      'Allergy Specialists',
     ],
   },
   {
@@ -138,22 +138,36 @@ export default function ModalityList() {
         };
         const cols = getColumnCount();
 
-        if (cols === 1) {
-            const sectionHTML = (s: { heading: string, items: string[]}) => `
-                <div class="section mb-6 break-inside-avoid">
-                    <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
-                    <ul class="space-y-0">
-                        ${(s.items || []).map(i => `
-                            <li class="border-b border-border">
-                                <a href="/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                                    ${i}
-                                </a>
-                            </li>`).join('')}
-                    </ul>
-                </div>`;
+        const sectionHTML = (s: { heading: string, items: string[]}) => `
+            <div class="section mb-6 break-inside-avoid">
+                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
+                <ul class="space-y-0">
+                    ${(s.items || []).map(i => `
+                        <li class="border-b border-border">
+                             <a href="/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                ${i}
+                            </a>
+                        </li>`).join('')}
+                </ul>
+            </div>`;
+        
+        if (cols < 3) {
+             const gridClass = cols === 2 ? 'md:grid-cols-2' : 'grid-cols-1';
+            grid.className = `grid ${gridClass} gap-x-8 items-start`;
             grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
+             if (cols === 2) {
+                const tempGrid = document.createElement('div');
+                tempGrid.innerHTML = sections.map(sectionHTML).join('');
+                const blocks = Array.from(tempGrid.children).map(el => ({html: (el as HTMLElement).outerHTML}));
+                const mid = Math.ceil(blocks.length / 2);
+                const col1Blocks = blocks.slice(0, mid);
+                const col2Blocks = blocks.slice(mid);
+                grid.innerHTML = `<div class="modality-col">${col1Blocks.map(b=>b.html).join('')}</div><div class="modality-col">${col2Blocks.map(b=>b.html).join('')}</div>`
+             }
             return;
         }
+        
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start';
 
         const gridRect = grid.getBoundingClientRect();
         const styles = getComputedStyle(grid);
@@ -168,19 +182,6 @@ export default function ModalityList() {
             try { await document.fonts.ready; } catch {}
         }
 
-        const sectionHTML = (s: { heading: string, items: string[]}) => `
-            <div class="section mb-6 break-inside-avoid">
-                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
-                <ul class="space-y-0">
-                    ${(s.items || []).map(i => `
-                        <li class="border-b border-border">
-                            <a href="/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                                ${i}
-                            </a>
-                        </li>`).join('')}
-                </ul>
-            </div>`;
-
         bin.innerHTML = sections.map(sectionHTML).join('');
         const nodes = Array.from(bin.children) as HTMLElement[];
         const blocks = nodes.map((el, i) => ({
@@ -193,46 +194,37 @@ export default function ModalityList() {
 
         const total = blocks.reduce((a, b) => a + b.height, 0);
         const target = Math.ceil(total / cols);
-        const columns: { height: number; blocks: typeof blocks }[] = Array.from({ length: cols }, () => ({ height: 0, blocks: [] }));
-        
+        const c1: any[] = [], c2: any[] = [], c3: any[] = [];
+        let h1=0, h2=0;
+
         for (const b of blocks.sort((a,b)=>b.height - a.height)) {
-            const lightestCol = columns.reduce((lightest, current) => current.height < lightest.height ? current : lightest, columns[0]);
-            lightestCol.blocks.push(b);
-            lightestCol.height += b.height;
+            if (h1 < target) { c1.push(b); h1 += b.height; continue; }
+            if (h2 < target) { c2.push(b); h2 += b.height; continue; }
+            c3.push(b);
         }
 
-        if (cols === 3) {
-            const sum = (arr: typeof blocks) => arr.reduce((a,b)=>a+b.height,0);
-            const maxShortfallPx = maxShortfallLines * lineHeightPx;
+        const sum = (arr: any[]) => arr.reduce((a,b)=>a+b.height,0);
+        const maxShortfallPx = maxShortfallLines * lineHeightPx;
 
-            let c1 = columns[0].blocks;
-            let c2 = columns[1].blocks;
-            let c3 = columns[2].blocks;
+        let safety = 50;
+        while (safety-- > 0) {
+            h1 = sum(c1); h2 = sum(c2);
+            let h3 = sum(c3);
+            const taller = h1 >= h2 ? {arr:c1, h:h1} : {arr:c2, h:h2};
+            const shortfall = taller.h - h3;
+            if (shortfall <= maxShortfallPx) break;
 
-            let safety = 50;
-            while (safety-- > 0) {
-                let h1 = sum(c1);
-                let h2 = sum(c2);
-                let h3 = sum(c3);
-                const taller = h1 >= h2 ? {arr:c1, h:h1} : {arr:c2, h:h2};
-                const shortfall = taller.h - h3;
-                if (shortfall <= maxShortfallPx) break;
+            if (!taller.arr.length) break;
+            const smallest = [...taller.arr].sort((a,b)=>a.height - b.height)[0];
+            if (!smallest || h3 + smallest.height >= taller.h) break;
 
-                if (!taller.arr.length) break;
-                const smallest = [...taller.arr].sort((a,b)=>a.height - b.height)[0];
-                if (!smallest || h3 + smallest.height >= taller.h) break;
-
-                taller.arr.splice(taller.arr.indexOf(smallest), 1);
-                c3.unshift(smallest);
-            }
-             grid.innerHTML = [c1, c2, c3]
+            taller.arr.splice(taller.arr.indexOf(smallest), 1);
+            c3.unshift(smallest);
+        }
+        
+         grid.innerHTML = [c1, c2, c3]
             .map(col => `<div class="modality-col">${col.map(b=>b.html).join('')}</div>`)
             .join('');
-        } else {
-             grid.innerHTML = columns
-            .map(col => `<div class="modality-col">${col.blocks.map(b=>b.html).join('')}</div>`)
-            .join('');
-        }
     }, []);
 
     useEffect(() => {
@@ -259,7 +251,7 @@ export default function ModalityList() {
 
 
     return (
-        <Card>
+        <Card className="relative">
             <CardHeader className="bg-muted/30 p-8">
                 <div className="flex items-center justify-between">
                     <div>
@@ -282,11 +274,13 @@ export default function ModalityList() {
                     <div id="modalitiesGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
                         {/* Content is injected by JS */}
                     </div>
-                    <div id="measureBin" className="absolute -left-[9999px] top-0 invisible pointer-events-none" aria-hidden="true">
-                        {/* Offscreen measurement occurs here */}
-                    </div>
                 </section>
             </CardContent>
+            <div id="measureBin" className="absolute -left-[9999px] top-0 invisible pointer-events-none" aria-hidden="true">
+                {/* Offscreen measurement occurs here */}
+            </div>
         </Card>
     );
 }
+
+    
