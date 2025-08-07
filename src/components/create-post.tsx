@@ -153,14 +153,12 @@ export default function CreatePost() {
                 <AvatarFallback>JD</AvatarFallback>
               </Avatar>
               <div>
-                  <Button variant="ghost" className="p-1 h-auto -ml-1" onClick={() => setIsSettingsOpen(true)}>
-                  <DialogTitle className="text-base font-bold flex items-center gap-1">
-                      Jane Doe <ChevronDown className="h-4 w-4" />
+                  <DialogTitle className="text-base font-bold">
+                      Jane Doe
                   </DialogTitle>
-                  </Button>
-                <p className="text-xs text-muted-foreground text-left">
-                  Post to {getAudienceText()}
-                </p>
+                  <Button variant="ghost" className="p-1 h-auto -ml-1 text-xs text-muted-foreground flex items-center gap-1" onClick={() => setIsSettingsOpen(true)}>
+                    Post to {getAudienceText()} <ChevronDown className="h-4 w-4" />
+                </Button>
               </div>
             </div>
           </DialogHeader>
