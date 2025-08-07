@@ -53,7 +53,7 @@ export default function TrendingPractitioners() {
                     <p className="text-xs font-bold">{p.followers.toLocaleString()} Followers</p>
                     <Button
                         size="sm"
-                        className="w-full mt-2"
+                        className="w-full mt-2 rounded-full"
                         variant={isFollowing(p.id) ? 'outline' : 'default'}
                         onClick={() => toggleFollow(p.id)}
                     >
