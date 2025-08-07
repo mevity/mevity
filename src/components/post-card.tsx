@@ -25,6 +25,7 @@ type PostCardProps = {
 
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const AuthorLink = post.author.practitionerId
     ? Link
@@ -38,6 +39,8 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
     if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
     return num.toString();
   };
+
+  const isTruncated = compact && !isExpanded;
 
   return (
     <Card className={cn(compact && "flex flex-col h-full")}>
@@ -60,8 +63,16 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         </div>
       </CardHeader>
       <CardContent className={cn(compact && 'flex-grow')}>
-        <div className={cn("whitespace-pre-wrap", compact ? "line-clamp-2" : "mb-4")}>
-          <ParsedContent content={post.content} />
+        <div 
+          className={cn("whitespace-pre-wrap relative", !compact && "mb-4", isTruncated && "cursor-pointer")}
+          onClick={() => isTruncated && setIsExpanded(true)}
+        >
+          <div className={cn(isTruncated && "line-clamp-2")}>
+            <ParsedContent content={post.content} />
+          </div>
+          {isTruncated && (
+            <div className="absolute bottom-0 left-0 h-full w-full bg-gradient-to-t from-card to-transparent"></div>
+          )}
         </div>
         <div className={cn("relative w-full overflow-hidden rounded-lg", 
                         compact ? (post.imageUrl ? 'aspect-video mt-2' : 'flex-grow') 
