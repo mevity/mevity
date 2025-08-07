@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { users, posts, courses, events } from '@/lib/mock-data';
 import { notFound, useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -27,7 +28,7 @@ export default function MemberProfilePage() {
     (u) => u.role === 'member' && u.username === params.username
   ) as Member | undefined;
 
-  const { getFriendStatus, addFriend, acceptFriend, declineFriend, removeFriend } = useFriend();
+  const { getFriendStatus, addFriend, acceptFriend, declineFriend, removeFriend, friends } = useFriend();
 
   if (!member) {
     notFound();
@@ -103,7 +104,7 @@ export default function MemberProfilePage() {
             <p className="mt-2 text-muted-foreground max-w-prose">{member.bio}</p>
             <div className="flex justify-center md:justify-start items-center gap-6 mt-4">
               <div className="text-center">
-                <p className="font-bold text-lg">123</p>
+                <p className="font-bold text-lg">{friends.length}</p>
                 <p className="text-sm text-muted-foreground">Friends</p>
               </div>
               {renderFriendButton()}
@@ -136,9 +137,18 @@ export default function MemberProfilePage() {
             </div>
         </TabsContent>
         <TabsContent value="friends" className="mt-6">
-           <div className="text-center text-muted-foreground py-16">
-              <p>Friends list will be shown here.</p>
+          {friends.length === 0 ? (
+            <div className="text-center text-muted-foreground py-16">
+              <p>Connect with other members to see their profiles here.</p>
+              <Link href="/discover">
+                <Button className="mt-4">Find Friends</Button>
+              </Link>
             </div>
+          ) : (
+             <div className="text-center text-muted-foreground py-16">
+                <p>Friends list will be shown here.</p>
+              </div>
+          )}
         </TabsContent>
       </Tabs>
     </div>
