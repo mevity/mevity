@@ -11,8 +11,8 @@ import { Button } from '@/components/ui/button';
 import { useGroup } from '@/contexts/GroupContext';
 
 export default function GroupDetailPage() {
-  const params = useParams();
-  const group = groups.find((p) => p.id === params.id);
+  const { id } = useParams() as { id: string };
+  const group = groups.find((p) => p.id === id);
   const { isMember, toggleJoin } = useGroup();
 
   if (!group) {
