@@ -28,7 +28,7 @@ export default function PractitionerProfilePage() {
   );
 
   return (
-    <div className="container mx-auto py-8">
+    <div className="container mx-auto p-6 md:p-8">
       <div className="bg-card rounded-lg shadow-sm p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
           <Avatar className="h-32 w-32">
