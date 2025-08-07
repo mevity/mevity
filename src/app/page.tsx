@@ -30,8 +30,8 @@ function AustraliaFlag() {
 
 function LandingHeader() {
     return (
-        <header className="absolute top-0 left-0 right-0 z-10 p-4 bg-transparent text-white">
-            <div className="container mx-auto flex justify-between items-center">
+        <header className="absolute top-0 left-0 right-0 z-10 text-white">
+            <div className="container mx-auto flex justify-between items-center p-4">
                 <div className="flex items-center gap-6">
                     <Link href="/" className="text-2xl font-bold">
                         mevity
@@ -75,7 +75,7 @@ export default function LandingPage() {
                         data-ai-hint="woman smiling"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-0" />
-                    <div className="container mx-auto px-4 md:px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+                    <div className="container mx-auto p-4 md:px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
                         <div className="text-white max-w-lg">
                             <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
                                 Transform Your Wellness Journey with Mevity
