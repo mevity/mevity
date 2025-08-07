@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { users, posts, courses, events } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Star, Plus } from 'lucide-react';
@@ -14,6 +13,7 @@ import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
 import type { Practitioner } from '@/lib/mock-data';
+import SimilarPractitioners from '@/components/practitioners/similar-practitioners';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
@@ -33,39 +33,81 @@ export default function PractitionerProfilePage() {
 
   return (
     <div className="container mx-auto p-6 md:p-8">
-      <div className="bg-card rounded-lg shadow-sm p-8">
-        <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8">
-          <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
-             <Image 
-                src={practitioner.avatarUrl} 
-                alt={practitioner.name} 
-                fill
-                className="object-cover"
-              />
-          </div>
-          <div className="text-left">
-            <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
-            <p className="text-lg text-primary">{practitioner.specialty}</p>
-            <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
-            <div className="flex items-center gap-6 mt-4">
-              <div className="text-left">
-                <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
-                <p className="text-sm text-muted-foreground">Followers</p>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
+          <div className="bg-card rounded-lg shadow-sm p-8">
+            <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8">
+              <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
+                <Image 
+                    src={practitioner.avatarUrl} 
+                    alt={practitioner.name} 
+                    fill
+                    className="object-cover"
+                  />
               </div>
               <div className="text-left">
-                <div className="flex items-center font-bold text-lg">
-                  {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
+                <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
+                <p className="text-lg text-primary">{practitioner.specialty}</p>
+                <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
+                <div className="flex items-center gap-6 mt-4">
+                  <div className="text-left">
+                    <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
+                    <p className="text-sm text-muted-foreground">Followers</p>
+                  </div>
+                  <div className="text-left">
+                    <div className="flex items-center font-bold text-lg">
+                      {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
+                    </div>
+                    <p className="text-sm text-muted-foreground">Rating</p>
+                  </div>
+                  <Button className="rounded-full">
+                    <Plus className="h-4 w-4" />
+                    Follow
+                  </Button>
+                  <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
                 </div>
-                <p className="text-sm text-muted-foreground">Rating</p>
               </div>
-              <Button className="rounded-full">
-                <Plus className="h-4 w-4" />
-                Follow
-              </Button>
-              <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
             </div>
           </div>
+
+          <Tabs defaultValue="posts" className="mt-8">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="posts">Posts</TabsTrigger>
+              <TabsTrigger value="courses">Courses</TabsTrigger>
+              <TabsTrigger value="events">Events</TabsTrigger>
+            </TabsList>
+            <TabsContent value="posts" className="mt-6">
+              <div className="space-y-6 max-w-2xl mx-auto">
+                {practitionerPosts.length > 0 ? (
+                  practitionerPosts.map((post) => <PostCard key={post.id} post={post} />)
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No posts yet.</p>
+                )}
+              </div>
+            </TabsContent>
+            <TabsContent value="courses" className="mt-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {courses.length > 0 ? (
+                  courses.map((course) => <CourseCard key={course.id} course={course} />)
+                ) : (
+                  <p className="text-center text-muted-foreground py-8 col-span-full">No courses available.</p>
+                )}
+              </div>
+            </TabsContent>
+            <TabsContent value="events" className="mt-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {events.length > 0 ? (
+                  events.map((event) => <EventCard key={event.id} event={event} />)
+                ) : (
+                  <p className="text-center text-muted-foreground py-8 col-span-full">No upcoming events.</p>
+                )}
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
+        <aside className="space-y-6">
+          <SimilarPractitioners currentPractitionerId={practitioner.id} />
+        </aside>
       </div>
 
       <BookingWidget 
@@ -73,41 +115,6 @@ export default function PractitionerProfilePage() {
         isOpen={isBookingOpen}
         onOpenChange={setIsBookingOpen}
       />
-
-      <Tabs defaultValue="posts" className="mt-8">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="posts">Posts</TabsTrigger>
-          <TabsTrigger value="courses">Courses</TabsTrigger>
-          <TabsTrigger value="events">Events</TabsTrigger>
-        </TabsList>
-        <TabsContent value="posts" className="mt-6">
-          <div className="space-y-6 max-w-2xl mx-auto">
-            {practitionerPosts.length > 0 ? (
-              practitionerPosts.map((post) => <PostCard key={post.id} post={post} />)
-            ) : (
-              <p className="text-center text-muted-foreground py-8">No posts yet.</p>
-            )}
-          </div>
-        </TabsContent>
-        <TabsContent value="courses" className="mt-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {courses.length > 0 ? (
-              courses.map((course) => <CourseCard key={course.id} course={course} />)
-            ) : (
-              <p className="text-center text-muted-foreground py-8 col-span-full">No courses available.</p>
-            )}
-          </div>
-        </TabsContent>
-        <TabsContent value="events" className="mt-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.length > 0 ? (
-              events.map((event) => <EventCard key={event.id} event={event} />)
-            ) : (
-              <p className="text-center text-muted-foreground py-8 col-span-full">No upcoming events.</p>
-            )}
-          </div>
-        </TabsContent>
-      </Tabs>
     </div>
   );
 }
