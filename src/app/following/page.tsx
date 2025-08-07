@@ -22,7 +22,7 @@ export default function FollowingPage() {
       
       {followedPractitioners.length === 0 ? (
         <div className="text-center text-muted-foreground py-16">
-          <p>Posts from people you follow will appear here.</p>
+          <p>Once you follow a practitioner, their latest posts will appear here.</p>
           <Link href="/practitioners">
             <Button className="mt-4">Find Practitioners to Follow</Button>
           </Link>
