@@ -12,7 +12,7 @@ import { useRouter } from 'next/navigation';
 
 function LandingHeader() {
     return (
-        <header className="relative z-10 bg-background/80 backdrop-blur-sm">
+        <header className="relative z-10 bg-sidebar/80 backdrop-blur-sm">
             <div className="container mx-auto p-4">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-6">
