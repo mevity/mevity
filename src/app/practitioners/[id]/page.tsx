@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { users, posts, courses, events } from '@/lib/mock-data';
+import { users, posts, courses, events, testimonials } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,14 @@ import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
 import type { Practitioner } from '@/lib/mock-data';
 import SimilarPractitioners from '@/components/practitioners/similar-practitioners';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import TestimonialCard from '@/components/practitioners/testimonial-card';
 
 export default function PractitionerProfilePage() {
   const { id } = useParams();
@@ -75,10 +83,11 @@ export default function PractitionerProfilePage() {
           </div>
 
           <Tabs defaultValue="posts" className="mt-8">
-            <TabsList className="grid w-full grid-cols-3">
+            <TabsList className="grid w-full grid-cols-4">
               <TabsTrigger value="posts">Posts</TabsTrigger>
               <TabsTrigger value="courses">Courses</TabsTrigger>
               <TabsTrigger value="events">Events</TabsTrigger>
+              <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
             </TabsList>
             <TabsContent value="posts" className="mt-6">
               <div className="space-y-6 max-w-2xl mx-auto">
@@ -106,6 +115,31 @@ export default function PractitionerProfilePage() {
                   <p className="text-center text-muted-foreground py-8 col-span-full">No upcoming events.</p>
                 )}
               </div>
+            </TabsContent>
+            <TabsContent value="testimonials" className="mt-6">
+              <Carousel
+                opts={{
+                  align: 'start',
+                }}
+                className="w-full relative"
+              >
+                <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
+                    <div className="flex items-center gap-2">
+                        <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
+                        <CarouselNext className="relative top-auto right-auto -translate-y-0" />
+                    </div>
+                </div>
+                <CarouselContent className="-ml-4">
+                  {testimonials.map((testimonial) => (
+                    <CarouselItem key={testimonial.id} className="pl-4 md:basis-1/2">
+                      <div className="h-full">
+                        <TestimonialCard testimonial={testimonial} />
+                      </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+              </Carousel>
             </TabsContent>
           </Tabs>
         </div>

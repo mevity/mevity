@@ -88,6 +88,13 @@ export type Story = {
   imageHint: string;
 };
 
+export type Testimonial = {
+  id: string;
+  author: string;
+  rating: number;
+  content: string;
+};
+
 export const users: User[] = [
   {
     id: '1',
@@ -354,4 +361,31 @@ export const groups: Group[] = [
     coverImageUrl: 'https://i.ibb.co/8mjcBDg/group-3.png',
     imageHint: 'zen stones',
   },
+];
+
+export const testimonials: Testimonial[] = [
+  {
+    id: '1',
+    author: 'Jane Doe',
+    rating: 5,
+    content: "Dr. Reed's guidance has been life-changing. Her mindfulness techniques helped me navigate a very stressful period in my life with a sense of calm I never thought possible.",
+  },
+  {
+    id: '2',
+    author: 'John Wellness',
+    rating: 5,
+    content: 'The "Mindful Meditation for Beginners" course was the perfect introduction. Clear, concise, and incredibly effective. I feel more centered and focused every day.',
+  },
+  {
+    id: '3',
+    author: 'Alex Johnson',
+    rating: 4,
+    content: "A wealth of knowledge and a truly compassionate practitioner. The sessions are insightful and have given me practical tools to manage my anxiety.",
+  },
+  {
+    id: '4',
+    author: 'Samantha Lee',
+    rating: 5,
+    content: "I was skeptical about online sessions, but Dr. Reed creates a warm and supportive environment. I've learned so much and highly recommend her.",
+  }
 ];
