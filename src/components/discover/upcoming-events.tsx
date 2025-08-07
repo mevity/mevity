@@ -31,7 +31,7 @@ export default function UpcomingEvents() {
         </div>
         <CarouselContent className="-ml-4">
           {upcoming.map((event, index) => (
-            <CarouselItem key={`${event.id}-${index}`} className="pl-4 sm:basis-1/2 lg:basis-1/4">
+            <CarouselItem key={`${event.id}-${index}`} className="pl-4 basis-4/5 md:basis-1/2 lg:basis-1/4">
               <Card className="flex flex-col h-full">
                 <CardHeader className="p-0">
                     <div className="relative aspect-video w-full">

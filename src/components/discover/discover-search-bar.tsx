@@ -24,7 +24,7 @@ export default function DiscoverSearchBar() {
   };
 
   return (
-    <div className="bg-card p-6 rounded-lg shadow-sm">
+    <div className="bg-card p-4 md:p-6 rounded-lg shadow-sm">
       <div className="relative mb-4">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <Input

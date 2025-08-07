@@ -35,7 +35,7 @@ export default function PopularGroups() {
         </div>
         <CarouselContent className="-ml-4">
           {groups.map((group) => (
-            <CarouselItem key={group.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+            <CarouselItem key={group.id} className="pl-4 basis-4/5 md:basis-1/2 lg:basis-1/3">
               <Card className="flex flex-col h-full">
                 <CardHeader>
                     <div className="relative h-32 w-full">
