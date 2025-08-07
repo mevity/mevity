@@ -21,6 +21,17 @@ const modalities = [
     ],
   },
   {
+    category: 'Energy Healing & Spiritual Therapies',
+    items: [
+      'Reiki Practitioners',
+      'Pranic Healing Practitioners',
+      'Crystal Healers',
+      'Sound Healers',
+      'Polarity Therapists',
+      'Reflexologists',
+    ],
+  },
+  {
     category: 'Holistic & Alternative Medicine',
     items: [
       'Ayurvedic Practitioners',
@@ -33,17 +44,6 @@ const modalities = [
       'Integrative Medicine Practitioners',
       'Functional Medicine Practitioners',
       'Tibetan Medicine Practitioners',
-    ],
-  },
-  {
-    category: 'Energy Healing & Spiritual Therapies',
-    items: [
-      'Reiki Practitioners',
-      'Pranic Healing Practitioners',
-      'Crystal Healers',
-      'Sound Healers',
-      'Polarity Therapists',
-      'Reflexologists',
     ],
   },
   {
@@ -110,6 +110,10 @@ const modalities = [
   },
 ];
 
+const createSlug = (text: string) => {
+  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+}
+
 export default function ModalityList() {
   return (
     <Card>
@@ -138,7 +142,7 @@ export default function ModalityList() {
               <ul className="space-y-2">
                 {category.items.map((item) => (
                   <li key={item}>
-                    <Link href={`/find?modality=${encodeURIComponent(item)}`}>
+                    <Link href={`/find/${createSlug(item)}`}>
                       <p className="text-muted-foreground pb-2 border-b border-border transition-all duration-300 hover:text-card-foreground">
                         {item}
                       </p>
