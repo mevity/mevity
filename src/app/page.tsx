@@ -8,7 +8,6 @@ import { ArrowRight, Filter, MapPin, Search, LocateFixed, User, ChevronDown } fr
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import PractitionerSection from '@/components/practitioner-section';
 
 
 function LandingHeader() {
@@ -70,7 +69,7 @@ export default function LandingPage() {
                 </div>
                 <main className="relative z-10 py-24 md:py-32">
                     <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                        <div className="text-white text-center md:text-left">
+                        <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
                                 Transform Your Wellness Journey with Mevity
                             </h1>
@@ -111,7 +110,6 @@ export default function LandingPage() {
                     </div>
                 </main>
             </div>
-            <PractitionerSection />
         </div>
     );
 }
