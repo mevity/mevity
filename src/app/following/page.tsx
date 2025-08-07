@@ -56,10 +56,10 @@ export default function FollowingPage() {
                     <Button className="w-full">View Profile</Button>
                   </Link>
                   <Button
-                    variant={isFollowing(p.id) ? 'default' : 'outline'}
+                    variant={isFollowing(p.id) ? 'outline' : 'default'}
                     onClick={() => toggleFollow(p.id)}
                   >
-                    {isFollowing(p.id) ? 'Following' : 'Unfollow'}
+                    {isFollowing(p.id) ? 'Unfollow' : 'Follow'}
                   </Button>
                 </div>
               </Card>
