@@ -22,7 +22,8 @@ import type { Member } from '@/lib/mock-data';
 import { useFriend } from '@/contexts/FriendContext';
 
 export default function MemberProfilePage() {
-  const { username } = useParams() as { username: string };
+  const params = useParams();
+  const username = params.username as string;
   
   const member = users.find(
     (u) => u.role === 'member' && u.username === username

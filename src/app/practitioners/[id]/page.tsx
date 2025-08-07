@@ -16,7 +16,8 @@ import type { Practitioner } from '@/lib/mock-data';
 import SimilarPractitioners from '@/components/practitioners/similar-practitioners';
 
 export default function PractitionerProfilePage() {
-  const { id } = useParams() as { id: string };
+  const params = useParams();
+  const id = params.id as string;
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   
   const practitioner = users.find(
