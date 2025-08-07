@@ -44,6 +44,7 @@ export default function PractitionerProfilePage({ params }: { params: { id: stri
                 <p className="text-sm text-muted-foreground">Rating</p>
               </div>
               <Button>Follow</Button>
+              <Button variant="outline">Book a Session</Button>
             </div>
           </div>
         </div>
