@@ -25,7 +25,7 @@ type PostCardProps = {
 
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(compact);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const AuthorLink = post.author.practitionerId
     ? Link
@@ -88,27 +88,35 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       </CardContent>
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
-            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Heart className="h-10 w-10" />
-            </Button>
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
+            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+              <Heart className="h-5 w-5" />
+            </div>
+          </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80" onClick={() => !compact && setShowComments(!showComments)}>
-                <MessageCircle className="h-10 w-10" />
-            </Button>
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full" onClick={() => !compact && setShowComments(!showComments)}>
+            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+                <MessageCircle className="h-5 w-5" />
+            </div>
+          </Button>
              <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Bookmark className="h-10 w-10" />
-            </Button>
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
+            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+                <Bookmark className="h-5 w-5" />
+            </div>
+          </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Share2 className="h-10 w-10" />
-            </Button>
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
+            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+                <Share2 className="h-5 w-5" />
+            </div>
+          </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
         </div>
       </CardFooter>
