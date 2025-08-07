@@ -58,18 +58,22 @@ export default function PractitionerProfilePage() {
                       className="object-cover"
                     />
                 </div>
-                 <Button
-                  onClick={() => toggleFollow(practitioner.id)}
-                  variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
-                  className="w-full rounded-full"
-                >
-                  {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
-                  {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
-                </Button>
               </div>
               <div className="text-left">
-                <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
-                <p className="text-lg text-primary">{practitioner.specialty}</p>
+                <div className="flex justify-between items-start">
+                  <div>
+                    <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
+                    <p className="text-lg text-primary">{practitioner.specialty}</p>
+                  </div>
+                  <Button
+                    onClick={() => toggleFollow(practitioner.id)}
+                    variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
+                    className="rounded-full"
+                  >
+                    {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
+                    {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
+                  </Button>
+                </div>
                 <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
               </div>
             </div>
