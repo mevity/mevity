@@ -113,7 +113,7 @@ const modalities = [
   
   // Distribute categories into three columns
   const columns: typeof modalities[] = [[], [], []];
-  const groupSizes = [3, 3, 3]; 
+  const groupSizes = [4, 3, 2]; 
 
   let currentCategoryIndex = 0;
   for (let i = 0; i < 3; i++) {
