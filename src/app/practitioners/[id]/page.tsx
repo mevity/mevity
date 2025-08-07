@@ -46,7 +46,7 @@ export default function PractitionerProfilePage() {
               </div>
               <div className="text-center">
                 <div className="flex items-center font-bold text-lg">
-                  {practitioner.rating} <Star className="h-5 w-5 ml-1 fill-accent text-accent" />
+                  {practitioner.rating} <Star className="h-5 w-5 ml-1 fill-yellow-400 text-yellow-400" />
                 </div>
                 <p className="text-sm text-muted-foreground">Rating</p>
               </div>
