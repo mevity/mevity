@@ -85,7 +85,7 @@ function PostSettingsDialog({
                         <User className="h-5 w-5" />
                     </div>
                     <div>
-                        <p className="font-semibold">Connections only</p>
+                        <p className="font-semibold">Network only</p>
                         <p className="text-sm text-muted-foreground">Your followers on Mevity</p>
                     </div>
                   </div>
@@ -123,7 +123,7 @@ export default function CreatePost() {
   const getAudienceText = () => {
     switch(audience) {
       case 'anyone': return 'Anyone';
-      case 'connections': return 'Connections only';
+      case 'connections': return 'Network only';
       case 'group': return 'A group';
       default: return 'Anyone';
     }
