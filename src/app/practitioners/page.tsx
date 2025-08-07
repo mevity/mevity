@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -11,7 +12,7 @@ export default function PractitionersPage() {
       <h1 className="text-3xl font-bold mb-6 font-headline">Find a Practitioner</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {practitioners.map((p) => (
-          <Card key={p.id} className="flex flex-col">
+          <Card key={p.id} className="flex flex-col p-4">
             <CardHeader className="items-center text-center">
               <Avatar className="h-24 w-24 mb-4">
                 <AvatarImage src={p.avatarUrl} alt={p.name} />
