@@ -45,7 +45,7 @@ export default function PractitionersPage() {
             </CardContent>
             <div className="p-6 pt-0 flex items-center gap-2">
                <Link href={`/practitioners/${p.id}`} passHref className="flex-1">
-                <Button className="w-full">View Profile</Button>
+                <Button className="w-full rounded-full">View Profile</Button>
               </Link>
               <Button
                 variant={isFollowing(p.id) ? 'default' : 'outline'}
