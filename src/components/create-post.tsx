@@ -46,7 +46,7 @@ export default function CreatePost() {
           </div>
         </Card>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl bg-card px-12">
+      <DialogContent className="sm:max-w-2xl bg-card px-6">
         <DialogHeader>
           <div className="flex items-center gap-3">
             <Avatar>
@@ -80,7 +80,7 @@ export default function CreatePost() {
             </DialogClose>
           </div>
         </DialogHeader>
-        <div className="py-4 bg-background rounded-lg">
+        <div className="py-4 px-6 bg-background rounded-lg">
           <div className="space-y-2">
             <Input placeholder="Short title of this post" className="text-lg border-none focus-visible:ring-0 px-2 bg-transparent" />
             <Textarea
