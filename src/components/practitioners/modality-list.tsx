@@ -37,19 +37,6 @@ const modalities = [
       ],
     },
     {
-      category: 'Nutrition & Herbal Therapies',
-      items: [
-        'Aromatherapists',
-        'Flower Essence Therapists',
-        'Nutritionists',
-        'Functional Nutritionists',
-        'Ayurvedic Nutritionists',
-        'Dietitians',
-        'Weight Loss Coaches',
-        'Allergy Specialists',
-      ],
-    },
-    {
       category: 'Energy Healing & Spiritual Therapies',
       items: [
         'Reiki Practitioners',
@@ -109,13 +96,19 @@ const modalities = [
         'Infant Massage Therapists',
       ],
     },
-  ];
-  
-  // Distribute categories into three columns for better visual balance
-  const columns: typeof modalities[] = [
-    modalities.slice(0, 3), 
-    modalities.slice(3, 6),
-    modalities.slice(6, 9)
+    {
+      category: 'Nutrition & Herbal Therapies',
+      items: [
+        'Aromatherapists',
+        'Flower Essence Therapists',
+        'Nutritionists',
+        'Functional Nutritionists',
+        'Ayurvedic Nutritionists',
+        'Dietitians',
+        'Weight Loss Coaches',
+        'Allergy Specialists',
+      ],
+    },
   ];
   
 
@@ -140,27 +133,23 @@ export default function ModalityList() {
         </div>
       </CardHeader>
       <CardContent className="p-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4">
-          {columns.map((column, colIndex) => (
-            <div key={colIndex} className="space-y-6">
-              {column.map((category) => (
-                <div key={category.category}>
-                  <h3 className="text-lg font-bold font-headline mb-3">{category.category}</h3>
-                  <ul className="space-y-2">
-                    {category.items.map((item) => (
-                      <li key={item}>
-                        <Link href={`/practitioners?modality=${encodeURIComponent(item)}`}>
-                          <p className="text-muted-foreground hover:text-primary hover:underline underline-offset-4 pb-2 border-b border-transparent hover:border-primary/20 transition-all duration-300">
-                            {item}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6 [column-fill:balance]">
+            {modalities.map((category) => (
+            <div key={category.category} className="break-inside-avoid">
+                <h3 className="text-lg font-bold font-headline mb-3">{category.category}</h3>
+                <ul className="space-y-2">
+                {category.items.map((item) => (
+                    <li key={item}>
+                    <Link href={`/practitioners?modality=${encodeURIComponent(item)}`}>
+                        <p className="text-muted-foreground hover:text-primary hover:underline underline-offset-4 pb-2 border-b border-transparent hover:border-primary/20 transition-all duration-300">
+                        {item}
+                        </p>
+                    </Link>
+                    </li>
+                ))}
+                </ul>
             </div>
-          ))}
+            ))}
         </div>
       </CardContent>
     </Card>
