@@ -1,4 +1,5 @@
 
+'use client';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -7,7 +8,8 @@ import { ArrowRight, Filter, Search, User, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-
+import { useSearch } from '@/contexts/SearchContext';
+import { useRouter } from 'next/navigation';
 
 function LandingHeader() {
     return (
@@ -52,6 +54,13 @@ function LandingHeader() {
 }
 
 export default function LandingPage() {
+    const { searchQuery, setSearchQuery } = useSearch();
+    const router = useRouter();
+
+    const handleSearch = () => {
+        router.push('/practitioners');
+    };
+
     return (
         <div className="bg-background">
             <LandingHeader />
@@ -90,23 +99,27 @@ export default function LandingPage() {
 
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="flex flex-col sm:flex-row gap-2">
-                                        <div className="relative flex-grow">
-                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                            <Input 
-                                                placeholder="Search by specialty, name, or location..." 
-                                                className="pl-10 h-12 text-base" 
-                                            />
+                                    <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
+                                        <div className="flex flex-col sm:flex-row gap-2">
+                                            <div className="relative flex-grow">
+                                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                                <Input
+                                                    placeholder="Search by specialty, name, or location..."
+                                                    className="pl-10 h-12 text-base"
+                                                    value={searchQuery}
+                                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                                />
+                                            </div>
                                         </div>
-                                    </div>
-                                    <div className="mt-4 flex items-center justify-between">
-                                        <Button variant="default" className="w-full">
-                                            Search
-                                        </Button>
-                                        <Button variant="ghost" className="text-primary gap-2 ml-4">
-                                            <Filter className="h-4 w-4"/> Filter
-                                        </Button>
-                                    </div>
+                                        <div className="mt-4 flex items-center justify-between">
+                                            <Button type="submit" variant="default" className="w-full">
+                                                Search
+                                            </Button>
+                                            <Button variant="ghost" className="text-primary gap-2 ml-4">
+                                                <Filter className="h-4 w-4"/> Filter
+                                            </Button>
+                                        </div>
+                                    </form>
                                 </CardContent>
                             </Card>
                         </div>

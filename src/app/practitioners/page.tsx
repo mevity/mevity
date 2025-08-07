@@ -8,15 +8,23 @@ import { Button } from '@/components/ui/button';
 import { practitioners } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 import { useFollow } from '@/contexts/FollowContext';
+import { useSearch } from '@/contexts/SearchContext';
 
 export default function PractitionersPage() {
   const { isFollowing, toggleFollow } = useFollow();
+  const { searchQuery } = useSearch();
+
+  const filteredPractitioners = practitioners.filter(p => 
+    p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.specialty.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    p.bio.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <div className="container mx-auto p-6 md:p-8">
       <h1 className="text-3xl font-bold mb-6 font-headline">Find a Practitioner</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {practitioners.map((p) => (
+        {filteredPractitioners.map((p) => (
           <Card key={p.id} className="flex flex-col p-4">
             <CardHeader className="items-center text-center">
               <Avatar className="h-24 w-24 mb-4">
