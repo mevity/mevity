@@ -50,6 +50,7 @@ export default function PractitionersPage() {
               <Button
                 variant={isFollowing(p.id) ? 'default' : 'outline'}
                 onClick={() => toggleFollow(p.id)}
+                className="rounded-full"
               >
                 {isFollowing(p.id) ? 'Following' : 'Follow'}
               </Button>

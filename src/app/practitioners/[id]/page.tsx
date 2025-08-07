@@ -50,7 +50,7 @@ export default function PractitionerProfilePage() {
                 </div>
                 <p className="text-sm text-muted-foreground">Rating</p>
               </div>
-              <Button>Follow</Button>
+              <Button className="rounded-full">Follow</Button>
               <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
             </div>
           </div>

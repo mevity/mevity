@@ -58,6 +58,7 @@ export default function FollowingPage() {
                   <Button
                     variant={isFollowing(p.id) ? 'outline' : 'default'}
                     onClick={() => toggleFollow(p.id)}
+                    className="rounded-full"
                   >
                     {isFollowing(p.id) ? 'Unfollow' : 'Follow'}
                   </Button>
