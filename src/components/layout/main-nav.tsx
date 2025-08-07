@@ -48,12 +48,12 @@ export default function MainNav() {
         </div>
       </SidebarHeader>
       <div className="relative p-2">
-        <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
+        <div className="absolute inset-y-0 left-0 flex items-center pl-5 pointer-events-none">
           <Search className="h-5 w-5 text-muted-foreground" />
         </div>
         <SidebarInput
           placeholder="Search..."
-          className="pl-10 h-10 rounded-full bg-white"
+          className="pl-12 h-10 rounded-full bg-white"
         />
       </div>
       <SidebarContent>
