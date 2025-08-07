@@ -70,7 +70,7 @@ export default function LandingPage() {
                 </div>
                 <div className="relative z-10">
                     <LandingHeader />
-                    <main className="py-24 md:py-[100px]">
+                    <main className="py-24">
                         <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                             <div className="text-white text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
