@@ -15,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import { MessageCircle, Heart, Share2 } from 'lucide-react';
 import type { Post } from '@/lib/mock-data';
 import CommentSection from './comment-section';
+import ParsedContent from './parsed-content';
 
 type PostCardProps = {
   post: Post;
@@ -51,7 +52,9 @@ export default function PostCard({ post }: PostCardProps) {
         </div>
       </CardHeader>
       <CardContent>
-        <p className="mb-4 whitespace-pre-wrap">{post.content}</p>
+        <div className="mb-4 whitespace-pre-wrap">
+          <ParsedContent content={post.content} />
+        </div>
         {post.imageUrl && (
           <div className="relative aspect-video w-full overflow-hidden rounded-lg">
             <Image
