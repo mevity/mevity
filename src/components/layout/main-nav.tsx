@@ -16,11 +16,11 @@ import {
   Home,
   Users,
   Search,
-  LayoutGrid,
   Compass,
   UserCheck,
   ShieldCheck,
   Settings,
+  Heart,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -30,7 +30,7 @@ const navItems = [
   { href: '/following', icon: UserCheck, label: 'Following' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
-  { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
+  { href: '/practitioners', icon: Heart, label: 'Practitioners' },
   { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
 ];
 
@@ -59,13 +59,14 @@ export default function MainNav() {
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
                 asChild
+                size="lg"
                 isActive={pathname.startsWith(item.href)}
                 tooltip={{
                   children: item.label,
                 }}
               >
                 <Link href={item.href}>
-                  <item.icon />
+                  <item.icon className="h-7 w-7" />
                   <span>{item.label}</span>
                 </Link>
               </SidebarMenuButton>
