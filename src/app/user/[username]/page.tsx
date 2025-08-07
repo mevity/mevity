@@ -74,10 +74,14 @@ export default function MemberProfilePage() {
           </Button>
         </MenubarTrigger>
         <MenubarContent>
-          <MenubarItem onClick={() => removeFriend(member.id)}>
-            <UserX className="mr-2 h-4 w-4" /> Remove Friend
-          </MenubarItem>
-          <MenubarSeparator />
+          {friendStatus === 'accepted' && (
+            <>
+              <MenubarItem onClick={() => removeFriend(member.id)}>
+                <UserX className="mr-2 h-4 w-4" /> Remove Friend
+              </MenubarItem>
+              <MenubarSeparator />
+            </>
+          )}
           <MenubarItem className="text-destructive focus:text-destructive">
             <ShieldBan className="mr-2 h-4 w-4" /> Block
           </MenubarItem>
@@ -108,7 +112,7 @@ export default function MemberProfilePage() {
         </div>
       </div>
       
-      {friendStatus === 'accepted' && renderFriendMenuBar()}
+      {renderFriendMenuBar()}
 
 
       <Tabs defaultValue="posts" className="mt-8">
