@@ -8,7 +8,7 @@ import { notFound, useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Star } from 'lucide-react';
+import { Star, Plus } from 'lucide-react';
 import PostCard from '@/components/post-card';
 import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
@@ -50,7 +50,10 @@ export default function PractitionerProfilePage() {
                 </div>
                 <p className="text-sm text-muted-foreground">Rating</p>
               </div>
-              <Button className="rounded-full">Follow</Button>
+              <Button className="rounded-full">
+                <Plus className="h-4 w-4" />
+                Follow
+              </Button>
               <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
             </div>
           </div>

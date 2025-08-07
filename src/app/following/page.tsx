@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Star } from 'lucide-react';
+import { Star, Plus } from 'lucide-react';
 
 export default function FollowingPage() {
   const { followedPractitioners, isFollowing, toggleFollow } = useFollow();
@@ -60,6 +60,7 @@ export default function FollowingPage() {
                     onClick={() => toggleFollow(p.id)}
                     className="rounded-full"
                   >
+                    {!isFollowing(p.id) && <Plus className="h-4 w-4" />}
                     {isFollowing(p.id) ? 'Unfollow' : 'Follow'}
                   </Button>
                 </div>

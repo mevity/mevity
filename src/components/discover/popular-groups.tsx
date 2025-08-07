@@ -4,7 +4,7 @@
 import { groups } from '@/lib/mock-data';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardFooter, CardContent } from '@/components/ui/card';
-import { Users, Newspaper } from 'lucide-react';
+import { Users, Newspaper, Plus } from 'lucide-react';
 import Image from 'next/image';
 import { useGroup } from '@/contexts/GroupContext';
 import {
@@ -56,6 +56,7 @@ export default function PopularGroups() {
                 </CardContent>
                 <CardFooter>
                   <Button onClick={() => toggleJoin(group.id)} className="w-full rounded-full">
+                    {!isMember(group.id) && <Plus className="h-4 w-4" />}
                     {isMember(group.id) ? 'Joined' : 'Join Group'}
                   </Button>
                 </CardFooter>

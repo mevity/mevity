@@ -14,6 +14,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
+import { Plus } from 'lucide-react';
 
 export default function TrendingPractitioners() {
   const { isFollowing, toggleFollow } = useFollow();
@@ -56,6 +57,7 @@ export default function TrendingPractitioners() {
                         variant={isFollowing(p.id) ? 'outline' : 'default'}
                         onClick={() => toggleFollow(p.id)}
                     >
+                        {!isFollowing(p.id) && <Plus className="h-4 w-4" />}
                         {isFollowing(p.id) ? 'Following' : 'Follow'}
                     </Button>
                     </CardContent>

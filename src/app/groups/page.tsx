@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { groups } from '@/lib/mock-data';
-import { Users } from 'lucide-react';
+import { Users, Plus } from 'lucide-react';
 import { useGroup } from '@/contexts/GroupContext';
 
 export default function GroupsPage() {
@@ -46,6 +46,7 @@ export default function GroupsPage() {
                 </Button>
               </Link>
               <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'} className="rounded-full">
+                {!isMember(group.id) && <Plus className="h-4 w-4" />}
                 {isMember(group.id) ? 'Joined' : 'Join'}
               </Button>
             </div>
