@@ -1,0 +1,88 @@
+import { practitioners, posts, courses, events } from '@/lib/mock-data';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Star } from 'lucide-react';
+import PostCard from '@/components/post-card';
+import CourseCard from '@/components/course-card';
+import EventCard from '@/components/event-card';
+
+export default function PractitionerProfilePage({ params }: { params: { id: string } }) {
+  const practitioner = practitioners.find((p) => p.id === params.id);
+
+  if (!practitioner) {
+    notFound();
+  }
+
+  const practitionerPosts = posts.filter(
+    (post) => post.author.practitionerId === practitioner.id
+  );
+
+  return (
+    <div className="container mx-auto py-8">
+      <div className="bg-card rounded-lg shadow-sm p-8">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
+          <Avatar className="h-32 w-32">
+            <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} />
+            <AvatarFallback>{practitioner.name.charAt(0)}</AvatarFallback>
+          </Avatar>
+          <div className="text-center md:text-left">
+            <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
+            <p className="text-lg text-primary">{practitioner.specialty}</p>
+            <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
+            <div className="flex justify-center md:justify-start items-center gap-6 mt-4">
+              <div className="text-center">
+                <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
+                <p className="text-sm text-muted-foreground">Followers</p>
+              </div>
+              <div className="text-center">
+                <div className="flex items-center font-bold text-lg">
+                  {practitioner.rating} <Star className="h-5 w-5 ml-1 fill-accent text-accent" />
+                </div>
+                <p className="text-sm text-muted-foreground">Rating</p>
+              </div>
+              <Button>Follow</Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Tabs defaultValue="posts" className="mt-8">
+        <TabsList className="grid w-full grid-cols-3">
+          <TabsTrigger value="posts">Posts</TabsTrigger>
+          <TabsTrigger value="courses">Courses</TabsTrigger>
+          <TabsTrigger value="events">Events</TabsTrigger>
+        </TabsList>
+        <TabsContent value="posts" className="mt-6">
+          <div className="space-y-6 max-w-2xl mx-auto">
+            {practitionerPosts.length > 0 ? (
+              practitionerPosts.map((post) => <PostCard key={post.id} post={post} />)
+            ) : (
+              <p className="text-center text-muted-foreground py-8">No posts yet.</p>
+            )}
+          </div>
+        </TabsContent>
+        <TabsContent value="courses" className="mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {courses.length > 0 ? (
+              courses.map((course) => <CourseCard key={course.id} course={course} />)
+            ) : (
+              <p className="text-center text-muted-foreground py-8 col-span-full">No courses available.</p>
+            )}
+          </div>
+        </TabsContent>
+        <TabsContent value="events" className="mt-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {events.length > 0 ? (
+              events.map((event) => <EventCard key={event.id} event={event} />)
+            ) : (
+              <p className="text-center text-muted-foreground py-8 col-span-full">No upcoming events.</p>
+            )}
+          </div>
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
