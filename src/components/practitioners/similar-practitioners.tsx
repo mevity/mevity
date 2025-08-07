@@ -32,9 +32,9 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               <AvatarImage src={p.avatarUrl} alt={p.name} />
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div className="flex-1">
-                <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
-                <p className="text-sm text-muted-foreground">{p.specialty}</p>
+            <div className="flex-grow">
+              <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
+              <p className="text-sm text-muted-foreground">{p.specialty}</p>
             </div>
             <Button
               variant={isFollowing(p.id) ? 'outline' : 'default'}
@@ -42,7 +42,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               className="rounded-full flex-shrink-0 ml-auto"
               onClick={() => toggleFollow(p.id)}
             >
-              {!isFollowing(p.id) && <Plus className="mr-1 h-4 w-4" />}
+              <Plus className="mr-1 h-4 w-4" />
               {isFollowing(p.id) ? 'Following' : 'Follow'}
             </Button>
           </div>
