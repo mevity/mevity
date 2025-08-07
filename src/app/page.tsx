@@ -60,6 +60,8 @@ export default function LandingPage() {
         // For now, it will just navigate to the practitioners page.
         router.push('/practitioners');
     };
+    
+    const popularTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss"];
 
     return (
         <div className="bg-background">
@@ -118,6 +120,22 @@ export default function LandingPage() {
                                             </Button>
                                         </div>
                                     </form>
+                                    <div className="mt-4 pt-4 border-t border-border/50">
+                                        <h4 className="text-sm font-semibold text-muted-foreground mb-2">Popular Health Topics:</h4>
+                                        <div className="flex flex-wrap gap-2">
+                                            {popularTopics.map(topic => (
+                                                <Button 
+                                                    key={topic} 
+                                                    variant="outline" 
+                                                    size="sm" 
+                                                    className="bg-transparent hover:bg-primary/10"
+                                                    onClick={() => router.push('/practitioners')}
+                                                >
+                                                    {topic}
+                                                </Button>
+                                            ))}
+                                        </div>
+                                    </div>
                                 </CardContent>
                             </Card>
                         </div>
