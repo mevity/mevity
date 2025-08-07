@@ -51,7 +51,6 @@ export default function RootLayout({
               </FollowProvider>
             </FriendProvider>
           </AuthProvider>
-          <Toaster />
         </ThemeProvider>
       </body>
     </html>

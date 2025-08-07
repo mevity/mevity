@@ -1,5 +1,6 @@
 
 
+
 "use client"
 
 import * as React from "react"
@@ -22,6 +23,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { useAuth } from "@/contexts/AuthContext"
+import { Toaster } from "./toaster"
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
@@ -329,7 +331,19 @@ const SidebarRail = React.forwardRef<
 SidebarRail.displayName = "SidebarRail"
 
 
-const protectedRoutes = ['/feed', '/following', '/moderation', '/settings'];
+const ClientOnly = ({ children }: { children: React.ReactNode }) => {
+  const [hasMounted, setHasMounted] = React.useState(false);
+
+  React.useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  if (!hasMounted) {
+    return null;
+  }
+
+  return <>{children}</>;
+};
 
 const SidebarInset = React.forwardRef<
   HTMLDivElement,
@@ -353,7 +367,10 @@ const SidebarInset = React.forwardRef<
       )}
       {...props}
     >
-      {children}
+      <ClientOnly>
+        {children}
+        <Toaster />
+      </ClientOnly>
     </main>
   )
 })
