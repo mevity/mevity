@@ -46,12 +46,6 @@ export default function MainNav() {
             </Link>
           <ThemeToggle />
         </div>
-         <div className="relative p-2 pt-0">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-5 pointer-events-none">
-              <Search className="h-4 w-4 text-muted-foreground" />
-            </div>
-            <SidebarInput placeholder="Search" className="h-10 rounded-full pl-10 bg-white dark:bg-card" />
-        </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
