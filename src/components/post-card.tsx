@@ -25,7 +25,7 @@ type PostCardProps = {
 
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(compact);
 
   const AuthorLink = post.author.practitionerId
     ? Link
@@ -40,7 +40,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
     return num.toString();
   };
 
-  const isTruncated = compact && !isExpanded && !!post.imageUrl;
+  const isTruncated = !isExpanded && !compact;
 
   return (
     <Card className={cn(compact && "flex flex-col h-full")}>
@@ -62,31 +62,29 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent className={cn(compact && 'flex-grow flex flex-col')}>
+      <CardContent className={cn(compact && 'flex-grow flex flex-col', 'pb-4')}>
         <div 
-          className={cn("whitespace-pre-wrap relative", !compact && "mb-4", isTruncated && "cursor-pointer")}
+          className={cn("whitespace-pre-wrap relative", isTruncated && "cursor-pointer")}
           onClick={() => isTruncated && setIsExpanded(true)}
         >
-          <div className={cn(isTruncated && "line-clamp-2", compact && !post.imageUrl && "flex-grow")}>
+          <div className={cn(isTruncated && "line-clamp-2")}>
             <ParsedContent content={post.content} />
           </div>
           {isTruncated && (
             <div className="absolute bottom-0 left-0 h-full w-full bg-gradient-to-t from-card to-transparent"></div>
           )}
         </div>
-        <div className={cn("relative w-full overflow-hidden rounded-lg", 
-                        compact ? (post.imageUrl ? 'aspect-video mt-2' : 'flex-grow') 
-                                : (post.imageUrl ? 'aspect-video' : ''))}>
-          {post.imageUrl && (
-            <Image
-              src={post.imageUrl}
-              alt="Post image"
-              fill
-              className="object-cover"
-              data-ai-hint={post.imageHint}
-            />
-          )}
-        </div>
+        {post.imageUrl && (
+            <div className="relative mt-4 w-full aspect-video overflow-hidden rounded-lg">
+                <Image
+                    src={post.imageUrl}
+                    alt="Post image"
+                    fill
+                    className="object-cover"
+                    data-ai-hint={post.imageHint}
+                />
+            </div>
+        )}
       </CardContent>
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
