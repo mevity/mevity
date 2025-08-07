@@ -1,11 +1,17 @@
+
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { groups } from '@/lib/mock-data';
 import { Users } from 'lucide-react';
+import { useGroup } from '@/contexts/GroupContext';
 
 export default function GroupsPage() {
+  const { isMember, toggleJoin } = useGroup();
+
   return (
     <div className="container mx-auto p-6 md:p-8">
       <h1 className="text-3xl font-bold mb-6 font-headline">Interest Groups</h1>
@@ -33,12 +39,15 @@ export default function GroupsPage() {
             <CardContent className="flex-grow">
               <p className="text-sm text-muted-foreground">{group.description}</p>
             </CardContent>
-            <div className="p-6 pt-0">
-              <Link href={`/groups/${group.id}`} passHref>
+            <div className="p-6 pt-0 flex items-center gap-2">
+              <Link href={`/groups/${group.id}`} passHref className="flex-1">
                 <Button variant="outline" className="w-full">
                   View Group
                 </Button>
               </Link>
+              <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'}>
+                {isMember(group.id) ? 'Joined' : 'Join'}
+              </Button>
             </div>
           </Card>
         ))}
