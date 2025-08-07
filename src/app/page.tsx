@@ -54,7 +54,7 @@ function LandingHeader() {
 export default function LandingPage() {
     return (
         <div className="flex flex-col min-h-screen bg-[#F2F8F1]">
-            <div className="relative flex flex-col h-screen">
+            <div className="relative flex flex-col h-screen md:h-auto">
                  <Image
                     src="https://i.ibb.co/3kCbcC9/image.png"
                     alt="Woman smiling"
@@ -64,9 +64,9 @@ export default function LandingPage() {
                     data-ai-hint="woman smiling"
                 />
                 <div className="absolute inset-0 bg-black/30 z-0"></div>
-                <div className="relative z-10 flex flex-col h-full">
+                <div className="relative z-10 flex flex-col h-full md:h-auto">
                     <LandingHeader />
-                    <main className="flex-1 flex items-center justify-center">
+                    <main className="flex-1 flex items-center justify-center md:h-[600px]">
                         <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                             <div className="text-white max-w-lg text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
