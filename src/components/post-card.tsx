@@ -91,25 +91,25 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
             <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Heart className="h-9 w-9" />
+                <Heart className="h-10 w-10" />
             </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
             <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80" onClick={() => !compact && setShowComments(!showComments)}>
-                <MessageCircle className="h-9 w-9" />
+                <MessageCircle className="h-10 w-10" />
             </Button>
              <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
             <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Bookmark className="h-9 w-9" />
+                <Bookmark className="h-10 w-10" />
             </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
             <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
-                <Share2 className="h-9 w-9" />
+                <Share2 className="h-10 w-10" />
             </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
         </div>
