@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { users, posts, courses, events, testimonials } from '@/lib/mock-data';
+import { users, posts, courses, events, recommendations } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import TestimonialCard from '@/components/practitioners/testimonial-card';
+import RecommendationCard from '@/components/practitioners/recommendation-card';
 import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
 
 export default function PractitionerProfilePage() {
@@ -77,7 +77,7 @@ export default function PractitionerProfilePage() {
                       <Plus className="h-4 w-4" />
                       Follow
                     </Button>
-                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-input hover:border-transparent">Book a Session</Button>
+                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
                   </div>
                 </div>
               </div>
@@ -89,7 +89,7 @@ export default function PractitionerProfilePage() {
               <TabsTrigger value="posts">Posts</TabsTrigger>
               <TabsTrigger value="courses">Courses</TabsTrigger>
               <TabsTrigger value="events">Events</TabsTrigger>
-              <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
+              <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
             </TabsList>
             <TabsContent value="posts" className="mt-6">
               <div className="space-y-6 max-w-2xl mx-auto">
@@ -118,7 +118,7 @@ export default function PractitionerProfilePage() {
                 )}
               </div>
             </TabsContent>
-            <TabsContent value="testimonials" className="mt-6">
+            <TabsContent value="recommendations" className="mt-6">
               <Carousel
                 opts={{
                   align: 'start',
@@ -134,10 +134,10 @@ export default function PractitionerProfilePage() {
                     </div>
                 </div>
                 <CarouselContent className="-ml-4">
-                  {testimonials.map((testimonial) => (
-                    <CarouselItem key={testimonial.id} className="pl-4 md:basis-1/2">
+                  {recommendations.map((recommendation) => (
+                    <CarouselItem key={recommendation.id} className="pl-4 md:basis-1/2">
                       <div className="h-full">
-                        <TestimonialCard testimonial={testimonial} />
+                        <RecommendationCard recommendation={recommendation} />
                       </div>
                     </CarouselItem>
                   ))}
