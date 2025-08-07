@@ -1,4 +1,28 @@
 
+export type UserRole = 'practitioner' | 'member';
+
+export type BaseUser = {
+  id: string;
+  name: string;
+  username: string;
+  avatarUrl: string;
+  role: UserRole;
+};
+
+export type Member = BaseUser & {
+  role: 'member';
+  bio: string;
+};
+
+export type Practitioner = BaseUser & {
+  role: 'practitioner';
+  specialty: string;
+  bio: string;
+  followers: number;
+  rating: number;
+};
+
+export type User = Practitioner | Member;
 
 export type Comment = {
   id: string;
@@ -14,8 +38,9 @@ export type Post = {
   id: string;
   author: {
     name: string;
+    username: string;
     avatarUrl: string;
-    practitionerId?: string;
+    role: UserRole;
   };
   content: string;
   imageUrl?: string;
@@ -24,16 +49,6 @@ export type Post = {
   comments: Comment[];
   shares: number;
   createdAt: string;
-};
-
-export type Practitioner = {
-  id: string;
-  name: string;
-  avatarUrl: string;
-  specialty: string;
-  bio: string;
-  followers: number;
-  rating: number;
 };
 
 export type Course = {
@@ -72,6 +87,106 @@ export type Story = {
   imageUrl: string;
   imageHint: string;
 };
+
+export const users: User[] = [
+  {
+    id: '1',
+    name: 'Dr. Evelyn Reed',
+    username: 'drevelynreed',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Mindfulness & Meditation',
+    bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
+    followers: 12500,
+    rating: 4.9,
+  },
+  {
+    id: '2',
+    name: 'Aromatherapy HQ',
+    username: 'aromatherapyhq',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Essential Oils & Aromatherapy',
+    bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
+    followers: 48200,
+    rating: 4.8,
+  },
+  {
+    id: '3',
+    name: 'Samir Joshi',
+    username: 'samirjoshi',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Yoga & Flexibility',
+    bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
+    followers: 8900,
+    rating: 4.9,
+  },
+   {
+    id: '4',
+    name: 'Maria Flores',
+    username: 'mariaflores',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Gut Health',
+    bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
+    followers: 15000,
+    rating: 5.0,
+  },
+  {
+    id: '5',
+    name: 'Kathleen Smith',
+    username: 'kathleensmith',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Weight Loss',
+    bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
+    followers: 22000,
+    rating: 4.9,
+  },
+    {
+    id: '6',
+    name: 'Emily Chen',
+    username: 'emilychen',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Weight Loss',
+    bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
+    followers: 31000,
+    rating: 4.8,
+  },
+  {
+    id: '7',
+    name: 'Ashley Green',
+    username: 'ashleygreen',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'practitioner',
+    specialty: 'Metabolic Health',
+    bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
+    followers: 18000,
+    rating: 4.9,
+  },
+  {
+    id: '8',
+    name: 'Jane Doe',
+    username: 'janedoe',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'member',
+    bio: 'On a journey to find balance and wellness. Learning every day!',
+  },
+  {
+    id: '9',
+    name: 'John Wellness',
+    username: 'johnwellness',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+    role: 'member',
+    bio: 'Exploring herbal remedies and natural living.',
+  }
+];
+
+export const practitioners = users.filter(u => u.role === 'practitioner') as Practitioner[];
+export const members = users.filter(u => u.role === 'member') as Member[];
+
 
 export const stories: Story[] = [
   {
@@ -127,8 +242,9 @@ export const posts: Post[] = [
     id: '1',
     author: {
       name: 'Dr. Evelyn Reed',
+      username: 'drevelynreed',
       avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-      practitionerId: '1',
+      role: 'practitioner',
     },
     content: 'Just published a new guide on the benefits of mindful meditation for stress reduction. It includes simple exercises you can do anywhere. Check it out in my courses section! #meditation #mindfulness #stressfree',
     imageUrl: 'https://placehold.co/600x400.png',
@@ -145,7 +261,9 @@ export const posts: Post[] = [
     id: '2',
     author: {
       name: 'John Wellness',
+      username: 'johnwellness',
       avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+      role: 'member',
     },
     content: 'Starting my journey with herbal remedies. Any tips for a beginner? I\'m particularly interested in ingredients for better sleep. 😴 #herbalremedies #naturalsleep',
     likes: 58,
@@ -157,84 +275,19 @@ export const posts: Post[] = [
     id: '3',
     author: {
       name: 'Aromatherapy HQ',
+      username: 'aromatherapyhq',
       avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-      practitionerId: '2',
+      role: 'practitioner',
     },
     content: 'Our live workshop on essential oils for focus and concentration is happening this Friday! We\'ll explore the science behind scents like rosemary and peppermint. Limited spots available, link in bio to register. #aromatherapy #essentialoils #focus',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'essential oils',
     likes: 250,
     comments: [
-      { id: 'c3', author: { name: 'Dr. Evelyn Reed', practitionerId: '1', avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png' }, content: 'Can\'t wait to join!', createdAt: '2h ago' },
+      { id: 'c3', author: { name: 'Dr. Evelyn Reed', avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png' }, content: 'Can\'t wait to join!', createdAt: '2h ago' },
     ],
     shares: 41,
     createdAt: '1d ago',
-  },
-];
-
-export const practitioners: Practitioner[] = [
-  {
-    id: '1',
-    name: 'Dr. Evelyn Reed',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Mindfulness & Meditation',
-    bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
-    followers: 12500,
-    rating: 4.9,
-  },
-  {
-    id: '2',
-    name: 'Aromatherapy HQ',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Essential Oils & Aromatherapy',
-    bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
-    followers: 48200,
-    rating: 4.8,
-  },
-  {
-    id: '3',
-    name: 'Samir Joshi',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Yoga & Flexibility',
-    bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
-    followers: 8900,
-    rating: 4.9,
-  },
-   {
-    id: '4',
-    name: 'Maria',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Gut Health',
-    bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
-    followers: 15000,
-    rating: 5.0,
-  },
-  {
-    id: '5',
-    name: 'Kathleen',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Weight Loss',
-    bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
-    followers: 22000,
-    rating: 4.9,
-  },
-    {
-    id: '6',
-    name: 'Emily',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Weight Loss',
-    bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
-    followers: 31000,
-    rating: 4.8,
-  },
-  {
-    id: '7',
-    name: 'Ashley',
-    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
-    specialty: 'Metabolic Health',
-    bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
-    followers: 18000,
-    rating: 4.9,
   },
 ];
 

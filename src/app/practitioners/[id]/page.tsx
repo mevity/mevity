@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { practitioners, posts, courses, events } from '@/lib/mock-data';
+import { users, posts, courses, events } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -13,18 +13,22 @@ import PostCard from '@/components/post-card';
 import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
+import type { Practitioner } from '@/lib/mock-data';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const practitioner = practitioners.find((p) => p.id === params.id);
+  
+  const practitioner = users.find(
+    (p) => p.role === 'practitioner' && p.username === params.id
+  ) as Practitioner | undefined;
 
   if (!practitioner) {
     notFound();
   }
 
   const practitionerPosts = posts.filter(
-    (post) => post.author.practitionerId === practitioner.id
+    (post) => post.author.username === practitioner.username
   );
 
   return (

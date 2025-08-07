@@ -27,12 +27,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const AuthorLink = post.author.practitionerId
-    ? Link
-    : ({ children }: { children: React.ReactNode }) => <>{children}</>;
-  const authorHref = post.author.practitionerId
-    ? `/practitioners/${post.author.practitionerId}`
-    : '#';
+  const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
+    const href = post.author.role === 'practitioner' 
+      ? `/practitioners/${post.author.username}` 
+      : `/user/${post.author.username}`;
+    return <Link href={href} className={className}>{children}</Link>;
+  }
     
   const formatCount = (num: number) => {
     if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
@@ -46,7 +46,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
     <Card className={cn(compact && "flex flex-col h-full")}>
       <CardHeader>
         <div className="flex items-center gap-3">
-          <AuthorLink href={authorHref}>
+          <AuthorLink>
             <Avatar>
               <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
               <AvatarFallback>
@@ -55,8 +55,8 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
             </Avatar>
           </AuthorLink>
           <div>
-            <AuthorLink href={authorHref}>
-              <p className="font-semibold hover:underline">{post.author.name}</p>
+            <AuthorLink className="font-semibold hover:underline">
+              {post.author.name}
             </AuthorLink>
             <p className="text-sm text-muted-foreground">{post.createdAt}</p>
           </div>

@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { FollowProvider } from '@/contexts/FollowContext';
 import { GroupProvider } from '@/contexts/GroupContext';
 import { AuthProvider } from '@/contexts/AuthContext';
+import { FriendProvider } from '@/contexts/FriendContext';
 
 export const metadata: Metadata = {
   title: 'Mevity Connect',
@@ -37,16 +38,18 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <AuthProvider>
-            <FollowProvider>
-              <GroupProvider>
-                <SidebarProvider>
-                  <Sidebar>
-                    <MainNav />
-                  </Sidebar>
-                  <SidebarInset>{children}</SidebarInset>
-                </SidebarProvider>
-              </GroupProvider>
-            </FollowProvider>
+            <FriendProvider>
+              <FollowProvider>
+                <GroupProvider>
+                  <SidebarProvider>
+                    <Sidebar>
+                      <MainNav />
+                    </Sidebar>
+                    <SidebarInset>{children}</SidebarInset>
+                  </SidebarProvider>
+                </GroupProvider>
+              </FollowProvider>
+            </FriendProvider>
           </AuthProvider>
           <Toaster />
         </ThemeProvider>
