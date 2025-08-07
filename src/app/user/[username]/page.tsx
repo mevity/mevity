@@ -22,10 +22,10 @@ import type { Member } from '@/lib/mock-data';
 import { useFriend } from '@/contexts/FriendContext';
 
 export default function MemberProfilePage() {
-  const params = useParams();
+  const { username } = useParams();
   
   const member = users.find(
-    (u) => u.role === 'member' && u.username === params.username
+    (u) => u.role === 'member' && u.username === username
   ) as Member | undefined;
 
   const { getFriendStatus, addFriend, acceptFriend, declineFriend, removeFriend, friends } = useFriend();
