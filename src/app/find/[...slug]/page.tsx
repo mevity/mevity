@@ -26,7 +26,7 @@ export default function LocationModalityPage() {
   
   const modality = slug[0] ? toTitleCase(slug[0]) : '';
   const state = slug[1] ? toTitleCase(slug[1]) : '';
-  const city = slug[2] ? toTitleCase(slug[2]) : '';
+  const city = slug[2] && slug[2] !== 'near-me' ? toTitleCase(slug[2]) : '';
 
   const pageTitle = city 
     ? `${modality} Practitioners in ${city}, ${state}`

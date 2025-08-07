@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useParams, notFound } from 'next/navigation';
 import { countries, popularModalities } from '@/lib/mock-data';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { MapPin, ChevronRight } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 
 export default function StatePage() {
     const params = useParams();
@@ -23,7 +23,7 @@ export default function StatePage() {
         return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
     };
     
-    const countryPath = country.code === 'us' ? '' : `/${country.code}`;
+    const countryPath = `/${country.code}`;
 
     return (
         <div className="container mx-auto p-6 md:p-8">
