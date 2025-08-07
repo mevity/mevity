@@ -19,7 +19,7 @@ function LandingHeader() {
                             mevity
                         </Link>
                     </div>
-                    <nav className="hidden md:flex items-center gap-6 text-sm">
+                    <nav className="hidden md:flex items-center gap-6 text-base">
                         <Link href="/practitioners" className="hover:underline">Find Practitioners</Link>
                         <Link href="/groups" className="hover:underline">Community</Link>
                         <Link href="#" className="hover:underline">Wellness Hub</Link>
