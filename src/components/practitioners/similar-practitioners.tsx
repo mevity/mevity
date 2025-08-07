@@ -33,7 +33,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-grow min-w-0">
-              <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
+              <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline truncate block">{p.name}</Link>
               <p className="text-sm text-muted-foreground truncate">{p.specialty}</p>
             </div>
             <Button
