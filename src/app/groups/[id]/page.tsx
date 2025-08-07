@@ -23,7 +23,7 @@ export default function GroupDetailPage() {
   const groupPosts = posts;
 
   return (
-    <div className="container mx-auto p-6 md:p-8">
+    <>
       <div className="relative h-48 md:h-64 w-full bg-muted -mx-6 md:-mx-8 -mt-6 md:-mt-8">
         <Image
           src={group.coverImageUrl}
@@ -41,6 +41,7 @@ export default function GroupDetailPage() {
             </div>
         </div>
       </div>
+      <div className="container mx-auto p-6 md:p-8">
       <div className="py-8">
         <div className="flex justify-between items-center mb-6">
             <p className="text-muted-foreground max-w-prose">{group.description}</p>
@@ -75,5 +76,6 @@ export default function GroupDetailPage() {
         </Tabs>
       </div>
     </div>
+    </>
   );
 }
