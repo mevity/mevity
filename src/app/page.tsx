@@ -77,7 +77,7 @@ export default function LandingPage() {
                             </p>
                             <div className="mt-8 flex justify-center md:justify-start">
                                 <Link href="/login">
-                                     <Button size="lg" variant="outline" className="border-white bg-white/10 hover:bg-white/20 text-white/80 hover:text-white font-semibold text-lg">
+                                     <Button size="lg" variant="outline" className="border-white bg-white hover:bg-gray-100 text-foreground/80 font-semibold text-base">
                                         Join Our Community <ArrowRight className="ml-2" />
                                     </Button>
                                 </Link>
