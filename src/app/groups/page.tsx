@@ -41,7 +41,7 @@ export default function GroupsPage() {
             </CardContent>
             <div className="p-6 pt-0 flex items-center gap-2">
               <Link href={`/groups/${group.id}`} passHref className="flex-1">
-                <Button variant="outline" className="w-full">
+                <Button className="w-full rounded-full">
                   View Group
                 </Button>
               </Link>
