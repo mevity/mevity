@@ -21,7 +21,7 @@ export default function AddToFeedSidebar() {
       </CardHeader>
       <CardContent className="divide-y">
         {recommendations.map((p) => (
-          <div key={p.id} className="flex items-center gap-4 py-4">
+          <div key={p.id} className="flex items-start gap-4 py-4">
             <Avatar className="h-12 w-12">
               <AvatarImage src={p.avatarUrl} alt={p.name} />
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
