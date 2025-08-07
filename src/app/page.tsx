@@ -61,7 +61,7 @@ export default function LandingPage() {
         router.push('/practitioners');
     };
     
-    const popularTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss"];
+    const popularTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss", "Gut Health", "Hormone Balance"];
 
     return (
         <div className="bg-background">
