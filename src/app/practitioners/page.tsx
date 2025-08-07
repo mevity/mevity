@@ -32,7 +32,7 @@ export default function PractitionersPage() {
                 </div>
                 <div className="text-center">
                   <div className="flex items-center justify-center font-bold">
-                    {p.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
+                    {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
                   </div>
                   <p className="text-muted-foreground">Rating</p>
                 </div>
