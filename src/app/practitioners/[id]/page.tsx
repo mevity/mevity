@@ -49,7 +49,7 @@ export default function PractitionerProfilePage() {
                 <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
                 <p className="text-lg text-primary">{practitioner.specialty}</p>
                 <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
-                <div className="flex items-center gap-6 mt-4">
+                <div className="flex flex-wrap items-center gap-6 mt-4">
                   <div className="text-left">
                     <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
                     <p className="text-sm text-muted-foreground">Followers</p>
