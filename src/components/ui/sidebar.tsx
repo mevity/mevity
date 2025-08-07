@@ -332,30 +332,6 @@ const SidebarInset = React.forwardRef<
 
   const isProtectedRoute = protectedRoutes.some(route => pathname.startsWith(route));
 
-  React.useEffect(() => {
-    if (!loading && !user && isProtectedRoute) {
-      router.push('/login');
-    }
-  }, [user, loading, isProtectedRoute, router]);
-
-  if (loading && isProtectedRoute) {
-    return (
-      <main className="flex-1 flex items-center justify-center">
-        <div className="flex flex-col items-center gap-4">
-          <Skeleton className="h-12 w-12 rounded-full" />
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-[250px]" />
-            <Skeleton className="h-4 w-[200px]" />
-          </div>
-        </div>
-      </main>
-    )
-  }
-
-  if (!user && isProtectedRoute) {
-    return null; // or a redirect component, though the effect handles it.
-  }
-  
   const isLandingPage = pathname === '/';
 
   return (
