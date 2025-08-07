@@ -35,7 +35,7 @@ export default function UpcomingEvents() {
               <Card className="flex flex-col h-full">
                 <CardHeader className="p-0">
                     <div className="relative aspect-video w-full">
-                        <Image src={event.imageUrl} alt={event.title} layout="fill" className="object-cover rounded-t-lg" data-ai-hint={event.imageHint} />
+                        <Image src={event.imageUrl} alt={event.title} fill className="object-cover rounded-t-lg" data-ai-hint={event.imageHint} />
                     </div>
                 </CardHeader>
                 <CardContent className="flex-grow pt-4">

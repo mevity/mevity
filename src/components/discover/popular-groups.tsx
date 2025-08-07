@@ -39,7 +39,7 @@ export default function PopularGroups() {
               <Card className="flex flex-col h-full">
                 <CardHeader>
                     <div className="relative h-32 w-full">
-                        <Image src={group.coverImageUrl} alt={group.name} layout="fill" className="object-cover rounded-t-lg" data-ai-hint={group.imageHint}/>
+                        <Image src={group.coverImageUrl} alt={group.name} fill className="object-cover rounded-t-lg" data-ai-hint={group.imageHint}/>
                     </div>
                 </CardHeader>
                 <CardContent className="flex-grow">
