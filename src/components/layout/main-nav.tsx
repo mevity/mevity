@@ -51,7 +51,7 @@ export default function MainNav() {
         <div className="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
           <Search className="h-5 w-5 text-muted-foreground" />
         </div>
-        <SidebarInput placeholder="Search..." className="pl-10" />
+        <SidebarInput placeholder="Search..." className="pl-10 h-10 rounded-full" />
       </div>
       <SidebarContent>
         <SidebarMenu>
