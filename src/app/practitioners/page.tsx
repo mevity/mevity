@@ -38,10 +38,11 @@ export default function PractitionersPage() {
                 </div>
               </div>
             </CardContent>
-            <div className="p-6 pt-0">
-               <Link href={`/practitioners/${p.id}`} passHref>
+            <div className="p-6 pt-0 flex items-center gap-2">
+               <Link href={`/practitioners/${p.id}`} passHref className="flex-1">
                 <Button className="w-full">View Profile</Button>
               </Link>
+              <Button variant="outline">Follow</Button>
             </div>
           </Card>
         ))}
