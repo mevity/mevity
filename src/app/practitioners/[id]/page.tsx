@@ -1,3 +1,7 @@
+
+'use client';
+
+import { useState } from 'react';
 import { practitioners, posts, courses, events } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -8,8 +12,10 @@ import { Star } from 'lucide-react';
 import PostCard from '@/components/post-card';
 import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
+import BookingWidget from '@/components/booking-widget';
 
 export default function PractitionerProfilePage({ params }: { params: { id: string } }) {
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
   const practitioner = practitioners.find((p) => p.id === params.id);
 
   if (!practitioner) {
@@ -44,11 +50,17 @@ export default function PractitionerProfilePage({ params }: { params: { id: stri
                 <p className="text-sm text-muted-foreground">Rating</p>
               </div>
               <Button>Follow</Button>
-              <Button variant="outline">Book a Session</Button>
+              <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
             </div>
           </div>
         </div>
       </div>
+
+      <BookingWidget 
+        practitioner={practitioner}
+        isOpen={isBookingOpen}
+        onOpenChange={setIsBookingOpen}
+      />
 
       <Tabs defaultValue="posts" className="mt-8">
         <TabsList className="grid w-full grid-cols-3">
