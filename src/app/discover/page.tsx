@@ -5,12 +5,15 @@ import PopularGroups from '@/components/discover/popular-groups';
 import FeaturedTopics from '@/components/discover/featured-topics';
 import UpcomingEvents from '@/components/discover/upcoming-events';
 import { Separator } from '@/components/ui/separator';
+import TrendingPosts from '@/components/discover/trending-posts';
 
 export default function DiscoverPage() {
   return (
     <div className="container mx-auto p-4 md:p-8">
       <div className="space-y-12">
         <DiscoverSearchBar />
+        <TrendingPosts />
+        <Separator />
         <TrendingPractitioners />
         <Separator />
         <PopularGroups />
