@@ -13,9 +13,35 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LogOut, User, Settings } from 'lucide-react';
+import { LogOut, User, Settings, LogIn } from 'lucide-react';
+import { useAuth } from '@/contexts/AuthContext';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export function UserNav() {
+  const { user, loading, signOut } = useAuth();
+
+  if (loading) {
+    return (
+       <div className="flex items-center gap-2 p-2">
+         <Skeleton className="h-8 w-8 rounded-full" />
+         <div className="space-y-1">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-3 w-32" />
+         </div>
+       </div>
+    )
+  }
+
+  if (!user) {
+    return (
+      <Link href="/login" passHref>
+        <Button variant="ghost" className="w-full justify-start gap-2 p-2 text-left">
+          <LogIn className="h-4 w-4" />
+          <span>Login</span>
+        </Button>
+      </Link>
+    )
+  }
 
   return (
     <DropdownMenu>
@@ -25,21 +51,23 @@ export function UserNav() {
           className="relative h-auto w-full justify-start gap-2 p-2 text-left"
         >
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://i.ibb.co/3kCbcC9/image.png" alt="Jane Doe" />
-            <AvatarFallback>JD</AvatarFallback>
+            <AvatarImage src={user.photoURL || "https://i.ibb.co/3kCbcC9/image.png"} alt={user.displayName || "User"} />
+            <AvatarFallback>{user.email?.charAt(0).toUpperCase()}</AvatarFallback>
           </Avatar>
           <div className="group-data-[collapsible=icon]:hidden">
-            <p className="text-sm font-medium">Jane Doe</p>
-            <p className="text-xs text-muted-foreground">jane.doe@example.com</p>
+            <p className="text-sm font-medium">{user.displayName || 'Jane Doe'}</p>
+            <p className="text-xs text-muted-foreground">
+              {user.email}
+            </p>
           </div>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">Jane Doe</p>
+            <p className="text-sm font-medium leading-none">{user.displayName || 'Jane Doe'}</p>
             <p className="text-xs leading-none text-muted-foreground">
-              jane.doe@example.com
+              {user.email}
             </p>
           </div>
         </DropdownMenuLabel>
@@ -59,7 +87,7 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem>
+        <DropdownMenuItem onClick={signOut}>
           <LogOut className="mr-2 h-4 w-4" />
           <span>Log out</span>
         </DropdownMenuItem>

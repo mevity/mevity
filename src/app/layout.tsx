@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
@@ -6,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { FollowProvider } from '@/contexts/FollowContext';
 import { GroupProvider } from '@/contexts/GroupContext';
+import { AuthProvider } from '@/contexts/AuthContext';
 
 export const metadata: Metadata = {
   title: 'Mevity Connect',
@@ -34,16 +36,18 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <FollowProvider>
-            <GroupProvider>
-              <SidebarProvider>
-                <Sidebar>
-                  <MainNav />
-                </Sidebar>
-                <SidebarInset>{children}</SidebarInset>
-              </SidebarProvider>
-            </GroupProvider>
-          </FollowProvider>
+          <AuthProvider>
+            <FollowProvider>
+              <GroupProvider>
+                <SidebarProvider>
+                  <Sidebar>
+                    <MainNav />
+                  </Sidebar>
+                  <SidebarInset>{children}</SidebarInset>
+                </SidebarProvider>
+              </GroupProvider>
+            </FollowProvider>
+          </AuthProvider>
           <Toaster />
         </ThemeProvider>
       </body>
