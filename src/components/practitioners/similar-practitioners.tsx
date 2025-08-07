@@ -27,26 +27,24 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
       </CardHeader>
       <CardContent className="divide-y">
         {recommendations.map((p) => (
-          <div key={p.id} className="flex items-start gap-4 py-4">
+          <div key={p.id} className="flex items-center gap-4 py-4">
             <Avatar className="h-12 w-12 flex-shrink-0">
               <AvatarImage src={p.avatarUrl} alt={p.name} />
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div className="flex-grow flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
-                    <p className="text-sm text-muted-foreground">{p.specialty}</p>
-                </div>
-                <Button
-                    variant={isFollowing(p.id) ? 'outline' : 'default'}
-                    size="sm"
-                    className="rounded-full flex-shrink-0"
-                    onClick={() => toggleFollow(p.id)}
-                >
-                    <Plus className="mr-1 h-4 w-4" />
-                    {isFollowing(p.id) ? 'Following' : 'Follow'}
-                </Button>
+            <div className="flex-grow">
+              <Link href={`/practitioners/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
+              <p className="text-sm text-muted-foreground">{p.specialty}</p>
             </div>
+            <Button
+                variant={isFollowing(p.id) ? 'outline' : 'default'}
+                size="sm"
+                className="rounded-full flex-shrink-0"
+                onClick={() => toggleFollow(p.id)}
+            >
+                {!isFollowing(p.id) && <Plus className="mr-1 h-4 w-4" />}
+                {isFollowing(p.id) ? 'Following' : 'Follow'}
+            </Button>
           </div>
         ))}
       </CardContent>
