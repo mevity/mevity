@@ -27,14 +27,14 @@ export function ThemeToggle() {
   
   return (
     <div className="flex items-center space-x-2" style={{ transform: 'scale(0.6)'}}>
-       <Sun className="h-5 w-5" />
+       <Sun className="h-5 w-5 cursor-pointer" onClick={toggleTheme} />
       <Switch 
         id="theme-toggle"
         checked={isDark}
         onCheckedChange={toggleTheme}
         aria-label="Toggle theme"
       />
-      <Moon className="h-5 w-5" />
+      <Moon className="h-5 w-5 cursor-pointer" onClick={toggleTheme} />
     </div>
   )
 }
