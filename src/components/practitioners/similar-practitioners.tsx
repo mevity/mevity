@@ -23,7 +23,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-lg font-headline">More profiles for you</CardTitle>
+        <CardTitle className="text-lg font-headline">Similar practitioners</CardTitle>
       </CardHeader>
       <CardContent className="divide-y">
         {recommendations.map((p) => (
