@@ -7,17 +7,10 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { practitioners } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
-import { useState } from 'react';
+import { useFollow } from '@/contexts/FollowContext';
 
 export default function PractitionersPage() {
-  const [followed, setFollowed] = useState<Record<string, boolean>>({});
-
-  const toggleFollow = (practitionerId: string) => {
-    setFollowed((prev) => ({
-      ...prev,
-      [practitionerId]: !prev[practitionerId],
-    }));
-  };
+  const { isFollowing, toggleFollow } = useFollow();
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -55,10 +48,10 @@ export default function PractitionersPage() {
                 <Button className="w-full">View Profile</Button>
               </Link>
               <Button
-                variant={followed[p.id] ? 'default' : 'outline'}
+                variant={isFollowing(p.id) ? 'default' : 'outline'}
                 onClick={() => toggleFollow(p.id)}
               >
-                {followed[p.id] ? 'Following' : 'Follow'}
+                {isFollowing(p.id) ? 'Following' : 'Follow'}
               </Button>
             </div>
           </Card>

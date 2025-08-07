@@ -4,6 +4,7 @@ import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar'
 import MainNav from '@/components/layout/main-nav';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
+import { FollowProvider } from '@/contexts/FollowContext';
 
 export const metadata: Metadata = {
   title: 'Mevity Connect',
@@ -32,12 +33,14 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SidebarProvider>
-            <Sidebar>
-              <MainNav />
-            </Sidebar>
-            <SidebarInset>{children}</SidebarInset>
-          </SidebarProvider>
+          <FollowProvider>
+            <SidebarProvider>
+              <Sidebar>
+                <MainNav />
+              </Sidebar>
+              <SidebarInset>{children}</SidebarInset>
+            </SidebarProvider>
+          </FollowProvider>
           <Toaster />
         </ThemeProvider>
       </body>
