@@ -81,7 +81,7 @@ export default function LocationModalityPage() {
                 <Button className="w-full rounded-full">View Profile</Button>
               </Link>
               <Button
-                variant={isFollowing(p.id) ? 'default' : 'outline'}
+                variant={isFollowing(p.id) ? 'outline' : 'default'}
                 onClick={() => toggleFollow(p.id)}
                 className="rounded-full"
               >

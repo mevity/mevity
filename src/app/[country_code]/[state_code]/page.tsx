@@ -23,12 +23,12 @@ export default function StatePage() {
         return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
     };
     
-    const countryPath = country.code === 'us' ? '' : `/${country.code}`;
+    const countryPath = `/${country.code}`;
 
     return (
         <div className="container mx-auto p-6 md:p-8">
             <div className="mb-6">
-                 <Link href="/find?tab=locations">
+                 <Link href={`${countryPath}/find?tab=locations`}>
                     <p className="text-sm text-primary hover:underline">&larr; Back to all locations</p>
                 </Link>
                 <h1 className="text-3xl font-bold font-headline mt-2">
