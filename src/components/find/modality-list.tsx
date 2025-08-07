@@ -1,120 +1,174 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useEffect, useState } from 'react';
 
-const modalities = [
-  {
-    category: 'Massage & Bodywork Therapies',
-    items: [
-      'Massage Therapists',
-      'Swedish Massage Therapists',
-      'Deep Tissue Massage Therapists',
-      'Sports Massage Therapists',
-      'Thai Massage Therapists',
-      'Cupping Therapists',
-      'Craniosacral Therapists',
-      'Rolfing Practitioners',
-      'Bowen Therapists',
-      'Myofascial Release Therapists',
-      'Trigger Point Release Therapists',
-      'Acupressure Therapists',
-    ],
-  },
-  {
-    category: 'Energy Healing & Spiritual Therapies',
-    items: [
-      'Reiki Practitioners',
-      'Pranic Healing Practitioners',
-      'Crystal Healers',
-      'Sound Healers',
-      'Polarity Therapists',
-      'Reflexologists',
-    ],
-  },
-  {
-    category: 'Holistic & Alternative Medicine',
-    items: [
-      'Ayurvedic Practitioners',
-      'Ayurvedic Bodyworkers',
-      'Traditional Chinese Medicine Practitioners',
-      'Acupuncturists',
-      'Naturopaths',
-      'Homeopaths',
-      'Herbalists',
-      'Integrative Medicine Practitioners',
-      'Functional Medicine Practitioners',
-      'Tibetan Medicine Practitioners',
-    ],
-  },
-  {
-    category: 'Holistic Coaching & Wellness',
-    items: [
-      'Life Coaches',
-      'Health Coaches',
-      'Wellness Coaches',
-      'Relationship Coaches',
-      'NLP Coaches',
-      'Spiritual Coaches',
-    ],
-  },
-  {
-    category: 'Chiropractic & Osteopathy',
-    items: [
-      'Chiropractors',
-      'Osteopaths',
-      'Physical Therapists',
-      'Alexander Technique Teachers',
-      'Feldenkrais Practitioners',
-    ],
-  },
-  {
-    category: 'Mind-Body & Movement Therapies',
-    items: [
-      'Meditation Teachers',
-      'Yoga Instructors',
-      'Tai Chi & Qigong Instructors',
-      'Breathwork Facilitators',
-      'Somatic Therapists',
-    ],
-  },
-  {
-    category: 'Counseling & Mental Health',
-    items: [
-      'Counselors',
-      'Psychologists',
-      'Psychotherapists',
-      'Hypnotherapists',
-    ],
-  },
-  {
-    category: 'Pregnancy & Child Wellness Services',
-    items: [
-      'Prenatal Educators',
-      'Doulas',
-      'Prenatal Yoga Instructors',
-      'Infant Massage Therapists',
-    ],
-  },
-  {
-    category: 'Nutrition & Herbal Therapies',
-    items: [
-      'Aromatherapists',
-      'Flower Essence Therapists',
-      'Nutritionists',
-      'Functional Nutritionists',
-      'Ayurvedic Nutritionists',
-      'Dietitians',
-      'Weight Loss Coaches',
-      'Allergy Specialists',
-    ],
-  },
+const modalitiesData = [
+    {
+        category: 'Massage & Bodywork Therapies',
+        items: [
+            'Massage Therapists',
+            'Swedish Massage Therapists',
+            'Deep Tissue Massage Therapists',
+            'Sports Massage Therapists',
+            'Thai Massage Therapists',
+            'Cupping Therapists',
+            'Craniosacral Therapists',
+            'Rolfing Practitioners',
+            'Bowen Therapists',
+            'Myofascial Release Therapists',
+            'Trigger Point Release Therapists',
+            'Acupressure Therapists',
+        ],
+    },
+    {
+        category: 'Holistic & Alternative Medicine',
+        items: [
+            'Ayurvedic Practitioners',
+            'Ayurvedic Bodyworkers',
+            'Traditional Chinese Medicine Practitioners',
+            'Acupuncturists',
+            'Naturopaths',
+            'Homeopaths',
+            'Herbalists',
+            'Integrative Medicine Practitioners',
+            'Functional Medicine Practitioners',
+            'Tibetan Medicine Practitioners',
+        ],
+    },
+    {
+        category: 'Energy Healing & Spiritual Therapies',
+        items: [
+            'Reiki Practitioners',
+            'Pranic Healing Practitioners',
+            'Crystal Healers',
+            'Sound Healers',
+            'Polarity Therapists',
+            'Reflexologists',
+        ],
+    },
+    {
+        category: 'Holistic Coaching & Wellness',
+        items: [
+            'Life Coaches',
+            'Health Coaches',
+            'Wellness Coaches',
+            'Relationship Coaches',
+            'NLP Coaches',
+            'Spiritual Coaches',
+        ],
+    },
+    {
+        category: 'Chiropractic & Osteopathy',
+        items: [
+            'Chiropractors',
+            'Osteopaths',
+            'Physical Therapists',
+            'Alexander Technique Teachers',
+            'Feldenkrais Practitioners',
+        ],
+    },
+    {
+        category: 'Mind-Body & Movement Therapies',
+        items: [
+            'Meditation Teachers',
+            'Yoga Instructors',
+            'Tai Chi & Qigong Instructors',
+            'Breathwork Facilitators',
+            'Somatic Therapists',
+        ],
+    },
+    {
+        category: 'Counseling & Mental Health',
+        items: [
+            'Counselors',
+            'Psychologists',
+            'Psychotherapists',
+            'Hypnotherapists',
+        ],
+    },
+    {
+        category: 'Pregnancy & Child Wellness Services',
+        items: [
+            'Prenatal Educators',
+            'Doulas',
+            'Prenatal Yoga Instructors',
+            'Infant Massage Therapists',
+        ],
+    },
+    {
+        category: 'Nutrition & Herbal Therapies',
+        items: [
+            'Aromatherapists',
+            'Flower Essence Therapists',
+            'Nutritionists',
+            'Functional Nutritionists',
+            'Ayurvedic Nutritionists',
+            'Dietitians',
+            'Weight Loss Coaches',
+            'Allergy Specialists',
+        ],
+    },
 ];
 
 const createSlug = (text: string) => {
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
+type Column = {
+  weight: number;
+  html: string;
+};
+
 export default function ModalityList() {
+  const [columns, setColumns] = useState<Column[]>([]);
+
+  useEffect(() => {
+    function getColumnCount() {
+      if (window.matchMedia('(max-width: 640px)').matches) return 1;
+      if (window.matchMedia('(max-width: 1024px)').matches) return 2;
+      return 3;
+    }
+
+    function renderBalancedColumns() {
+      const numCols = getColumnCount();
+      const blocks = modalitiesData.map(category => ({
+        html: `
+          <div class="mb-6 break-inside-avoid">
+            <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${category.category}</h3>
+            <ul class="space-y-2">
+              ${category.items.map(item => `
+                <li>
+                  <a href="/find/${createSlug(item)}" class="text-muted-foreground pb-2 border-b border-border transition-all duration-300 hover:text-card-foreground">
+                    ${item}
+                  </a>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `,
+        weight: (category.items.length || 1) + 1 // +1 for the heading
+      }));
+      
+      const newColumns: Column[] = Array.from({ length: numCols }, () => ({ weight: 0, html: '' }));
+
+      blocks.sort((a, b) => b.weight - a.weight).forEach(block => {
+        const lightestColumn = newColumns.sort((a, b) => a.weight - b.weight)[0];
+        lightestColumn.weight += block.weight;
+        lightestColumn.html += block.html;
+      });
+
+      setColumns(newColumns);
+    }
+    
+    renderBalancedColumns();
+    window.addEventListener('resize', renderBalancedColumns);
+    return () => window.removeEventListener('resize', renderBalancedColumns);
+
+  }, []);
+
   return (
     <Card>
       <CardHeader className="bg-muted/30 p-8">
@@ -135,22 +189,9 @@ export default function ModalityList() {
         </div>
       </CardHeader>
       <CardContent className="p-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-6">
-          {modalities.map((category) => (
-            <div key={category.category} className="break-inside-avoid">
-              <h3 className="text-lg font-bold font-headline mb-3 text-card-foreground">{category.category}</h3>
-              <ul className="space-y-2">
-                {category.items.map((item) => (
-                  <li key={item}>
-                    <Link href={`/find/${createSlug(item)}`}>
-                      <p className="text-muted-foreground pb-2 border-b border-border transition-all duration-300 hover:text-card-foreground">
-                        {item}
-                      </p>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8">
+          {columns.map((col, index) => (
+            <div key={index} dangerouslySetInnerHTML={{ __html: col.html }} />
           ))}
         </div>
       </CardContent>
