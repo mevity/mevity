@@ -67,7 +67,7 @@ export default function LandingPage() {
                 <div className="relative z-10 flex flex-col h-full">
                     <LandingHeader />
                     <main className="flex-1 flex items-center">
-                        <div className="container mx-auto p-4 pt-16 md:pt-24 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div className="container mx-auto p-4 pt-16 md:pt-0 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                             <div className="text-white max-w-lg text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
                                     Transform Your Wellness Journey with Mevity
