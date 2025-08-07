@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { users, posts, courses, events, recommendations } from '@/lib/mock-data';
+import { users, posts, courses, events, reviews } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -21,7 +21,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import RecommendationCard from '@/components/practitioners/recommendation-card';
+import ReviewCard from '@/components/practitioners/review-card';
 import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
 
 export default function PractitionerProfilePage() {
@@ -89,7 +89,7 @@ export default function PractitionerProfilePage() {
               <TabsTrigger value="posts">Posts</TabsTrigger>
               <TabsTrigger value="courses">Courses</TabsTrigger>
               <TabsTrigger value="events">Events</TabsTrigger>
-              <TabsTrigger value="recommendations">Recommendations</TabsTrigger>
+              <TabsTrigger value="reviews">Reviews</TabsTrigger>
             </TabsList>
             <TabsContent value="posts" className="mt-6">
               <div className="space-y-6 max-w-2xl mx-auto">
@@ -118,7 +118,7 @@ export default function PractitionerProfilePage() {
                 )}
               </div>
             </TabsContent>
-            <TabsContent value="recommendations" className="mt-6">
+            <TabsContent value="reviews" className="mt-6">
               <Carousel
                 opts={{
                   align: 'start',
@@ -134,10 +134,10 @@ export default function PractitionerProfilePage() {
                     </div>
                 </div>
                 <CarouselContent className="-ml-4">
-                  {recommendations.map((recommendation) => (
-                    <CarouselItem key={recommendation.id} className="pl-4 md:basis-1/2">
+                  {reviews.map((review) => (
+                    <CarouselItem key={review.id} className="pl-4 md:basis-1/2">
                       <div className="h-full">
-                        <RecommendationCard recommendation={recommendation} />
+                        <ReviewCard review={review} />
                       </div>
                     </CarouselItem>
                   ))}

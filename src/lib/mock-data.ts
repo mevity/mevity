@@ -88,7 +88,7 @@ export type Story = {
   imageHint: string;
 };
 
-export type Recommendation = {
+export type Review = {
   id: string;
   author: string;
   rating: number;
@@ -363,7 +363,7 @@ export const groups: Group[] = [
   },
 ];
 
-export const recommendations: Recommendation[] = [
+export const reviews: Review[] = [
   {
     id: '1',
     author: 'Jane Doe',
