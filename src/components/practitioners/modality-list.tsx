@@ -37,16 +37,14 @@ const modalities = [
       ],
     },
     {
-      category: 'Nutrition & Herbal Therapies',
+      category: 'Energy Healing & Spiritual Therapies',
       items: [
-        'Aromatherapists',
-        'Flower Essence Therapists',
-        'Nutritionists',
-        'Functional Nutritionists',
-        'Ayurvedic Nutritionists',
-        'Dietitians',
-        'Weight Loss Coaches',
-        'Allergy Specialists',
+        'Reiki Practitioners',
+        'Pranic Healing Practitioners',
+        'Crystal Healers',
+        'Sound Healers',
+        'Polarity Therapists',
+        'Reflexologists',
       ],
     },
     {
@@ -61,14 +59,16 @@ const modalities = [
       ],
     },
     {
-      category: 'Energy Healing & Spiritual Therapies',
+      category: 'Nutrition & Herbal Therapies',
       items: [
-        'Reiki Practitioners',
-        'Pranic Healing Practitioners',
-        'Crystal Healers',
-        'Sound Healers',
-        'Polarity Therapists',
-        'Reflexologists',
+        'Aromatherapists',
+        'Flower Essence Therapists',
+        'Nutritionists',
+        'Functional Nutritionists',
+        'Ayurvedic Nutritionists',
+        'Dietitians',
+        'Weight Loss Coaches',
+        'Allergy Specialists',
       ],
     },
     {
@@ -141,7 +141,7 @@ export default function ModalityList() {
                 {category.items.map((item) => (
                     <li key={item}>
                     <Link href={`/practitioners?modality=${encodeURIComponent(item)}`}>
-                        <p className="text-muted-foreground hover:text-primary hover:underline underline-offset-4 pb-2 border-b border-transparent hover:border-primary/20 transition-all duration-300">
+                        <p className="text-muted-foreground hover:text-primary hover:underline underline-offset-4 pb-2 border-b border-border transition-all duration-300">
                         {item}
                         </p>
                     </Link>
