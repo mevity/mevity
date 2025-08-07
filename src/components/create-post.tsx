@@ -44,7 +44,7 @@ export default function CreatePost() {
           </div>
         </Card>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl bg-card px-12">
+      <DialogContent className="sm:max-w-2xl bg-card">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -64,6 +64,14 @@ export default function CreatePost() {
                   })}
                 </p>
               </div>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+                <Button variant="ghost" size="icon">
+                    <Calendar className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                    <Eye className="h-5 w-5" />
+                </Button>
             </div>
           </div>
         </DialogHeader>
