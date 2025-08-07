@@ -11,7 +11,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 function LandingHeader() {
     return (
-        <header className="text-white">
+        <header className="relative z-10 text-white">
             <div className="container mx-auto p-4">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-6">
@@ -19,10 +19,10 @@ function LandingHeader() {
                             mevity
                         </Link>
                     </div>
-                    <nav className="hidden md:flex items-center gap-6 text-base">
-                        <Link href="/practitioners" className="hover:underline">Find Practitioners</Link>
-                        <Link href="/groups" className="hover:underline">Community</Link>
-                        <Link href="#" className="hover:underline">Wellness Hub</Link>
+                    <nav className="hidden md:flex items-center gap-2 text-base">
+                        <Link href="/practitioners" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Find Practitioners</Link>
+                        <Link href="/groups" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Community</Link>
+                        <Link href="#" className="px-3 py-2 rounded-md hover:bg-primary/20 transition-colors">Wellness Hub</Link>
                     </nav>
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
