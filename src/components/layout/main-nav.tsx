@@ -32,7 +32,6 @@ const navItems = [
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
   { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
-  { href: '/settings', icon: Settings, label: 'Settings' },
 ];
 
 export default function MainNav() {
