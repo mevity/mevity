@@ -115,7 +115,7 @@ export default function LandingPage() {
                                             <Button type="submit" variant="default" className="w-full">
                                                 Search
                                             </Button>
-                                            <Button variant="ghost" className="text-primary gap-2 ml-4">
+                                            <Button variant="ghost" className="text-foreground/80 gap-2 ml-4">
                                                 <Filter className="h-4 w-4"/> Filter
                                             </Button>
                                         </div>
