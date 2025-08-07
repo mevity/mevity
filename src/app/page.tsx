@@ -88,7 +88,7 @@ export default function LandingPage() {
                             </p>
                             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
                                 <Link href="/login">
-                                     <Button size="lg" variant="outline" className="group border-white bg-white hover:bg-gray-100 text-foreground/80 hover:text-foreground font-semibold text-base w-full sm:w-auto">
+                                     <Button size="lg" variant="outline" className="group border-white bg-white hover:bg-gray-100 text-foreground/80 hover:text-foreground dark:bg-accent dark:hover:bg-accent/90 dark:text-accent-foreground dark:hover:text-accent-foreground dark:border-accent font-semibold text-base w-full sm:w-auto">
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
                                     </Button>
                                 </Link>
