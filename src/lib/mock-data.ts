@@ -95,42 +95,42 @@ export type Review = {
   content: string;
 };
 
-export type Location = {
-  country: string;
-  regions: {
-    name: string;
-    cities: string[];
-  }[];
+export type Country = {
+  name: string;
+  cities: string[];
 };
 
-export const locations: Location[] = [
+export const countries: Country[] = [
   {
-    country: 'United States',
-    regions: [
-      { name: 'California', cities: ['Los Angeles', 'San Francisco', 'San Diego', 'Sacramento'] },
-      { name: 'New York', cities: ['New York City', 'Buffalo', 'Rochester', 'Albany'] },
-      { name: 'Texas', cities: ['Houston', 'Austin', 'Dallas', 'San Antonio'] },
-      { name: 'Florida', cities: ['Miami', 'Orlando', 'Tampa', 'Jacksonville'] },
-      { name: 'Illinois', cities: ['Chicago', 'Aurora', 'Naperville', 'Joliet'] },
-    ],
+    name: 'United States',
+    cities: ['Los Angeles', 'New York City', 'Chicago', 'Houston', 'Miami'],
   },
   {
-    country: 'Australia',
-    regions: [
-      { name: 'New South Wales', cities: ['Sydney', 'Newcastle', 'Wollongong'] },
-      { name: 'Victoria', cities: ['Melbourne', 'Geelong', 'Ballarat'] },
-      { name: 'Queensland', cities: ['Brisbane', 'Gold Coast', 'Sunshine Coast'] },
-    ],
+    name: 'Australia',
+    cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide'],
   },
   {
-    country: 'New Zealand',
-    regions: [
-      { name: 'Auckland', cities: ['Auckland'] },
-      { name: 'Wellington', cities: ['Wellington', 'Lower Hutt'] },
-      { name: 'Canterbury', cities: ['Christchurch', 'Timaru'] },
-    ],
+    name: 'New Zealand',
+    cities: ['Auckland', 'Wellington', 'Christchurch', 'Hamilton', 'Tauranga'],
+  },
+    {
+    name: 'Canada',
+    cities: ['Toronto', 'Vancouver', 'Montreal', 'Calgary', 'Ottawa'],
+  },
+  {
+    name: 'United Kingdom',
+    cities: ['London', 'Manchester', 'Birmingham', 'Glasgow', 'Liverpool'],
   },
 ];
+
+export const popularModalities = [
+    "Yoga",
+    "Meditation",
+    "Acupuncture",
+    "Massage Therapy",
+    "Reiki",
+    "Naturopathy"
+]
 
 
 export const users: User[] = [
