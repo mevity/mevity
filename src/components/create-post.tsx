@@ -75,7 +75,7 @@ export default function CreatePost() {
             </div>
           </div>
         </DialogHeader>
-        <div className="py-4 px-12 bg-background rounded-lg">
+        <div className="py-4 px-6 bg-background rounded-lg">
           <div className="space-y-2">
             <Input placeholder="Short title of this post" className="text-lg border-none focus-visible:ring-0 px-2 bg-transparent" />
             <Textarea
