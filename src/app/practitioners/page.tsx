@@ -1,12 +1,24 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { practitioners } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
+import { useState } from 'react';
 
 export default function PractitionersPage() {
+  const [followed, setFollowed] = useState<Record<string, boolean>>({});
+
+  const toggleFollow = (practitionerId: string) => {
+    setFollowed((prev) => ({
+      ...prev,
+      [practitionerId]: !prev[practitionerId],
+    }));
+  };
+
   return (
     <div className="container mx-auto p-6 md:p-8">
       <h1 className="text-3xl font-bold mb-6 font-headline">Find a Practitioner</h1>
@@ -42,7 +54,12 @@ export default function PractitionersPage() {
                <Link href={`/practitioners/${p.id}`} passHref className="flex-1">
                 <Button className="w-full">View Profile</Button>
               </Link>
-              <Button variant="outline">Follow</Button>
+              <Button
+                variant={followed[p.id] ? 'default' : 'outline'}
+                onClick={() => toggleFollow(p.id)}
+              >
+                {followed[p.id] ? 'Following' : 'Follow'}
+              </Button>
             </div>
           </Card>
         ))}
