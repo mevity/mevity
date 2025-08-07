@@ -47,8 +47,8 @@ export default function MainNav() {
           <ThemeToggle />
         </div>
          <div className="relative">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-card" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <SidebarInput placeholder="Search" className="h-10 rounded-full pl-10 bg-white dark:bg-card" />
         </div>
       </SidebarHeader>
       <SidebarContent>
