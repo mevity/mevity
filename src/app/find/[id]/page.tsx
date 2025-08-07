@@ -33,7 +33,7 @@ export default function PractitionerProfilePage() {
   const { isFollowing, toggleFollow } = useFollow();
   
   const practitioner = users.find(
-    (p) => p.role === 'practitioner' && p.username === id
+    (p) => p.role === 'practitioner' && (p.username === id || p.id === id)
   ) as Practitioner | undefined;
 
   if (!practitioner) {

@@ -21,7 +21,7 @@ export default function FollowingPage() {
       {followedPractitioners.length === 0 ? (
         <div className="text-center text-muted-foreground py-16">
           <p>Practitioners you follow will appear here.</p>
-          <Link href="/find">
+          <Link href="/us/find">
             <Button className="mt-4">Find Practitioners to Follow</Button>
           </Link>
         </div>
@@ -52,7 +52,7 @@ export default function FollowingPage() {
                   </div>
                 </CardContent>
                 <div className="p-6 pt-0 flex items-center gap-2">
-                   <Link href={`/find/${p.id}`} passHref className="flex-1">
+                   <Link href={`/us/find/${p.id}`} passHref className="flex-1">
                     <Button className="w-full rounded-full">View Profile</Button>
                   </Link>
                   <Button

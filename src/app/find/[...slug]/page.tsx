@@ -35,7 +35,7 @@ export default function LocationModalityPage() {
   return (
     <div className="container mx-auto p-6 md:p-8">
       <div className="mb-6">
-        <Link href="/find?tab=locations">
+        <Link href="/us/find?tab=locations">
             <p className="text-sm text-primary hover:underline">&larr; Back to all locations</p>
         </Link>
         <h1 className="text-3xl font-bold font-headline mt-2">
@@ -75,7 +75,7 @@ export default function LocationModalityPage() {
               </div>
             </CardContent>
             <div className="p-6 pt-0 flex items-center gap-2">
-              <Link href={`/find/${p.username}`} passHref className="flex-1">
+              <Link href={`/us/find/${p.username}`} passHref className="flex-1">
                 <Button className="w-full rounded-full">View Profile</Button>
               </Link>
               <Button

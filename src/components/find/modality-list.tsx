@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useParams } from 'next/navigation';
 
 const modalitiesData = [
     {
@@ -118,6 +119,8 @@ const createSlug = (text: string) => {
 }
 
 export default function ModalityList() {
+    const params = useParams();
+    const countryCode = params.country_code as string || 'us';
     const sections = useMemo(() => modalitiesData.map(m => ({ heading: m.category, items: m.items })), []);
 
     const balanceModalities = useCallback(async (sections, {
@@ -152,7 +155,7 @@ export default function ModalityList() {
                 <ul class="space-y-0">
                     ${(s.items || []).map(i => `
                         <li class="border-b border-border">
-                             <a href="/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                             <a href="/${countryCode}/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
                                 ${i}
                             </a>
                         </li>`).join('')}
@@ -192,7 +195,6 @@ export default function ModalityList() {
         if (!blocks.length) return;
 
         const total = blocks.reduce((a, b) => a + b.height, 0);
-        const target = Math.ceil(total / cols);
         
         const columns = Array.from({ length: cols }, () => ({ blocks: [] as any[], height: 0 }));
 
@@ -238,7 +240,7 @@ export default function ModalityList() {
                 .join('');
         }
 
-    }, []);
+    }, [countryCode]);
 
     useEffect(() => {
         const debounce = (func: Function, delay: number) => {

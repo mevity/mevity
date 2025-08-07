@@ -31,12 +31,19 @@ const navItems = [
   { href: '/friends', icon: Users, label: 'Friends' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
-  { href: '/find', icon: Heart, label: 'Practitioners' },
+  { href: '/us/find', icon: Heart, label: 'Practitioners' },
   { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
 ];
 
 export default function MainNav() {
   const pathname = usePathname();
+
+  const isFindActive = (href: string) => {
+    if (href.endsWith('/find')) {
+      return pathname.includes('/find');
+    }
+    return pathname.startsWith(href);
+  }
 
   return (
     <>
@@ -64,7 +71,7 @@ export default function MainNav() {
               <SidebarMenuButton
                 asChild
                 size="lg"
-                isActive={pathname.startsWith(item.href)}
+                isActive={isFindActive(item.href)}
                 tooltip={{
                   children: item.label,
                 }}

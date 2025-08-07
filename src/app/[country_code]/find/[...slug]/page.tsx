@@ -14,6 +14,7 @@ export default function LocationModalityPage() {
   const { isFollowing, toggleFollow } = useFollow();
   const params = useParams();
   const slug = (params?.slug as string[]) || [];
+  const countryCode = params.country_code as string || 'us';
   
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
@@ -24,6 +25,7 @@ export default function LocationModalityPage() {
     return str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
   }
   
+  // URL structure: /{country_code}/find/{modality_slug}/{state_slug}/{city_slug?}
   const modality = slug[0] ? toTitleCase(slug[0]) : '';
   const state = slug[1] ? toTitleCase(slug[1]) : '';
   const city = slug[2] && slug[2] !== 'near-me' ? toTitleCase(slug[2]) : '';
@@ -35,7 +37,7 @@ export default function LocationModalityPage() {
   return (
     <div className="container mx-auto p-6 md:p-8">
       <div className="mb-6">
-        <Link href="/find?tab=locations">
+        <Link href={`/${countryCode}/find?tab=locations`}>
             <p className="text-sm text-primary hover:underline">&larr; Back to all locations</p>
         </Link>
         <h1 className="text-3xl font-bold font-headline mt-2">
@@ -75,7 +77,7 @@ export default function LocationModalityPage() {
               </div>
             </CardContent>
             <div className="p-6 pt-0 flex items-center gap-2">
-              <Link href={`/find/${p.username}`} passHref className="flex-1">
+              <Link href={`/${countryCode}/find/${p.username}`} passHref className="flex-1">
                 <Button className="w-full rounded-full">View Profile</Button>
               </Link>
               <Button

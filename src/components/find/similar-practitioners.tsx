@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { practitioners } from '@/lib/mock-data';
 import { Plus } from 'lucide-react';
 import { useFollow } from '@/contexts/FollowContext';
+import { useParams } from 'next/navigation';
 
 type SimilarPractitionersProps = {
   currentPractitionerId: string;
@@ -15,6 +16,8 @@ type SimilarPractitionersProps = {
 
 export default function SimilarPractitioners({ currentPractitionerId }: SimilarPractitionersProps) {
   const { toggleFollow, isFollowing } = useFollow();
+  const params = useParams();
+  const countryCode = params.country_code as string || 'us';
   
   const recommendations = practitioners
     .filter(p => p.id !== currentPractitionerId)
@@ -34,7 +37,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
             </Avatar>
             <div className="flex flex-col items-start w-full">
               <div className="w-full">
-                <Link href={`/find/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
+                <Link href={`/${countryCode}/find/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
                 <p className="text-sm text-muted-foreground">{p.specialty}</p>
               </div>
               <Button
