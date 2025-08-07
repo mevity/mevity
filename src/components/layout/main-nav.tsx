@@ -20,6 +20,7 @@ import {
   Leaf,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
+import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
@@ -34,13 +35,16 @@ export default function MainNav() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
-            <Leaf className="h-6 w-6" />
-          </Button>
-          <h1 className="text-xl font-bold text-primary font-headline">
-            Mevity Connect
-          </h1>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" className="text-primary hover:bg-primary/10">
+              <Leaf className="h-6 w-6" />
+            </Button>
+            <h1 className="text-xl font-bold text-primary font-headline group-data-[collapsible=icon]:hidden">
+              Mevity Connect
+            </h1>
+          </div>
+          <ThemeToggle />
         </div>
       </SidebarHeader>
       <SidebarContent>
