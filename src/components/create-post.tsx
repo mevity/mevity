@@ -164,7 +164,7 @@ export default function CreatePost() {
           </DialogHeader>
           <div className="py-2">
             <Textarea
-              placeholder="What do you want to talk about?"
+              placeholder="What's happening, Jane?"
               className="min-h-48 border-none focus-visible:ring-0 px-4 bg-card text-base"
             />
           </div>
