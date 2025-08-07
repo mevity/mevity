@@ -89,31 +89,31 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
-            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10">
               <Heart className="h-5 w-5" />
             </div>
           </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full" onClick={() => !compact && setShowComments(!showComments)}>
-            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full group" onClick={() => !compact && setShowComments(!showComments)}>
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10">
                 <MessageCircle className="h-5 w-5" />
             </div>
           </Button>
              <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
-            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full group">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10">
                 <Bookmark className="h-5 w-5" />
             </div>
           </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full">
-            <div className="h-7 w-7 rounded-full bg-muted flex items-center justify-center">
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full group">
+            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center group-hover:bg-primary/10">
                 <Share2 className="h-5 w-5" />
             </div>
           </Button>
