@@ -15,19 +15,15 @@ import {
 import {
   Home,
   Users,
-  ShieldCheck,
   Search,
-  MessageCircle,
   Clapperboard,
-  PlusSquare,
   User,
-  Heart,
   Compass
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import Image from 'next/image';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'For You' },
@@ -54,17 +50,11 @@ export default function MainNav() {
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-          <SidebarInput placeholder="Search" className="pl-8" />
+          <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-white dark:text-black" />
         </div>
       </SidebarHeader>
       <SidebarContent>
         <SidebarMenu>
-          <SidebarMenuItem>
-            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
-              <PlusSquare />
-              <span>Create</span>
-            </Button>
-          </SidebarMenuItem>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
               <SidebarMenuButton
