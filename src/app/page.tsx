@@ -22,14 +22,14 @@ function LandingHeader() {
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
                         <Link href="/practitioners" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
-                        <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Community</Link>
+                        <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
                         <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
                     </nav>
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground">
-                                    <div className="bg-muted rounded-full p-1.5">
+                                    <div className="bg-muted rounded-full p-2">
                                         <User className="h-5 w-5 text-muted-foreground" />
                                     </div>
                                     <ChevronDown className="h-5 w-5 text-muted-foreground" />
