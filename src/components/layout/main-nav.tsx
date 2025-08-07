@@ -40,7 +40,7 @@ export default function MainNav() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center justify-between p-2">
+        <div className="flex items-center justify-between px-2 py-1">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-3xl font-bold font-logo">Mevity</span>
             </Link>
