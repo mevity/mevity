@@ -35,6 +35,14 @@ export default function LocationModalityList({ city, state, countryCode }: Locat
                     </li>
                 );
             })}
+             <li>
+                <Link
+                    href={`/find`} // Placeholder link, will eventually go to a city-specific modality page
+                    className="text-sm font-semibold text-primary hover:underline transition-colors"
+                >
+                    All Modalities in {city}
+                </Link>
+            </li>
         </>
     );
 }
