@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Star, Plus } from 'lucide-react';
+import { Star, Plus, MessageCircle } from 'lucide-react';
 import PostCard from '@/components/post-card';
 import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
@@ -23,11 +23,13 @@ import {
 } from '@/components/ui/carousel';
 import ReviewCard from '@/components/practitioners/review-card';
 import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
+import { useFollow } from '@/contexts/FollowContext';
 
 export default function PractitionerProfilePage() {
   const { id } = useParams();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
+  const { isFollowing, toggleFollow } = useFollow();
   
   const practitioner = users.find(
     (p) => p.role === 'practitioner' && p.username === id
@@ -47,13 +49,23 @@ export default function PractitionerProfilePage() {
         <div className="lg:col-span-2">
           <div className="bg-card rounded-lg shadow-sm p-8">
             <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8">
-              <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
-                <Image 
-                    src={practitioner.avatarUrl} 
-                    alt={practitioner.name} 
-                    fill
-                    className="object-cover"
-                  />
+              <div className="flex flex-col items-center gap-4">
+                <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
+                  <Image 
+                      src={practitioner.avatarUrl} 
+                      alt={practitioner.name} 
+                      fill
+                      className="object-cover"
+                    />
+                </div>
+                 <Button
+                  onClick={() => toggleFollow(practitioner.id)}
+                  variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
+                  className="w-full rounded-full"
+                >
+                  {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
+                  {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
+                </Button>
               </div>
               <div className="text-left">
                 <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
@@ -73,9 +85,9 @@ export default function PractitionerProfilePage() {
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button className="rounded-full">
-                      <Plus className="h-4 w-4" />
-                      Follow
+                    <Button variant="outline" className="rounded-full">
+                      <MessageCircle className="h-4 w-4" />
+                      Message
                     </Button>
                     <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
                   </div>
@@ -119,7 +131,7 @@ export default function PractitionerProfilePage() {
               </div>
             </TabsContent>
             <TabsContent value="reviews" className="mt-6">
-              <Carousel
+               <Carousel
                 opts={{
                   align: 'start',
                 }}
