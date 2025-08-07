@@ -56,7 +56,7 @@ export default function LandingPage() {
         <div className="relative flex flex-col min-h-screen bg-[#F2F8F1]">
             <LandingHeader />
             <main className="flex-1">
-                <section className="relative w-full h-screen flex items-center">
+                <section className="relative w-full h-[90vh] md:h-screen flex items-center pt-20 md:pt-0">
                     <Image
                         src="https://i.ibb.co/3kCbcC9/image.png"
                         alt="Woman smiling"
@@ -66,12 +66,12 @@ export default function LandingPage() {
                         data-ai-hint="woman smiling"
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-0" />
-                    <div className="container mx-auto p-4 md:px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
-                        <div className="text-white max-w-lg">
-                            <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
+                    <div className="container mx-auto p-4 md:px-6 relative z-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                        <div className="text-white max-w-lg text-center md:text-left">
+                            <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
                                 Transform Your Wellness Journey with Mevity
                             </h1>
-                            <p className="mt-4 text-lg">
+                            <p className="mt-4 text-md md:text-lg">
                                 Join a supportive community and engage with trusted holistic wellness practitioners. Experience Mevity—built with care for your journey toward mindful growth.
                             </p>
                             <div className="mt-8">
@@ -82,10 +82,10 @@ export default function LandingPage() {
                                 </Link>
                             </div>
                         </div>
-                        <div className="w-full max-w-md justify-self-end">
+                        <div className="w-full max-w-md justify-self-center md:justify-self-end">
                             <Card className="bg-white/95 backdrop-blur-sm shadow-2xl">
                                 <CardHeader>
-                                    <CardTitle className="text-2xl text-left text-foreground font-headline">Find Trusted Holistic & Wellness Practitioners Near You or Online</CardTitle>
+                                    <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Trusted Holistic & Wellness Practitioners Near You or Online</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="relative">
