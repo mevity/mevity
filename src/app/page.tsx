@@ -8,7 +8,6 @@ import { ArrowRight, Filter, MapPin, Search, LocateFixed, User, ChevronDown } fr
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
-import PractitionerSection from '@/components/practitioner-section';
 
 
 function LandingHeader() {
@@ -129,7 +128,6 @@ export default function LandingPage() {
                     </main>
                 </div>
             </div>
-            <PractitionerSection />
         </div>
     );
 }

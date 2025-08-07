@@ -31,7 +31,6 @@ export type Practitioner = {
   name: string;
   avatarUrl: string;
   specialty: string;
-  specialties: string[];
   bio: string;
   followers: number;
   rating: number;
@@ -179,7 +178,6 @@ export const practitioners: Practitioner[] = [
     name: 'Dr. Evelyn Reed',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Mindfulness & Meditation',
-    specialties: ['Mindfulness', 'Meditation', 'Stress Reduction', 'Anxiety Relief'],
     bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
     followers: 12500,
     rating: 4.9,
@@ -189,7 +187,6 @@ export const practitioners: Practitioner[] = [
     name: 'Aromatherapy HQ',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Essential Oils & Aromatherapy',
-    specialties: ['Essential Oils', 'Aromatherapy', 'Natural Perfumery'],
     bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
     followers: 48200,
     rating: 4.8,
@@ -199,7 +196,6 @@ export const practitioners: Practitioner[] = [
     name: 'Samir Joshi',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Yoga & Flexibility',
-    specialties: ['Hatha Yoga', 'Vinyasa Yoga', 'Flexibility'],
     bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
     followers: 8900,
     rating: 4.9,
@@ -209,7 +205,6 @@ export const practitioners: Practitioner[] = [
     name: 'Maria',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Gut Health',
-    specialties: ['Gut Health', 'GI Disorders', 'Nutrition', 'Wellness Coaching', 'Meal Planning'],
     bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
     followers: 15000,
     rating: 5.0,
@@ -219,7 +214,6 @@ export const practitioners: Practitioner[] = [
     name: 'Kathleen',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Weight Loss',
-    specialties: ['Weight Loss', 'GI Disorders', 'Holistic Nutrition'],
     bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
     followers: 22000,
     rating: 4.9,
@@ -229,7 +223,6 @@ export const practitioners: Practitioner[] = [
     name: 'Emily',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Weight Loss',
-    specialties: ['Weight Loss', 'GI Disorders', 'Hormone Health', 'Fitness', 'Yoga', 'Pilates'],
     bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
     followers: 31000,
     rating: 4.8,
@@ -239,7 +232,6 @@ export const practitioners: Practitioner[] = [
     name: 'Ashley',
     avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Metabolic Health',
-    specialties: ['Metabolic Health', 'Blood Sugar Balance', 'Keto Coaching'],
     bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
     followers: 18000,
     rating: 4.9,
