@@ -67,10 +67,10 @@ export default function CreatePost() {
               </div>
             </div>
              <div className="flex items-center gap-2 text-muted-foreground">
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="rounded-full">
                     <Calendar className="h-5 w-5" />
                 </Button>
-                <Button variant="ghost" size="icon">
+                <Button variant="ghost" size="icon" className="rounded-full">
                     <Eye className="h-5 w-5" />
                 </Button>
             </div>
@@ -87,16 +87,16 @@ export default function CreatePost() {
         </div>
         <DialogFooter className="flex-col sm:flex-row sm:justify-between items-center gap-4">
           <div className="flex items-center gap-2 text-muted-foreground">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="rounded-full">
             <ImageIcon className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="rounded-full">
             <Video className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="rounded-full">
             <BarChart3 className="h-5 w-5" />
             </Button>
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" className="rounded-full">
             <Smile className="h-5 w-5" />
             </Button>
           </div>
