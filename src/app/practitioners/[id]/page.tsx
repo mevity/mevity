@@ -34,21 +34,21 @@ export default function PractitionerProfilePage() {
   return (
     <div className="container mx-auto p-6 md:p-8">
       <div className="bg-card rounded-lg shadow-sm p-8">
-        <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
-          <Avatar className="h-32 w-32">
-            <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} />
-            <AvatarFallback>{practitioner.name.charAt(0)}</AvatarFallback>
+        <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] items-start gap-8">
+          <Avatar className="h-32 w-32 rounded-lg">
+            <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} className="rounded-lg" />
+            <AvatarFallback className="rounded-lg">{practitioner.name.charAt(0)}</AvatarFallback>
           </Avatar>
-          <div className="text-center md:text-left">
+          <div className="text-left">
             <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
             <p className="text-lg text-primary">{practitioner.specialty}</p>
             <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
-            <div className="flex justify-center md:justify-start items-center gap-6 mt-4">
-              <div className="text-center">
+            <div className="flex items-center gap-6 mt-4">
+              <div className="text-left">
                 <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
                 <p className="text-sm text-muted-foreground">Followers</p>
               </div>
-              <div className="text-center">
+              <div className="text-left">
                 <div className="flex items-center font-bold text-lg">
                   {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
                 </div>
