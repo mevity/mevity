@@ -97,7 +97,7 @@ export default function LandingPage() {
                         <div className="w-full max-w-md justify-self-end">
                             <Card className="bg-white/95 backdrop-blur-sm shadow-2xl">
                                 <CardHeader>
-                                    <CardTitle className="text-2xl text-center text-foreground font-headline">Find Trusted Holistic & Wellness Practitioners Near You or Online</CardTitle>
+                                    <CardTitle className="text-2xl text-left text-foreground font-headline">Find Trusted Holistic & Wellness Practitioners Near You or Online</CardTitle>
                                 </CardHeader>
                                 <CardContent className="space-y-4">
                                     <div className="relative">
