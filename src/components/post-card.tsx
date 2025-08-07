@@ -16,12 +16,14 @@ import { MessageCircle, Heart, Share2, Bookmark } from 'lucide-react';
 import type { Post } from '@/lib/mock-data';
 import CommentSection from './comment-section';
 import ParsedContent from './parsed-content';
+import { cn } from '@/lib/utils';
 
 type PostCardProps = {
   post: Post;
+  compact?: boolean;
 };
 
-export default function PostCard({ post }: PostCardProps) {
+export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
 
   const AuthorLink = post.author.practitionerId
@@ -38,7 +40,7 @@ export default function PostCard({ post }: PostCardProps) {
   };
 
   return (
-    <Card>
+    <Card className={cn(compact && "flex flex-col h-full")}>
       <CardHeader>
         <div className="flex items-center gap-3">
           <AuthorLink href={authorHref}>
@@ -57,12 +59,14 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent>
-        <div className="mb-4 whitespace-pre-wrap">
+      <CardContent className={cn(compact && 'flex-grow')}>
+        <div className={cn("whitespace-pre-wrap", compact ? "line-clamp-2" : "mb-4")}>
           <ParsedContent content={post.content} />
         </div>
-        {post.imageUrl && (
-          <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+        <div className={cn("relative w-full overflow-hidden rounded-lg", 
+                        compact ? (post.imageUrl ? 'aspect-video mt-2' : 'flex-grow') 
+                                : (post.imageUrl ? 'aspect-video' : ''))}>
+          {post.imageUrl && (
             <Image
               src={post.imageUrl}
               alt="Post image"
@@ -70,8 +74,8 @@ export default function PostCard({ post }: PostCardProps) {
               className="object-cover"
               data-ai-hint={post.imageHint}
             />
-          </div>
-        )}
+          )}
+        </div>
       </CardContent>
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
@@ -81,7 +85,7 @@ export default function PostCard({ post }: PostCardProps) {
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80" onClick={() => setShowComments(!showComments)}>
+            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80" onClick={() => !compact && setShowComments(!showComments)}>
                 <MessageCircle className="h-6 w-6" />
             </Button>
              <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
