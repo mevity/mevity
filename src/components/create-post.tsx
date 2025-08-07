@@ -167,7 +167,7 @@ export default function CreatePost() {
           <div className="py-2">
             <Textarea
               placeholder="What do you want to talk about?"
-              className="min-h-48 border-none focus-visible:ring-0 px-2 bg-card text-base"
+              className="min-h-48 border-none focus-visible:ring-0 px-4 bg-card text-base"
             />
           </div>
           <DialogFooter className="flex-col sm:flex-row sm:justify-between items-center gap-2">
