@@ -1,4 +1,15 @@
 
+
+export type Comment = {
+  id: string;
+  author: {
+    name: string;
+    avatarUrl: string;
+  };
+  content: string;
+  createdAt: string;
+}
+
 export type Post = {
   id: string;
   author: {
@@ -10,7 +21,7 @@ export type Post = {
   imageUrl?: string;
   imageHint?: string;
   likes: number;
-  comments: number;
+  comments: Comment[];
   shares: number;
   createdAt: string;
 };
@@ -67,7 +78,7 @@ export const stories: Story[] = [
     id: '1',
     author: {
       name: 'Dr. Evelyn Reed',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     imageUrl: 'https://placehold.co/300x500.png',
     imageHint: 'nature yoga',
@@ -76,7 +87,7 @@ export const stories: Story[] = [
     id: '2',
     author: {
       name: 'John Wellness',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     imageUrl: 'https://placehold.co/300x500.png',
     imageHint: 'herbal tea',
@@ -85,7 +96,7 @@ export const stories: Story[] = [
     id: '3',
     author: {
       name: 'Aromatherapy HQ',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     imageUrl: 'https://placehold.co/300x500.png',
     imageHint: 'essential oils diffusion',
@@ -94,7 +105,7 @@ export const stories: Story[] = [
     id: '4',
     author: {
       name: 'Samir Joshi',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     imageUrl: 'https://placehold.co/300x500.png',
     imageHint: 'yoga pose sunset',
@@ -103,7 +114,7 @@ export const stories: Story[] = [
     id: '5',
     author: {
       name: 'Jane Doe',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     imageUrl: 'https://placehold.co/300x500.png',
     imageHint: 'healthy food bowl',
@@ -116,14 +127,17 @@ export const posts: Post[] = [
     id: '1',
     author: {
       name: 'Dr. Evelyn Reed',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
       practitionerId: '1',
     },
     content: 'Just published a new guide on the benefits of mindful meditation for stress reduction. It includes simple exercises you can do anywhere. Check it out in my courses section! #meditation #mindfulness #stressfree',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'meditation nature',
     likes: 120,
-    comments: 45,
+    comments: [
+      { id: 'c1', author: { name: 'John Wellness', avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png' }, content: 'This is amazing, thank you for sharing!', createdAt: '1h ago' },
+      { id: 'c2', author: { name: 'Jane Doe', avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png' }, content: 'I was just looking for something like this.', createdAt: '45m ago' },
+    ],
     shares: 22,
     createdAt: '2h ago',
   },
@@ -131,11 +145,11 @@ export const posts: Post[] = [
     id: '2',
     author: {
       name: 'John Wellness',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     },
     content: 'Starting my journey with herbal remedies. Any tips for a beginner? I\'m particularly interested in ingredients for better sleep. 😴 #herbalremedies #naturalsleep',
     likes: 58,
-    comments: 19,
+    comments: [],
     shares: 5,
     createdAt: '5h ago',
   },
@@ -143,14 +157,16 @@ export const posts: Post[] = [
     id: '3',
     author: {
       name: 'Aromatherapy HQ',
-      avatarUrl: 'https://placehold.co/40x40.png',
+      avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
       practitionerId: '2',
     },
     content: 'Our live workshop on essential oils for focus and concentration is happening this Friday! We\'ll explore the science behind scents like rosemary and peppermint. Limited spots available, link in bio to register. #aromatherapy #essentialoils #focus',
     imageUrl: 'https://placehold.co/600x400.png',
     imageHint: 'essential oils',
     likes: 250,
-    comments: 88,
+    comments: [
+      { id: 'c3', author: { name: 'Dr. Evelyn Reed', practitionerId: '1', avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png' }, content: 'Can\'t wait to join!', createdAt: '2h ago' },
+    ],
     shares: 41,
     createdAt: '1d ago',
   },
@@ -160,7 +176,7 @@ export const practitioners: Practitioner[] = [
   {
     id: '1',
     name: 'Dr. Evelyn Reed',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Mindfulness & Meditation',
     bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
     followers: 12500,
@@ -169,7 +185,7 @@ export const practitioners: Practitioner[] = [
   {
     id: '2',
     name: 'Aromatherapy HQ',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Essential Oils & Aromatherapy',
     bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
     followers: 48200,
@@ -178,7 +194,7 @@ export const practitioners: Practitioner[] = [
   {
     id: '3',
     name: 'Samir Joshi',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
     specialty: 'Yoga & Flexibility',
     bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
     followers: 8900,
