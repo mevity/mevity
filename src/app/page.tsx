@@ -128,7 +128,7 @@ export default function LandingPage() {
                                                     key={topic} 
                                                     variant="outline" 
                                                     size="sm" 
-                                                    className="bg-transparent hover:bg-primary/10"
+                                                    className="text-muted-foreground hover:bg-transparent hover:text-muted-foreground hover:border-muted-foreground"
                                                     onClick={() => router.push('/practitioners')}
                                                 >
                                                     {topic}
