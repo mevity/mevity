@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { MessageCircle, Heart, Share2 } from 'lucide-react';
+import { MessageCircle, Heart, Share2, Bookmark } from 'lucide-react';
 import type { Post } from '@/lib/mock-data';
 import CommentSection from './comment-section';
 import ParsedContent from './parsed-content';
@@ -30,6 +30,12 @@ export default function PostCard({ post }: PostCardProps) {
   const authorHref = post.author.practitionerId
     ? `/practitioners/${post.author.practitionerId}`
     : '#';
+    
+  const formatCount = (num: number) => {
+    if (num >= 1000000) return `${(num / 1000000).toFixed(1)}M`;
+    if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
+    return num.toString();
+  };
 
   return (
     <Card>
@@ -67,16 +73,31 @@ export default function PostCard({ post }: PostCardProps) {
           </div>
         )}
       </CardContent>
-      <CardFooter className="flex justify-between border-t pt-4">
-        <Button variant="ghost" size="sm">
-          <Heart className="mr-2 h-4 w-4" /> {post.likes}
-        </Button>
-        <Button variant="ghost" size="sm" onClick={() => setShowComments(!showComments)}>
-          <MessageCircle className="mr-2 h-4 w-4" /> {post.comments.length}
-        </Button>
-        <Button variant="ghost" size="sm">
-          <Share2 className="mr-2 h-4 w-4" /> {post.shares}
-        </Button>
+      <CardFooter className="flex justify-around border-t pt-4">
+        <div className="flex flex-col items-center gap-1 text-center">
+            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
+                <Heart className="h-6 w-6" />
+            </Button>
+            <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 text-center">
+            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80" onClick={() => setShowComments(!showComments)}>
+                <MessageCircle className="h-6 w-6" />
+            </Button>
+             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 text-center">
+            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
+                <Bookmark className="h-6 w-6" />
+            </Button>
+            <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>
+        </div>
+        <div className="flex flex-col items-center gap-1 text-center">
+            <Button variant="ghost" size="icon" className="rounded-full h-12 w-12 bg-muted hover:bg-muted/80">
+                <Share2 className="h-6 w-6" />
+            </Button>
+            <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
+        </div>
       </CardFooter>
       {showComments && <CommentSection comments={post.comments} />}
     </Card>
