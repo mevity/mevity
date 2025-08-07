@@ -56,21 +56,23 @@ function LandingHeader() {
 export default function LandingPage() {
     return (
         <div className="flex flex-col min-h-screen bg-[#F2F8F1]">
-            <div className="relative flex flex-col h-auto">
-                 <Image
-                    src="https://i.ibb.co/3kCbcC9/image.png"
-                    alt="Woman smiling"
-                    layout="fill"
-                    objectFit="cover"
-                    className="z-0"
-                    data-ai-hint="woman smiling"
-                />
-                <div className="absolute inset-0 bg-black/30 z-0"></div>
+            <div className="relative">
+                <div className="absolute inset-0">
+                    <Image
+                        src="https://i.ibb.co/3kCbcC9/image.png"
+                        alt="Woman smiling"
+                        layout="fill"
+                        objectFit="cover"
+                        className="z-0"
+                        data-ai-hint="woman smiling"
+                    />
+                    <div className="absolute inset-0 bg-black/30 z-0"></div>
+                </div>
                 <div className="relative z-10 flex flex-col h-full">
                     <LandingHeader />
-                    <main className="flex-1 flex items-center py-24">
+                    <main className="flex-1 flex items-center py-24 md:py-[100px]">
                         <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
-                            <div className="text-white max-w-lg text-center md:text-left">
+                            <div className="text-white text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
                                     Transform Your Wellness Journey with Mevity
                                 </h1>
