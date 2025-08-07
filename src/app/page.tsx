@@ -4,7 +4,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { ArrowRight, Filter, Search, User, ChevronDown } from 'lucide-react';
+import { ArrowRight, Filter, Search, User, ChevronDown, Flame } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -121,7 +121,10 @@ export default function LandingPage() {
                                         </div>
                                     </form>
                                     <div className="mt-4 pt-4 border-t border-border/50">
-                                        <h4 className="text-sm font-semibold text-muted-foreground mb-2">Popular Health Topics:</h4>
+                                        <h4 className="text-sm font-semibold text-muted-foreground mb-2 flex items-center">
+                                            <Flame className="h-4 w-4 mr-1.5" />
+                                            Popular Health Topics
+                                        </h4>
                                         <div className="flex flex-wrap gap-2">
                                             {popularTopics.map(topic => (
                                                 <Button 
