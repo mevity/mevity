@@ -9,6 +9,7 @@ import {
   DialogTitle,
   DialogFooter,
   DialogTrigger,
+  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -44,7 +45,7 @@ export default function CreatePost() {
           </div>
         </Card>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl bg-card">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -65,7 +66,7 @@ export default function CreatePost() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 text-muted-foreground">
+             <div className="flex items-center gap-2 text-muted-foreground">
                 <Button variant="ghost" size="icon">
                     <Calendar className="h-5 w-5" />
                 </Button>
@@ -75,9 +76,9 @@ export default function CreatePost() {
             </div>
           </div>
         </DialogHeader>
-        <div className="py-4 px-6 bg-background rounded-lg">
+        <div className="py-4 px-3 bg-card rounded-lg">
           <div className="space-y-2">
-            <Input placeholder="Short title of this post" className="text-lg border-none focus-visible:ring-0 px-2 bg-transparent" />
+            <Input placeholder="Short title of this post" className="text-xl font-semibold border-none focus-visible:ring-0 px-2 bg-transparent" />
             <Textarea
               placeholder="What's happening, Jane?"
               className="min-h-32 border-none focus-visible:ring-0 px-2 bg-transparent"
