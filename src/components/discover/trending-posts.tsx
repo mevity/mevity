@@ -32,7 +32,7 @@ export default function TrendingPosts() {
         <CarouselContent className="-ml-4">
           {trending.map((post, index) => (
             <CarouselItem key={`${post.id}-${index}`} className="pl-4 basis-4/5 md:basis-1/2 lg:basis-1/3">
-              <div className="p-1 h-full">
+              <div className="h-full">
                 <PostCard post={post} compact />
               </div>
             </CarouselItem>
