@@ -37,19 +37,6 @@ const modalities = [
       ],
     },
     {
-      category: 'Nutrition & Herbal Therapies',
-      items: [
-        'Aromatherapists',
-        'Flower Essence Therapists',
-        'Nutritionists',
-        'Functional Nutritionists',
-        'Ayurvedic Nutritionists',
-        'Dietitians',
-        'Weight Loss Coaches',
-        'Allergy Specialists',
-      ],
-    },
-    {
       category: 'Holistic Coaching & Wellness',
       items: [
         'Life Coaches',
@@ -107,6 +94,19 @@ const modalities = [
           'Doulas',
           'Prenatal Yoga Instructors',
           'Infant Massage Therapists',
+        ],
+      },
+      {
+        category: 'Nutrition & Herbal Therapies',
+        items: [
+          'Aromatherapists',
+          'Flower Essence Therapists',
+          'Nutritionists',
+          'Functional Nutritionists',
+          'Ayurvedic Nutritionists',
+          'Dietitians',
+          'Weight Loss Coaches',
+          'Allergy Specialists',
         ],
       },
   ];
