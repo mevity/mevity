@@ -28,6 +28,7 @@ import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
+import { Button } from '@/components/ui/button';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'For You' },
@@ -73,7 +74,7 @@ export default function MainNav() {
       <SidebarContent>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Button  variant="solid" className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
               <PlusSquare />
               <span>Create</span>
             </Button>
