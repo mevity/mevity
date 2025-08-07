@@ -2,12 +2,12 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { countries } from '@/lib/mock-data';
 import { Button } from '../ui/button';
 import { ScrollArea, ScrollBar } from '../ui/scroll-area';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
-import { MapPin } from 'lucide-react';
-import LocationModalityList from './location-modality-list';
+import { MapPin, ChevronRight } from 'lucide-react';
 import type { Country } from '@/lib/mock-data';
 
 export default function LocationList() {
@@ -47,15 +47,15 @@ export default function LocationList() {
           </ScrollArea>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-8 gap-y-6">
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-2">
           {selectedCountry.states.map((state) => (
-            <div key={state.name} className="space-y-2">
-              <h3 className="font-bold text-lg">{state.name}</h3>
-              <ul className="space-y-1.5">
-                {state.cities.map((city) => (
-                    <LocationModalityList key={city.name} city={city.name} state={state.name} countryCode={selectedCountry.code} />
-                ))}
-              </ul>
+            <div key={state.name}>
+              <Link href={`/find/${selectedCountry.code}/${state.code}`}>
+                 <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
+                    <span>{state.name}</span>
+                    <ChevronRight className="h-4 w-4" />
+                 </p>
+              </Link>
             </div>
           ))}
         </div>
