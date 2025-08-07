@@ -16,8 +16,8 @@ function LandingHeader() {
             <div className="container mx-auto p-4">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-6">
-                        <Link href="/" className="text-2xl font-bold text-foreground">
-                            mevity
+                        <Link href="/" className="text-3xl font-bold font-logo text-foreground">
+                            Mevity
                         </Link>
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
