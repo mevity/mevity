@@ -51,12 +51,12 @@ const modalitiesData = [
       'Sports Massage Therapists',
       'Thai Massage Therapists',
       'Cupping Therapists',
+      'Acupressure Therapists',
       'Craniosacral Therapists',
       'Rolfing Practitioners',
       'Bowen Therapists',
       'Myofascial Release Therapists',
       'Trigger Point Release Therapists',
-      'Acupressure Therapists',
     ],
   },
   {
@@ -82,8 +82,7 @@ const modalitiesData = [
       'Allergy Specialists',
     ],
   },
-
-  {
+   {
     category: 'Counseling & Mental Health',
     items: [
       'Counselors',
@@ -294,6 +293,5 @@ export default function ModalityList() {
             </CardContent>
         </Card>
     );
-}
 
     
