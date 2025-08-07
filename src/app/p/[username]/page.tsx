@@ -28,14 +28,13 @@ import { Card, CardContent } from '@/components/ui/card';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
-  const id = params.id as string;
-  const countryCode = params.country_code as string || 'us';
+  const username = params.username as string;
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
   const { isFollowing, toggleFollow } = useFollow();
   
   const practitioner = users.find(
-    (p) => p.role === 'practitioner' && (p.username === id || p.id === id)
+    (p) => p.role === 'practitioner' && (p.username === username || p.id === username)
   ) as Practitioner | undefined;
 
   if (!practitioner) {
@@ -188,3 +187,4 @@ export default function PractitionerProfilePage() {
     </div>
   );
 }
+

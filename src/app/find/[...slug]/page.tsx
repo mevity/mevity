@@ -75,7 +75,7 @@ export default function LocationModalityPage() {
               </div>
             </CardContent>
             <div className="p-6 pt-0 flex items-center gap-2">
-              <Link href={`/us/find/${p.username}`} passHref className="flex-1">
+              <Link href={`/p/${p.username}`} passHref className="flex-1">
                 <Button className="w-full rounded-full">View Profile</Button>
               </Link>
               <Button

@@ -27,14 +27,10 @@ type PostCardProps = {
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const params = useParams();
-  // Default to 'us' if no country_code is in the params.
-  // This can happen on pages like /feed or /discover that aren't country-specific.
-  const countryCode = params.country_code as string || 'us';
 
   const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
     const href = post.author.role === 'practitioner' 
-      ? `/${countryCode}/find/${post.author.username}` 
+      ? `/p/${post.author.username}` 
       : `/user/${post.author.username}`;
     return <Link href={href} className={className}>{children}</Link>;
   }
