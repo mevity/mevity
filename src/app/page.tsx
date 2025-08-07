@@ -66,7 +66,7 @@ export default function LandingPage() {
                 <div className="absolute inset-0 bg-black/30 z-0"></div>
                 <div className="relative z-10 flex flex-col h-full md:h-auto">
                     <LandingHeader />
-                    <main className="flex-1 flex items-center justify-center md:h-[600px]">
+                    <main className="flex-1 flex items-center justify-center py-24">
                         <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                             <div className="text-white max-w-lg text-center md:text-left">
                                 <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
