@@ -7,23 +7,6 @@ import { useEffect, useState } from 'react';
 
 const modalitiesData = [
     {
-        category: 'Massage & Bodywork Therapies',
-        items: [
-            'Massage Therapists',
-            'Swedish Massage Therapists',
-            'Deep Tissue Massage Therapists',
-            'Sports Massage Therapists',
-            'Thai Massage Therapists',
-            'Cupping Therapists',
-            'Craniosacral Therapists',
-            'Rolfing Practitioners',
-            'Bowen Therapists',
-            'Myofascial Release Therapists',
-            'Trigger Point Release Therapists',
-            'Acupressure Therapists',
-        ],
-    },
-    {
         category: 'Holistic & Alternative Medicine',
         items: [
             'Ayurvedic Practitioners',
@@ -39,25 +22,20 @@ const modalitiesData = [
         ],
     },
     {
-        category: 'Energy Healing & Spiritual Therapies',
+        category: 'Massage & Bodywork Therapies',
         items: [
-            'Reiki Practitioners',
-            'Pranic Healing Practitioners',
-            'Crystal Healers',
-            'Sound Healers',
-            'Polarity Therapists',
-            'Reflexologists',
-        ],
-    },
-    {
-        category: 'Holistic Coaching & Wellness',
-        items: [
-            'Life Coaches',
-            'Health Coaches',
-            'Wellness Coaches',
-            'Relationship Coaches',
-            'NLP Coaches',
-            'Spiritual Coaches',
+            'Massage Therapists',
+            'Swedish Massage Therapists',
+            'Deep Tissue Massage Therapists',
+            'Sports Massage Therapists',
+            'Thai Massage Therapists',
+            'Cupping Therapists',
+            'Craniosacral Therapists',
+            'Rolfing Practitioners',
+            'Bowen Therapists',
+            'Myofascial Release Therapists',
+            'Trigger Point Release Therapists',
+            'Acupressure Therapists',
         ],
     },
     {
@@ -90,15 +68,17 @@ const modalitiesData = [
         ],
     },
     {
-        category: 'Pregnancy & Child Wellness Services',
+        category: 'Energy Healing & Spiritual Therapies',
         items: [
-            'Prenatal Educators',
-            'Doulas',
-            'Prenatal Yoga Instructors',
-            'Infant Massage Therapists',
+            'Reiki Practitioners',
+            'Pranic Healing Practitioners',
+            'Crystal Healers',
+            'Sound Healers',
+            'Polarity Therapists',
+            'Reflexologists',
         ],
     },
-    {
+     {
         category: 'Nutrition & Herbal Therapies',
         items: [
             'Aromatherapists',
@@ -109,6 +89,26 @@ const modalitiesData = [
             'Dietitians',
             'Weight Loss Coaches',
             'Allergy Specialists',
+        ],
+    },
+    {
+        category: 'Holistic Coaching & Wellness',
+        items: [
+            'Life Coaches',
+            'Health Coaches',
+            'Wellness Coaches',
+            'Relationship Coaches',
+            'NLP Coaches',
+            'Spiritual Coaches',
+        ],
+    },
+    {
+        category: 'Pregnancy & Child Wellness Services',
+        items: [
+            'Prenatal Educators',
+            'Doulas',
+            'Prenatal Yoga Instructors',
+            'Infant Massage Therapists',
         ],
     },
 ];
@@ -127,7 +127,8 @@ export default function ModalityList() {
 
   useEffect(() => {
     function getColumnCount() {
-      if (window.matchMedia('(max-width: 640px)').matches) return 1;
+      if (typeof window === 'undefined') return 3;
+      if (window.matchMedia('(max-width: 768px)').matches) return 1;
       if (window.matchMedia('(max-width: 1024px)').matches) return 2;
       return 3;
     }
@@ -138,10 +139,10 @@ export default function ModalityList() {
         html: `
           <div class="mb-6 break-inside-avoid">
             <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${category.category}</h3>
-            <ul class="space-y-2">
+            <ul class="space-y-0">
               ${category.items.map(item => `
-                <li>
-                  <a href="/find/${createSlug(item)}" class="text-muted-foreground pb-2 border-b border-border transition-all duration-300 hover:text-card-foreground">
+                <li class="border-b border-border">
+                  <a href="/find/${createSlug(item)}" class="block py-2 text-muted-foreground transition-all duration-300 hover:text-card-foreground">
                     ${item}
                   </a>
                 </li>
