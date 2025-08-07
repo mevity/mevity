@@ -119,7 +119,13 @@ export default function PractitionerProfilePage() {
               </div>
             </TabsContent>
             <TabsContent value="testimonials" className="mt-6">
-               <div className="flex justify-between items-center mb-4">
+              <Carousel
+                opts={{
+                  align: 'start',
+                }}
+                className="w-full"
+              >
+                <div className="flex justify-between items-center mb-4">
                     <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
                     <div className="flex items-center gap-2">
                         <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)}>Write a Review</Button>
@@ -127,12 +133,6 @@ export default function PractitionerProfilePage() {
                         <CarouselNext className="relative top-auto right-auto -translate-y-0" />
                     </div>
                 </div>
-              <Carousel
-                opts={{
-                  align: 'start',
-                }}
-                className="w-full relative"
-              >
                 <CarouselContent className="-ml-4">
                   {testimonials.map((testimonial) => (
                     <CarouselItem key={testimonial.id} className="pl-4 md:basis-1/2">
