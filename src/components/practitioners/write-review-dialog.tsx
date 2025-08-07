@@ -58,44 +58,46 @@ export default function WriteReviewDialog({ practitioner, isOpen, onOpenChange }
         }
         onOpenChange(open);
     }}>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
+      <DialogContent className="sm:max-w-md bg-white dark:bg-neutral-950 p-0">
+        <DialogHeader className="p-6 pb-0">
           <DialogTitle>Write a review for {practitioner.name}</DialogTitle>
           <DialogDescription>
             Share your experience to help others in the community.
           </DialogDescription>
         </DialogHeader>
-        <div className="py-4 space-y-6">
-          <div className="space-y-2">
-            <Label>Your Rating</Label>
-            <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className={cn(
-                    'h-8 w-8 cursor-pointer',
-                    (hoverRating >= star || rating >= star)
-                      ? 'text-yellow-400 fill-yellow-400'
-                      : 'text-muted-foreground/50'
-                  )}
-                  onMouseEnter={() => setHoverRating(star)}
-                  onClick={() => setRating(star)}
-                />
-              ))}
+        <div className="p-6 bg-muted/30">
+            <div className="space-y-6">
+                <div className="space-y-2">
+                    <Label>Your Rating</Label>
+                    <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                        key={star}
+                        className={cn(
+                            'h-8 w-8 cursor-pointer',
+                            (hoverRating >= star || rating >= star)
+                            ? 'text-yellow-400 fill-yellow-400'
+                            : 'text-muted-foreground/50'
+                        )}
+                        onMouseEnter={() => setHoverRating(star)}
+                        onClick={() => setRating(star)}
+                        />
+                    ))}
+                    </div>
+                </div>
+                <div className="space-y-2">
+                    <Label htmlFor="review-text">Your Review</Label>
+                    <Textarea
+                    id="review-text"
+                    placeholder={`What did you like or dislike about your experience with ${practitioner.name}?`}
+                    value={reviewText}
+                    onChange={(e) => setReviewText(e.target.value)}
+                    className="min-h-32 bg-white dark:bg-neutral-900"
+                    />
+                </div>
             </div>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="review-text">Your Review</Label>
-            <Textarea
-              id="review-text"
-              placeholder={`What did you like or dislike about your experience with ${practitioner.name}?`}
-              value={reviewText}
-              onChange={(e) => setReviewText(e.target.value)}
-              className="min-h-32"
-            />
-          </div>
         </div>
-        <DialogFooter>
+        <DialogFooter className="p-6 pt-0">
           <Button variant="outline" onClick={() => onOpenChange(false)}>Cancel</Button>
           <Button onClick={handleSubmit}>Submit Review</Button>
         </DialogFooter>
