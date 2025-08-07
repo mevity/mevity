@@ -16,8 +16,7 @@ import type { Practitioner } from '@/lib/mock-data';
 import SimilarPractitioners from '@/components/practitioners/similar-practitioners';
 
 export default function PractitionerProfilePage() {
-  const params = useParams();
-  const id = params.id as string;
+  const { id } = useParams();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   
   const practitioner = users.find(
@@ -50,22 +49,26 @@ export default function PractitionerProfilePage() {
                 <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
                 <p className="text-lg text-primary">{practitioner.specialty}</p>
                 <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
-                <div className="flex flex-wrap items-center gap-6 mt-4">
-                  <div className="text-left">
-                    <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
-                    <p className="text-sm text-muted-foreground">Followers</p>
-                  </div>
-                  <div className="text-left">
-                    <div className="flex items-center font-bold text-lg">
-                      {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
+                <div className="flex flex-wrap items-center gap-2 md:gap-6 mt-4">
+                  <div className="flex flex-wrap items-center gap-6">
+                    <div className="text-left">
+                      <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
+                      <p className="text-sm text-muted-foreground">Followers</p>
                     </div>
-                    <p className="text-sm text-muted-foreground">Rating</p>
+                    <div className="text-left">
+                      <div className="flex items-center font-bold text-lg">
+                        {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
+                      </div>
+                      <p className="text-sm text-muted-foreground">Rating</p>
+                    </div>
                   </div>
-                  <Button className="rounded-full">
-                    <Plus className="h-4 w-4" />
-                    Follow
-                  </Button>
-                  <Button variant="outline" onClick={() => setIsBookingOpen(true)}>Book a Session</Button>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button className="rounded-full">
+                      <Plus className="h-4 w-4" />
+                      Follow
+                    </Button>
+                    <Button variant="outline" onClick={() => setIsBookingOpen(true)} className="rounded-full">Book a Session</Button>
+                  </div>
                 </div>
               </div>
             </div>
