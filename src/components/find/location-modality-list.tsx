@@ -6,25 +6,28 @@ import { popularModalities } from '@/lib/mock-data';
 
 interface LocationModalityListProps {
     city: string;
-    country: string;
+    state: string;
+    countryCode: string;
 }
 
-export default function LocationModalityList({ city, country }: LocationModalityListProps) {
+export default function LocationModalityList({ city, state, countryCode }: LocationModalityListProps) {
     const createSlug = (text: string) => {
         return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
     };
 
-    const countrySlug = createSlug(country);
+    const stateSlug = createSlug(state);
     const citySlug = createSlug(city);
+    const countryPrefix = countryCode === 'us' ? '' : `/${countryCode}`;
 
     return (
         <>
             {popularModalities.map((modality) => {
                 const modalitySlug = createSlug(modality);
+                const href = `${countryPrefix}/find/${modalitySlug}/${stateSlug}/${citySlug}`;
                 return (
                     <li key={modality}>
                         <Link
-                            href={`/find/location/${countrySlug}/${citySlug}/${modalitySlug}`}
+                            href={href}
                             className="text-sm text-muted-foreground hover:text-primary transition-colors"
                         >
                             {modality} in {city}

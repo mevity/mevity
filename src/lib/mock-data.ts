@@ -95,33 +95,67 @@ export type Review = {
   content: string;
 };
 
+export type City = {
+  name: string;
+};
+
+export type State = {
+  name: string;
+  cities: City[];
+};
+
 export type Country = {
   name: string;
-  cities: string[];
+  code: string;
+  states: State[];
 };
 
 export const countries: Country[] = [
   {
     name: 'United States',
-    cities: ['Los Angeles', 'New York City', 'Chicago', 'Houston', 'Miami'],
+    code: 'us',
+    states: [
+      { name: 'California', cities: [{ name: 'Los Angeles' }, { name: 'San Francisco' }] },
+      { name: 'New York', cities: [{ name: 'New York City' }] },
+      { name: 'Texas', cities: [{ name: 'Houston' }, { name: 'Austin' }] },
+    ],
   },
   {
     name: 'Australia',
-    cities: ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide'],
+    code: 'au',
+    states: [
+        { name: 'New South Wales', cities: [{ name: 'Sydney' }, { name: 'Albury' }] },
+        { name: 'Victoria', cities: [{ name: 'Melbourne' }] },
+        { name: 'Queensland', cities: [{ name: 'Brisbane' }] },
+    ],
   },
   {
     name: 'New Zealand',
-    cities: ['Auckland', 'Wellington', 'Christchurch', 'Hamilton', 'Tauranga'],
+    code: 'nz',
+    states: [
+        { name: 'Auckland Region', cities: [{ name: 'Auckland' }] },
+        { name: 'Wellington Region', cities: [{ name: 'Wellington' }] },
+    ]
   },
-    {
+  {
     name: 'Canada',
-    cities: ['Toronto', 'Vancouver', 'Montreal', 'Calgary', 'Ottawa'],
+    code: 'ca',
+    states: [
+        { name: 'Ontario', cities: [{ name: 'Toronto' }] },
+        { name: 'British Columbia', cities: [{ name: 'Vancouver' }] },
+        { name: 'Quebec', cities: [{ name: 'Montreal' }] },
+    ],
   },
   {
     name: 'United Kingdom',
-    cities: ['London', 'Manchester', 'Birmingham', 'Glasgow', 'Liverpool'],
+    code: 'gb',
+    states: [
+        { name: 'England', cities: [{ name: 'London' }, { name: 'Manchester' }] },
+        { name: 'Scotland', cities: [{ name: 'Glasgow' }, { name: 'Edinburgh' }] },
+    ],
   },
 ];
+
 
 export const popularModalities = [
     "Yoga",
@@ -129,7 +163,8 @@ export const popularModalities = [
     "Acupuncture",
     "Massage Therapy",
     "Reiki",
-    "Naturopathy"
+    "Naturopathy",
+    "Bowen Therapists"
 ]
 
 
