@@ -39,18 +39,16 @@ export default function MainNav() {
 
   return (
     <>
-      <SidebarHeader className="p-0">
-        <div className="flex items-start justify-between p-2">
-          <div className="flex flex-col gap-2 w-full">
+      <SidebarHeader>
+        <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-xl font-bold">Mevity</span>
             </Link>
-            <div className="relative">
-                <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-                <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-card" />
-            </div>
-          </div>
           <ThemeToggle />
+        </div>
+         <div className="relative">
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <SidebarInput placeholder="Search" className="pl-8 bg-white dark:bg-card" />
         </div>
       </SidebarHeader>
       <SidebarContent>
