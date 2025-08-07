@@ -45,7 +45,7 @@ export default function GroupsPage() {
                   View Group
                 </Button>
               </Link>
-              <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'}>
+              <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'} className="rounded-full">
                 {isMember(group.id) ? 'Joined' : 'Join'}
               </Button>
             </div>

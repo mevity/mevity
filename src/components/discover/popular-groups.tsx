@@ -55,7 +55,7 @@ export default function PopularGroups() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Button onClick={() => toggleJoin(group.id)} className="w-full">
+                  <Button onClick={() => toggleJoin(group.id)} className="w-full rounded-full">
                     {isMember(group.id) ? 'Joined' : 'Join Group'}
                   </Button>
                 </CardFooter>
