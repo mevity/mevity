@@ -46,7 +46,7 @@ export default function CreatePost() {
           </div>
         </Card>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-2xl bg-card">
+      <DialogContent className="sm:max-w-2xl bg-card px-12">
         <DialogHeader>
           <div className="flex items-center gap-3">
             <Avatar>
@@ -90,21 +90,21 @@ export default function CreatePost() {
           </div>
         </div>
         <DialogFooter className="flex-col sm:flex-row sm:justify-between items-start gap-4">
-          <div className="flex items-center gap-2 text-muted-foreground">
-            <Button variant="ghost" size="icon">
-              <ImageIcon className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <Video className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <BarChart3 className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <Smile className="h-5 w-5" />
-            </Button>
-          </div>
           <div className="flex w-full sm:w-auto items-center justify-end gap-4">
+            <div className="flex items-center gap-2 text-muted-foreground">
+                <Button variant="ghost" size="icon">
+                <ImageIcon className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                <Video className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                <BarChart3 className="h-5 w-5" />
+                </Button>
+                <Button variant="ghost" size="icon">
+                <Smile className="h-5 w-5" />
+                </Button>
+            </div>
              <div className="flex items-center gap-2 text-sm">
                 <span className="text-muted-foreground">Posting in:</span>
                  <Select defaultValue="feed">
