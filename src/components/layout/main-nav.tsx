@@ -28,6 +28,7 @@ import { ThemeToggle } from './theme-toggle';
 const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
   { href: '/following', icon: UserCheck, label: 'Following' },
+  { href: '/friends', icon: Users, label: 'Friends' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: Heart, label: 'Practitioners' },
