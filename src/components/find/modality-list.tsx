@@ -21,6 +21,17 @@ const modalitiesData = [
     ],
   },
   {
+    category: 'Mind-Body & Movement Therapies',
+    items: [
+      'Meditation Teachers',
+      'Yoga Instructors',
+      'Pilates',
+      'Tai Chi & Qigong Instructors',
+      'Breathwork Facilitators',
+      'Somatic Therapists',
+    ],
+  },
+  {
     category: 'Energy Healing & Spiritual Therapies',
     items: [
       'Reiki Practitioners',
@@ -71,16 +82,7 @@ const modalitiesData = [
       'Allergy Specialists',
     ],
   },
-  {
-    category: 'Mind-Body & Movement Therapies',
-    items: [
-      'Meditation Teachers',
-      'Yoga Instructors',
-      'Tai Chi & Qigong Instructors',
-      'Breathwork Facilitators',
-      'Somatic Therapists',
-    ],
-  },
+
   {
     category: 'Counseling & Mental Health',
     items: [
@@ -267,7 +269,7 @@ export default function ModalityList() {
 
 
     return (
-        <Card>
+        <Card className="relative">
             <CardHeader className="bg-muted/30 p-8">
                 <div className="flex items-center justify-between">
                     <div>
