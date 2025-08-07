@@ -66,7 +66,7 @@ export default function GroupDetailPage() {
           </TabsContent>
           <TabsContent value="events" className="mt-6">
             <div className="text-center text-muted-foreground py-16">
-              <p>Upcoming events will be shown here.</p>
+              <p>Events are coming soon!</p>
             </div>
           </TabsContent>
           <TabsContent value="members" className="mt-6">
