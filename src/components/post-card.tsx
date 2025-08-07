@@ -40,7 +40,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
     return num.toString();
   };
 
-  const isTruncated = compact && !isExpanded;
+  const isTruncated = compact && !isExpanded && !!post.imageUrl;
 
   return (
     <Card className={cn(compact && "flex flex-col h-full")}>
@@ -62,12 +62,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent className={cn(compact && 'flex-grow')}>
+      <CardContent className={cn(compact && 'flex-grow flex flex-col')}>
         <div 
           className={cn("whitespace-pre-wrap relative", !compact && "mb-4", isTruncated && "cursor-pointer")}
           onClick={() => isTruncated && setIsExpanded(true)}
         >
-          <div className={cn(isTruncated && "line-clamp-2")}>
+          <div className={cn(isTruncated && "line-clamp-2", compact && !post.imageUrl && "flex-grow")}>
             <ParsedContent content={post.content} />
           </div>
           {isTruncated && (
