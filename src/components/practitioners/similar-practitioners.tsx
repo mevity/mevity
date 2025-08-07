@@ -39,7 +39,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
             <Button
               variant={isFollowing(p.id) ? 'outline' : 'default'}
               size="sm"
-              className="rounded-full flex-shrink-0 ml-auto"
+              className="rounded-full ml-auto flex-shrink-0"
               onClick={() => toggleFollow(p.id)}
             >
               <Plus className="mr-1 h-4 w-4" />
