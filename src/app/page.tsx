@@ -28,7 +28,7 @@ function LandingHeader() {
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground text-muted-foreground">
+                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground/50 text-muted-foreground">
                                     <div className="bg-muted rounded-full p-2">
                                         <User className="h-5 w-5" />
                                     </div>
@@ -77,7 +77,7 @@ export default function LandingPage() {
                     />
                     <div className="absolute inset-0 bg-black/30 z-0"></div>
                 </div>
-                <main className="relative z-10 py-24 md:py-32">
+                <main className="relative z-10 py-16 md:py-24">
                     <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
@@ -86,16 +86,21 @@ export default function LandingPage() {
                             <p className="mt-4 text-md md:text-lg">
                                 Join a supportive community and engage with trusted holistic wellness practitioners. Experience Mevity—built with care for your journey toward mindful growth.
                             </p>
-                            <div className="mt-8 flex justify-center md:justify-start">
+                            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
                                 <Link href="/login">
-                                     <Button size="lg" variant="outline" className="group border-white bg-white hover:bg-gray-100 text-foreground/80 hover:text-foreground font-semibold text-base">
+                                     <Button size="lg" variant="outline" className="group border-white bg-white hover:bg-gray-100 text-foreground/80 hover:text-foreground font-semibold text-base w-full sm:w-auto">
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
+                                    </Button>
+                                </Link>
+                                <Link href="/practitioners">
+                                    <Button size="lg" variant="ghost" className="text-white hover:text-white hover:bg-white/10 font-semibold text-base w-full sm:w-auto">
+                                        Find a Practitioner
                                     </Button>
                                 </Link>
                             </div>
                         </div>
                         <div className="w-full max-w-md justify-self-center md:justify-self-end">
-                            <Card className="bg-white/95 backdrop-blur-sm shadow-2xl">
+                            <Card className="bg-background/95 backdrop-blur-sm shadow-2xl">
                                 <CardHeader>
                                     <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Practitioners Near You</CardTitle>
 
@@ -107,7 +112,7 @@ export default function LandingPage() {
                                                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                                 <Input
                                                     placeholder="Search by practitioner, health topic, or modality..."
-                                                    className="pl-10 h-12 text-base"
+                                                    className="pl-10 h-12 text-base bg-white"
                                                 />
                                             </div>
                                         </div>
@@ -131,7 +136,7 @@ export default function LandingPage() {
                                                     key={topic} 
                                                     variant="outline" 
                                                     size="sm" 
-                                                    className="text-muted-foreground hover:bg-transparent hover:text-muted-foreground hover:border-muted-foreground h-auto py-1"
+                                                    className="text-muted-foreground bg-white hover:bg-white/90 hover:text-muted-foreground hover:border-muted-foreground h-auto py-1"
                                                     onClick={() => router.push('/practitioners')}
                                                 >
                                                     {topic}
