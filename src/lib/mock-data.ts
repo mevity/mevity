@@ -1,3 +1,4 @@
+
 export type Post = {
   id: string;
   author: {
@@ -50,6 +51,65 @@ export type Group = {
   coverImageUrl: string;
   imageHint: string;
 };
+
+export type Story = {
+  id: string;
+  author: {
+    name: string;
+    avatarUrl: string;
+  };
+  imageUrl: string;
+  imageHint: string;
+};
+
+export const stories: Story[] = [
+  {
+    id: '1',
+    author: {
+      name: 'Dr. Evelyn Reed',
+      avatarUrl: 'https://placehold.co/40x40',
+    },
+    imageUrl: 'https://placehold.co/300x500',
+    imageHint: 'nature yoga',
+  },
+  {
+    id: '2',
+    author: {
+      name: 'John Wellness',
+      avatarUrl: 'https://placehold.co/40x40',
+    },
+    imageUrl: 'https://placehold.co/300x500',
+    imageHint: 'herbal tea',
+  },
+  {
+    id: '3',
+    author: {
+      name: 'Aromatherapy HQ',
+      avatarUrl: 'https://placehold.co/40x40',
+    },
+    imageUrl: 'https://placehold.co/300x500',
+    imageHint: 'essential oils diffusion',
+  },
+  {
+    id: '4',
+    author: {
+      name: 'Samir Joshi',
+      avatarUrl: 'https://placehold.co/40x40',
+    },
+    imageUrl: 'https://placehold.co/300x500',
+    imageHint: 'yoga pose sunset',
+  },
+  {
+    id: '5',
+    author: {
+      name: 'Jane Doe',
+      avatarUrl: 'https://placehold.co/40x40',
+    },
+    imageUrl: 'https://placehold.co/300x500',
+    imageHint: 'healthy food bowl',
+  },
+];
+
 
 export const posts: Post[] = [
   {
