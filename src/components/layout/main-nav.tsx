@@ -18,16 +18,19 @@ import {
   Search,
   LayoutGrid,
   User,
+  Compass,
+  UserCheck,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
+  { href: '/following', icon: UserCheck, label: 'Following' },
+  { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/practitioners', icon: LayoutGrid, label: 'Practitioners' },
   { href: '/moderation', icon: User, label: 'Moderation' },
-
 ];
 
 export default function MainNav() {
