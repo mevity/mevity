@@ -22,10 +22,12 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 import TestimonialCard from '@/components/practitioners/testimonial-card';
+import WriteReviewDialog from '@/components/practitioners/write-review-dialog';
 
 export default function PractitionerProfilePage() {
   const { id } = useParams();
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
   
   const practitioner = users.find(
     (p) => p.role === 'practitioner' && p.username === id
@@ -117,19 +119,20 @@ export default function PractitionerProfilePage() {
               </div>
             </TabsContent>
             <TabsContent value="testimonials" className="mt-6">
+               <div className="flex justify-between items-center mb-4">
+                    <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
+                    <div className="flex items-center gap-2">
+                        <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)}>Write a Review</Button>
+                        <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
+                        <CarouselNext className="relative top-auto right-auto -translate-y-0" />
+                    </div>
+                </div>
               <Carousel
                 opts={{
                   align: 'start',
                 }}
                 className="w-full relative"
               >
-                <div className="flex justify-between items-center mb-4">
-                    <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
-                    <div className="flex items-center gap-2">
-                        <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
-                        <CarouselNext className="relative top-auto right-auto -translate-y-0" />
-                    </div>
-                </div>
                 <CarouselContent className="-ml-4">
                   {testimonials.map((testimonial) => (
                     <CarouselItem key={testimonial.id} className="pl-4 md:basis-1/2">
@@ -152,6 +155,11 @@ export default function PractitionerProfilePage() {
         practitioner={practitioner}
         isOpen={isBookingOpen}
         onOpenChange={setIsBookingOpen}
+      />
+       <WriteReviewDialog
+        practitioner={practitioner}
+        isOpen={isReviewDialogOpen}
+        onOpenChange={setIsReviewDialogOpen}
       />
     </div>
   );
