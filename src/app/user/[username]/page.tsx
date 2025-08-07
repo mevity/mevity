@@ -6,8 +6,16 @@ import { users, posts, courses, events } from '@/lib/mock-data';
 import { notFound, useParams } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarTrigger,
+} from '@/components/ui/menubar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { UserPlus, UserCheck, Clock, Check, X } from 'lucide-react';
+import { UserPlus, UserCheck, Clock, Check, X, MessageSquare, Share2, MoreHorizontal, UserX, ShieldBan } from 'lucide-react';
 import PostCard from '@/components/post-card';
 import type { Member } from '@/lib/mock-data';
 import { useFriend } from '@/contexts/FriendContext';
@@ -50,6 +58,33 @@ export default function MemberProfilePage() {
         );
     }
   }
+  
+    const renderFriendMenuBar = () => (
+    <Menubar className="mt-6 border-none bg-transparent justify-center md:justify-start">
+      <MenubarMenu>
+        <Button variant="default" className="mr-2">
+          <MessageSquare className="mr-2 h-4 w-4" /> Message
+        </Button>
+        <Button variant="outline" className="mr-2">
+          <Share2 className="mr-2 h-4 w-4" /> Share Profile
+        </Button>
+        <MenubarTrigger asChild>
+          <Button variant="outline" size="icon">
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem onClick={() => removeFriend(member.id)}>
+            <UserX className="mr-2 h-4 w-4" /> Remove Friend
+          </MenubarItem>
+          <MenubarSeparator />
+          <MenubarItem className="text-destructive focus:text-destructive">
+            <ShieldBan className="mr-2 h-4 w-4" /> Block
+          </MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>
+  );
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -72,6 +107,9 @@ export default function MemberProfilePage() {
           </div>
         </div>
       </div>
+      
+      {friendStatus === 'accepted' && renderFriendMenuBar()}
+
 
       <Tabs defaultValue="posts" className="mt-8">
         <TabsList className="grid w-full grid-cols-3">
@@ -102,4 +140,3 @@ export default function MemberProfilePage() {
     </div>
   );
 }
-
