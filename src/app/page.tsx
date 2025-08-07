@@ -3,30 +3,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowRight, ChevronDown, Filter, MapPin, Search, LocateFixed } from 'lucide-react';
+import { ArrowRight, Filter, MapPin, Search, LocateFixed } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 
-function AustraliaFlag() {
-    return (
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 72 48" fill="none">
-            <g clipPath="url(#clip0_104_2434)">
-                <path d="M72 0H0V48H72V0Z" fill="#00008B" />
-                <path d="M0 0L36 24M36 0L0 24" stroke="white" strokeWidth="4.8" />
-                <path d="M18 0V24M0 12H36" stroke="white" strokeWidth="3" />
-                <path d="M18 0V24M0 12H36" stroke="#CF142B" strokeWidth="2" />
-                <path d="M0 0L36 24M36 0L0 24" stroke="#CF142B" strokeWidth="1.2" />
-                <path d="M51.6 8.4L51.6 8.4L54 6L51.6 3.6L49.2 6L51.6 8.4ZM42 15.6L42 15.6L44.4 13.2L42 10.8L39.6 13.2L42 15.6ZM61.2 15.6L61.2 15.6L63.6 13.2L61.2 10.8L58.8 13.2L61.2 15.6ZM51.6 22.8L51.6 22.8L54 20.4L51.6 18L49.2 20.4L51.6 22.8ZM51.6 37.2L51.6 37.2L54 34.8L51.6 32.4L49.2 34.8L51.6 37.2Z" fill="white" />
-                <path d="M16.5 36L18 33L19.5 36L21 33L22.5 36H24L21 30L24 24H22.5L21 27L19.5 24L18 27L16.5 24H15L12 30L15 36H16.5Z" fill="transparent" />
-            </g>
-            <defs>
-                <clipPath id="clip0_104_2434">
-                    <rect width="72" height="48" fill="white" />
-                </clipPath>
-            </defs>
-        </svg>
-    )
-}
 
 function LandingHeader() {
     return (
@@ -37,11 +17,6 @@ function LandingHeader() {
                         <Link href="/" className="text-2xl font-bold">
                             mevity
                         </Link>
-                        <div className="hidden md:flex items-center gap-2">
-                            <AustraliaFlag />
-                            <span>Australia</span>
-                            <ChevronDown className="h-4 w-4" />
-                        </div>
                     </div>
                     <nav className="hidden md:flex items-center gap-6 text-sm">
                         <Link href="/practitioners" className="hover:underline">Find Practitioners</Link>
