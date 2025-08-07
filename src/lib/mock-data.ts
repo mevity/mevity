@@ -172,9 +172,14 @@ export const countries: Country[] = [
     name: 'Australia',
     code: 'au',
     states: [
-        { name: 'New South Wales', code: 'nsw', cities: [{ name: 'Sydney' }, { name: 'Albury' }] },
-        { name: 'Victoria', code: 'vic', cities: [{ name: 'Melbourne' }] },
-        { name: 'Queensland', code: 'qld', cities: [{ name: 'Brisbane' }] },
+      { name: 'Australian Capital Territory', code: 'act', cities: [{ name: 'Canberra' }] },
+      { name: 'New South Wales', code: 'nsw', cities: [{ name: 'Sydney' }, { name: 'Newcastle' }, { name: 'Wollongong' }] },
+      { name: 'Northern Territory', code: 'nt', cities: [{ name: 'Darwin' }, { name: 'Alice Springs' }] },
+      { name: 'Queensland', code: 'qld', cities: [{ name: 'Brisbane' }, { name: 'Gold Coast' }, { name: 'Cairns' }] },
+      { name: 'South Australia', code: 'sa', cities: [{ name: 'Adelaide' }, { name: 'Mount Gambier' }] },
+      { name: 'Tasmania', code: 'tas', cities: [{ name: 'Hobart' }, { name: 'Launceston' }] },
+      { name: 'Victoria', code: 'vic', cities: [{ name: 'Melbourne' }, { name: 'Geelong' }, { name: 'Ballarat' }] },
+      { name: 'Western Australia', code: 'wa', cities: [{ name: 'Perth' }, { name: 'Fremantle' }, { name: 'Mandurah' }] },
     ],
   },
   {
