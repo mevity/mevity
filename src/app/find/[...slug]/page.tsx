@@ -20,12 +20,17 @@ export default function LocationModalityPage() {
   const filteredPractitioners = practitioners;
 
   const toTitleCase = (str: string) => {
+    if (!str) return '';
     return str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
   }
   
   const modality = slug[0] ? toTitleCase(slug[0]) : '';
   const state = slug[1] ? toTitleCase(slug[1]) : '';
   const city = slug[2] ? toTitleCase(slug[2]) : '';
+
+  const pageTitle = city 
+    ? `${modality} Practitioners in ${city}, ${state}`
+    : `${modality} Practitioners in ${state}`;
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -34,7 +39,7 @@ export default function LocationModalityPage() {
             <p className="text-sm text-primary hover:underline">&larr; Back to all locations</p>
         </Link>
         <h1 className="text-3xl font-bold font-headline mt-2">
-            {modality} Practitioners in {city}, {state}
+            {pageTitle}
         </h1>
         <p className="text-lg text-muted-foreground mt-1">
             Find the best practitioners for your needs.

@@ -50,9 +50,9 @@ export default function StatePage() {
                             {state.cities.map(city => {
                                 const citySlug = createSlug(city.name);
                                 const stateSlug = createSlug(state.name);
-                                // This link now points to a page that will show practitioners for a given modality in a given city.
-                                // We use a placeholder modality 'yoga' for now.
-                                const href = `${countryPath}/find/yoga/${stateSlug}/${citySlug}`; 
+                                // This link now points to a page that will show practitioners for ANY modality in a given city.
+                                // We can represent "any" modality with a generic term like 'best' or 'all'
+                                const href = `${countryPath}/find/best/${stateSlug}/${citySlug}`; 
                                 return (
                                     <Link key={city.name} href={href}>
                                         <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
@@ -75,8 +75,8 @@ export default function StatePage() {
                             {popularModalities.map(modality => {
                                 const modalitySlug = createSlug(modality);
                                 const stateSlug = createSlug(state.name);
-                                // This link should go to a page showing practitioners of a specific modality across all cities in that state.
-                                const href = `${countryPath}/find/${modalitySlug}/${stateSlug}`;
+                                // This link should go to a page showing practitioners of a specific modality across all cities in that state (or near me).
+                                const href = `${countryPath}/find/${modalitySlug}/${stateSlug}/near-me`;
                                 return (
                                     <Link key={modality} href={href}>
                                         <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">

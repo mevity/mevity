@@ -14,8 +14,7 @@ export default function LocationModalityPage() {
   const { isFollowing, toggleFollow } = useFollow();
   const params = useParams();
   const slug = (params?.slug as string[]) || [];
-  const country_code = (params?.country_code as string) || '';
-
+  
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
   const filteredPractitioners = practitioners;
@@ -27,7 +26,11 @@ export default function LocationModalityPage() {
   
   const modality = slug[0] ? toTitleCase(slug[0]) : '';
   const state = slug[1] ? toTitleCase(slug[1]) : '';
-  const city = slug[2] ? toTitleCase(slug[2]) : '';
+  const city = slug[2] && slug[2] !== 'near-me' ? toTitleCase(slug[2]) : '';
+
+  const pageTitle = city 
+    ? `${modality} Practitioners in ${city}, ${state}`
+    : `${modality} Practitioners in ${state}`;
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -36,7 +39,7 @@ export default function LocationModalityPage() {
             <p className="text-sm text-primary hover:underline">&larr; Back to all locations</p>
         </Link>
         <h1 className="text-3xl font-bold font-headline mt-2">
-            {modality} Practitioners in {city}, {state}
+            {pageTitle}
         </h1>
         <p className="text-lg text-muted-foreground mt-1">
             Find the best practitioners for your needs.
