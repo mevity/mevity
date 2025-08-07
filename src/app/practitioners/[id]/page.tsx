@@ -67,7 +67,7 @@ export default function PractitionerProfilePage() {
                       <Plus className="h-4 w-4" />
                       Follow
                     </Button>
-                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-primary text-primary-foreground hover:bg-accent hover:text-accent-foreground border border-transparent hover:border-input">Book a Session</Button>
+                    <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground border border-input hover:bg-primary hover:text-primary-foreground hover:border-transparent">Book a Session</Button>
                   </div>
                 </div>
               </div>
