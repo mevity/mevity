@@ -72,7 +72,7 @@ export default function PractitionerProfilePage() {
                     variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
                     className="rounded-full"
                   >
-                    {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
+                    {!isFollowing(practitioner.id) && <Plus className="h-4 w-4 mr-2" />}
                     {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
                   </Button>
                 </div>
@@ -94,7 +94,7 @@ export default function PractitionerProfilePage() {
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                     <Button variant="outline" className="rounded-full">
-                      <MessageCircle className="h-4 w-4" />
+                      <MessageCircle className="h-4 w-4 mr-2" />
                       Message
                     </Button>
                     <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
@@ -187,4 +187,5 @@ export default function PractitionerProfilePage() {
     </div>
   );
 }
+
 

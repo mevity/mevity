@@ -6,12 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { practitioners } from '@/lib/mock-data';
-import { Star, Plus } from 'lucide-react';
-import { useFollow } from '@/contexts/FollowContext';
+import { Star } from 'lucide-react';
 import { useParams } from 'next/navigation';
 
 export default function LocationModalityPage() {
-  const { isFollowing, toggleFollow } = useFollow();
   const params = useParams();
   const slug = (params?.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
@@ -80,14 +78,6 @@ export default function LocationModalityPage() {
               <Link href={`/p/${p.username}`} passHref className="flex-1">
                 <Button className="w-full rounded-full">View Profile</Button>
               </Link>
-              <Button
-                variant={isFollowing(p.id) ? 'outline' : 'default'}
-                onClick={() => toggleFollow(p.id)}
-                className="rounded-full"
-              >
-                {!isFollowing(p.id) && <Plus className="h-4 w-4" />}
-                {isFollowing(p.id) ? 'Following' : 'Follow'}
-              </Button>
             </div>
           </Card>
         ))}
