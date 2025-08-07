@@ -28,11 +28,11 @@ function LandingHeader() {
                     <div className="flex items-center gap-2">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground">
+                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground text-muted-foreground">
                                     <div className="bg-muted rounded-full p-2">
-                                        <User className="h-5 w-5 text-muted-foreground" />
+                                        <User className="h-5 w-5" />
                                     </div>
-                                    <ChevronDown className="h-5 w-5 text-muted-foreground" />
+                                    <ChevronDown className="h-5 w-5" />
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent className="w-48" align="end">
@@ -80,7 +80,7 @@ export default function LandingPage() {
                 <main className="relative z-10 py-24 md:py-32">
                     <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
-                            <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-5xl">
+                            <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
                                 Transform Your Wellness Journey with Mevity
                             </h1>
                             <p className="mt-4 text-md md:text-lg">
