@@ -29,7 +29,7 @@ export function UserNav() {
           className="relative h-auto w-full justify-start gap-2 p-2 text-left"
         >
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://placehold.co/40x40" alt="@shadcn" />
+            <AvatarImage src="https://placehold.co/40x40.png" alt="@shadcn" />
             <AvatarFallback>SC</AvatarFallback>
           </Avatar>
           <div className="group-data-[collapsible=icon]:hidden">

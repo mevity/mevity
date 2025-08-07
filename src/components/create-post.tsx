@@ -9,7 +9,6 @@ import {
   DialogTitle,
   DialogFooter,
   DialogTrigger,
-  DialogClose,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -36,7 +35,7 @@ export default function CreatePost() {
         <Card className="p-4 cursor-pointer hover:bg-muted/50 transition-colors">
           <div className="flex items-center gap-4">
             <Avatar>
-              <AvatarImage src="https://placehold.co/40x40" alt="Jane Doe" />
+              <AvatarImage src="https://placehold.co/40x40.png" alt="Jane Doe" />
               <AvatarFallback>JD</AvatarFallback>
             </Avatar>
             <div className="w-full text-left text-muted-foreground">
@@ -50,7 +49,7 @@ export default function CreatePost() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Avatar>
-                <AvatarImage src="https://placehold.co/40x40" alt="Jane Doe" />
+                <AvatarImage src="https://placehold.co/40x40.png" alt="Jane Doe" />
                 <AvatarFallback>JD</AvatarFallback>
               </Avatar>
               <div>
@@ -66,14 +65,6 @@ export default function CreatePost() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1 text-muted-foreground">
-                <Button variant="ghost" size="icon">
-                    <Calendar className="h-5 w-5" />
-                </Button>
-                <Button variant="ghost" size="icon">
-                    <Eye className="h-5 w-5" />
-                </Button>
-            </div>
           </div>
         </DialogHeader>
         <div className="py-4 px-12 bg-background rounded-lg">
@@ -85,40 +76,40 @@ export default function CreatePost() {
             />
           </div>
         </div>
-        <DialogFooter className="flex-col sm:flex-row sm:justify-between items-start gap-4">
-          <div className="flex w-full sm:w-auto items-center justify-start gap-4">
-             <div className="flex items-center gap-2 text-muted-foreground">
-              <Button variant="ghost" size="icon">
-              <ImageIcon className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="icon">
-              <Video className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="icon">
-              <BarChart3 className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="icon">
-              <Smile className="h-5 w-5" />
-              </Button>
+        <DialogFooter className="flex-col sm:flex-row sm:justify-between items-center gap-4">
+          <div className="flex items-center gap-2 text-muted-foreground">
+            <Button variant="ghost" size="icon">
+            <ImageIcon className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+            <Video className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+            <BarChart3 className="h-5 w-5" />
+            </Button>
+            <Button variant="ghost" size="icon">
+            <Smile className="h-5 w-5" />
+            </Button>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-             <span className="text-muted-foreground">Posting in:</span>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 text-sm">
+              <span className="text-muted-foreground">Posting in:</span>
               <Select defaultValue="feed">
-                 <SelectTrigger className="w-[180px]">
-                     <SelectValue placeholder="Select a space" />
-                 </SelectTrigger>
-                 <SelectContent>
-                     <SelectItem value="feed">My Feed</SelectItem>
-                     {groups.map(group => (
-                         <SelectItem key={group.id} value={group.id}>
-                             {group.name}
-                         </SelectItem>
-                     ))}
-                 </SelectContent>
-             </Select>
+                  <SelectTrigger className="w-[180px]">
+                      <SelectValue placeholder="Select a space" />
+                  </SelectTrigger>
+                  <SelectContent>
+                      <SelectItem value="feed">My Feed</SelectItem>
+                      {groups.map(group => (
+                          <SelectItem key={group.id} value={group.id}>
+                              {group.name}
+                          </SelectItem>
+                      ))}
+                  </SelectContent>
+              </Select>
+            </div>
+            <Button onClick={() => setIsOpen(false)}>Post</Button>
           </div>
-          </div>
-          <Button onClick={() => setIsOpen(false)}>Post</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
