@@ -95,6 +95,44 @@ export type Review = {
   content: string;
 };
 
+export type Location = {
+  country: string;
+  regions: {
+    name: string;
+    cities: string[];
+  }[];
+};
+
+export const locations: Location[] = [
+  {
+    country: 'United States',
+    regions: [
+      { name: 'California', cities: ['Los Angeles', 'San Francisco', 'San Diego', 'Sacramento'] },
+      { name: 'New York', cities: ['New York City', 'Buffalo', 'Rochester', 'Albany'] },
+      { name: 'Texas', cities: ['Houston', 'Austin', 'Dallas', 'San Antonio'] },
+      { name: 'Florida', cities: ['Miami', 'Orlando', 'Tampa', 'Jacksonville'] },
+      { name: 'Illinois', cities: ['Chicago', 'Aurora', 'Naperville', 'Joliet'] },
+    ],
+  },
+  {
+    country: 'Australia',
+    regions: [
+      { name: 'New South Wales', cities: ['Sydney', 'Newcastle', 'Wollongong'] },
+      { name: 'Victoria', cities: ['Melbourne', 'Geelong', 'Ballarat'] },
+      { name: 'Queensland', cities: ['Brisbane', 'Gold Coast', 'Sunshine Coast'] },
+    ],
+  },
+  {
+    country: 'New Zealand',
+    regions: [
+      { name: 'Auckland', cities: ['Auckland'] },
+      { name: 'Wellington', cities: ['Wellington', 'Lower Hutt'] },
+      { name: 'Canterbury', cities: ['Christchurch', 'Timaru'] },
+    ],
+  },
+];
+
+
 export const users: User[] = [
   {
     id: '1',
