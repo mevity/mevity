@@ -1,10 +1,23 @@
 
+import DiscoverSearchBar from '@/components/discover/discover-search-bar';
+import TrendingPractitioners from '@/components/discover/trending-practitioners';
+import PopularGroups from '@/components/discover/popular-groups';
+import FeaturedTopics from '@/components/discover/featured-topics';
+import UpcomingEvents from '@/components/discover/upcoming-events';
+import { Separator } from '@/components/ui/separator';
+
 export default function DiscoverPage() {
   return (
-    <div className="container mx-auto p-6 md:p-8">
-      <h1 className="text-3xl font-bold mb-6 font-headline">Discover</h1>
-      <div className="text-center text-muted-foreground py-16">
-        <p>Discover new content and practitioners here.</p>
+    <div className="container mx-auto p-4 md:p-8">
+      <div className="space-y-12">
+        <DiscoverSearchBar />
+        <TrendingPractitioners />
+        <Separator />
+        <PopularGroups />
+        <Separator />
+        <FeaturedTopics />
+        <Separator />
+        <UpcomingEvents />
       </div>
     </div>
   );
