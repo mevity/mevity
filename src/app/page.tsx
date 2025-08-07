@@ -63,6 +63,7 @@ export default function LandingPage() {
                     className="z-0"
                     data-ai-hint="woman smiling"
                 />
+                <div className="absolute inset-0 bg-black/30 z-0"></div>
                 <div className="relative z-10">
                     <LandingHeader />
                 </div>
