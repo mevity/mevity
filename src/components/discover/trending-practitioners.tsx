@@ -10,12 +10,12 @@ import { useFollow } from '@/contexts/FollowContext';
 
 export default function TrendingPractitioners() {
   const { isFollowing, toggleFollow } = useFollow();
-  const trending = practitioners.slice(0, 6);
+  const trending = practitioners.slice(0, 12);
 
   return (
     <section>
       <h2 className="text-2xl font-bold mb-4 font-headline">Trending Practitioners</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-4">
         {trending.map((p) => (
           <Card key={p.id} className="text-center p-4">
             <CardContent className="flex flex-col items-center gap-3">
