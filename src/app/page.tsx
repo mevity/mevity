@@ -77,7 +77,7 @@ export default function LandingPage() {
                             </p>
                             <div className="mt-8 flex justify-center md:justify-start">
                                 <Link href="/login">
-                                     <Button size="lg" variant="link" className="text-white/80 hover:text-white font-semibold text-lg">
+                                     <Button size="lg" variant="outline" className="border-white text-white bg-white/10 hover:bg-white/20">
                                         Join Our Community <ArrowRight className="ml-2" />
                                     </Button>
                                 </Link>
@@ -87,6 +87,7 @@ export default function LandingPage() {
                             <Card className="bg-white/95 backdrop-blur-sm shadow-2xl">
                                 <CardHeader>
                                     <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Practitioners Near You</CardTitle>
+
                                 </CardHeader>
                                 <CardContent>
                                     <div className="flex flex-col sm:flex-row gap-2">
