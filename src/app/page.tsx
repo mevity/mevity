@@ -3,8 +3,7 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ArrowRight, Filter, MapPin, Search, LocateFixed, User, ChevronDown } from 'lucide-react';
+import { ArrowRight, Filter, Search, User, ChevronDown } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -78,7 +77,7 @@ export default function LandingPage() {
                             </p>
                             <div className="mt-8 flex justify-center md:justify-start">
                                 <Link href="/login">
-                                    <Button size="lg" variant="outline" className="bg-white text-primary border-white hover:bg-gray-100">
+                                    <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
                                         Join Our Community <ArrowRight className="ml-2" />
                                     </Button>
                                 </Link>
@@ -94,20 +93,18 @@ export default function LandingPage() {
                                         <div className="relative flex-grow">
                                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                                             <Input 
-                                                placeholder="Specialty or practitioner name..." 
+                                                placeholder="Search by specialty, name, or location..." 
                                                 className="pl-10 h-12 text-base" 
                                             />
                                         </div>
-                                        <Button className="h-12 w-full sm:w-auto" size="lg">
-                                            Search
-                                        </Button>
                                     </div>
                                     <div className="mt-4 flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <MapPin className="h-5 w-5 text-muted-foreground" />
-                                            <span className="text-sm text-muted-foreground">New York, NY</span>
-                                        </div>
-                                        <Button variant="link" className="p-0 h-auto text-primary">Change location</Button>
+                                        <Button variant="default" className="w-full">
+                                            Search
+                                        </Button>
+                                        <Button variant="ghost" className="text-primary gap-2 ml-4">
+                                            <Filter className="h-4 w-4"/> Filter
+                                        </Button>
                                     </div>
                                 </CardContent>
                             </Card>
