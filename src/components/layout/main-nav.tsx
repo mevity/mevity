@@ -39,10 +39,11 @@ export default function MainNav() {
   const pathname = usePathname();
 
   const isFindActive = (href: string) => {
+    // This will now correctly highlight for any /country_code/find URL
     if (href.endsWith('/find')) {
       return pathname.includes('/find');
     }
-    return pathname.startsWith(href);
+    return pathname === href;
   }
 
   return (

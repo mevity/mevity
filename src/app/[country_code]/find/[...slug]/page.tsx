@@ -5,34 +5,65 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { practitioners } from '@/lib/mock-data';
+import { practitioners, countries } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
-import { useParams } from 'next/navigation';
+import { useParams, notFound } from 'next/navigation';
+import type { State } from '@/lib/mock-data';
 
 export default function PractitionerResultsPage() {
   const params = useParams();
   const slug = (params?.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
   
-  // This is a placeholder. In a real app, you would filter practitioners
-  // based on the location and modality from the URL.
-  const filteredPractitioners = practitioners;
-
   const toTitleCase = (str: string) => {
     if (!str) return '';
     return str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
   }
   
+  const createSlug = (text: string) => {
+    if (!text) return '';
+    return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+  };
+
   // URL structure: /{country_code}/find/{modality_slug}/{state_slug?}/{city_slug?}
   const modality = slug[0] ? toTitleCase(slug[0]) : 'Best';
-  const state = slug[1] ? toTitleCase(slug[1]) : '';
-  const city = slug[2] && slug[2] !== 'near-me' ? toTitleCase(slug[2]) : '';
+  const stateSlug = slug[1] || '';
+  const citySlug = slug[2] && slug[2] !== 'near-me' ? slug[2] : '';
+
+  const country = countries.find(c => c.code === countryCode);
+
+  if (!country) {
+    return notFound();
+  }
+
+  const findStateBySlug = (slug: string): State | undefined => {
+    if (!slug) return undefined;
+    // The slug in the URL is a lowercase-dasherized version of the state name, not the state code.
+    // e.g. "new-south-wales" for "New South Wales"
+    return country?.states.find(s => createSlug(s.name) === slug);
+  };
+
+  const state: State | undefined = findStateBySlug(stateSlug);
+  
+  // If state is not found for a given stateSlug, it's a 404 unless it's a top-level modality search
+  if (stateSlug && !state) {
+      return notFound();
+  }
+
+  // This is a placeholder. In a real app, you would filter practitioners
+  // based on the location and modality from the URL.
+  const filteredPractitioners = practitioners;
+
+  const stateName = state ? state.name : toTitleCase(stateSlug);
+  const cityName = toTitleCase(citySlug);
 
   let pageTitle = `${modality} Practitioners`;
-  if (city && state) {
-    pageTitle = `${modality} Practitioners in ${city}, ${state}`;
-  } else if (state) {
-    pageTitle = `${modality} Practitioners in ${state}`;
+  if (cityName && stateName) {
+    pageTitle = `${modality} Practitioners in ${cityName}, ${stateName}`;
+  } else if (stateName && modality !== 'Best') {
+    pageTitle = `${modality} Practitioners in ${stateName}`;
+  } else if (stateName) {
+     pageTitle = `Practitioners in ${stateName}`;
   }
 
 
