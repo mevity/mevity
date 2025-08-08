@@ -105,39 +105,23 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
             </div>
         )}
       </CardContent>
-      <CardFooter className="flex justify-around border-t pt-4">
-        <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={handleLike}>
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-              <Heart className={cn("h-5 w-5", isLiked && "fill-red-500 text-red-500")} />
-            </div>
-          </Button>
-            <span className="text-sm font-semibold text-muted-foreground">{formatCount(likeCount)}</span>
-        </div>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={() => !compact && setShowComments(!showComments)}>
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-                <MessageCircle className="h-5 w-5" />
-            </div>
-          </Button>
-             <span className="text-sm font-semibold text-muted-foreground">{formatCount(comments.length)}</span>
-        </div>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={handleBookmark}>
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-                <Bookmark className={cn("h-5 w-5", isBookmarked(post.id) && "fill-current")} />
-            </div>
-          </Button>
-            <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>
-        </div>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
-            <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-                <Share2 className="h-5 w-5" />
-            </div>
-          </Button>
-            <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
-        </div>
+      <CardFooter className="flex justify-around border-t p-2">
+        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={handleLike}>
+            <Heart className={cn("h-5 w-5", isLiked && "fill-red-500 text-red-500")} />
+            <span className="font-semibold text-muted-foreground">{formatCount(likeCount)}</span>
+        </Button>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={() => !compact && setShowComments(!showComments)}>
+            <MessageCircle className="h-5 w-5" />
+            <span className="font-semibold text-muted-foreground">{formatCount(comments.length)}</span>
+        </Button>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={handleBookmark}>
+            <Bookmark className={cn("h-5 w-5", isBookmarked(post.id) && "fill-current")} />
+            <span className="font-semibold text-muted-foreground">{formatCount(7342)}</span>
+        </Button>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full">
+            <Share2 className="h-5 w-5" />
+            <span className="font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
+        </Button>
       </CardFooter>
       {showComments && <CommentSection comments={comments} onNewComment={handleNewComment} />}
     </Card>
