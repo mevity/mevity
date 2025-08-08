@@ -14,15 +14,15 @@ This file tracks our progress against the project vision and roadmap.
 - [x] Make the "Like" button on posts functional.
 - [x] Make the "Comment" section on posts functional (persist new comments).
 - [x] Make the "Bookmark" button on posts functional.
-- [x] Integrate the AI Moderation tool directly into the content creation and reporting flow.
 - [x] Implement friend request/follow functionality on user/practitioner profiles.
 - [x] Implement a functional "Courses" tab on practitioner profiles.
 - [x] Implement a functional "Events" tab on practitioner profiles.
 - [x] Enable the "Book a Session" widget with full functionality.
+- [x] Add a user-facing dashboard to view upcoming bookings.
 
 ## 🚧 Up Next: Finalize Offerings
 
-- [ ] Add a user-facing dashboard to view upcoming bookings.
+- [ ] (No pending items in this section)
 
 ## 🚀 Future Milestones
 

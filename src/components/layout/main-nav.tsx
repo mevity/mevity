@@ -21,11 +21,13 @@ import {
   UserCheck,
   Heart,
   Bookmark,
+  LayoutDashboard,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
 
 const navItems = [
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/feed', icon: Home, label: 'Feed' },
   { href: '/following', icon: UserCheck, label: 'Following' },
   { href: '/friends', icon: Users, label: 'Friends' },

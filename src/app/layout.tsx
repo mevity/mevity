@@ -44,10 +44,11 @@ export default function RootLayout({
                 <GroupProvider>
                   <BookmarkProvider>
                     <SidebarProvider>
-                      <Sidebar>
-                        <MainNav />
-                      </Sidebar>
-                      <SidebarInset>{children}</SidebarInset>
+                        <Toaster />
+                        <Sidebar>
+                            <MainNav />
+                        </Sidebar>
+                        <SidebarInset>{children}</SidebarInset>
                     </SidebarProvider>
                   </BookmarkProvider>
                 </GroupProvider>
