@@ -5,6 +5,7 @@
 
 
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -224,6 +225,22 @@ export const users: User[] = [
     avatarUrl: 'https://placehold.co/100x100.png',
     role: 'member',
     bio: 'Exploring herbal remedies and natural living.',
+  },
+  {
+    id: '10',
+    name: 'Sara Johnson',
+    username: 'sarajohnson',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    role: 'member',
+    bio: 'Yoga enthusiast and tea lover.',
+  },
+  {
+    id: '11',
+    name: 'Mike Davis',
+    username: 'mikedavis',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    role: 'member',
+    bio: 'Discovering the power of meditation.',
   }
 ];
 
