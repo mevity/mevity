@@ -286,7 +286,7 @@ export default function CatchAllFindPage() {
         <div className="container mx-auto px-6 md:px-8">
              <div className="flex justify-between items-center py-8">
                 <Link href={`/${countryCode}/find`}>
-                    <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
+                    <p className="text-sm text-muted-foreground hover:text-foreground">&larr; Back to all modalities</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
@@ -330,7 +330,7 @@ export default function CatchAllFindPage() {
         <div className="container mx-auto px-6 md:px-8">
             <div className="flex justify-between items-center py-8">
                 <Link href={backLinkUrl}>
-                    <p className="text-sm text-primary hover:underline">{backLinkText}</p>
+                    <p className="text-sm text-muted-foreground hover:text-foreground">{backLinkText}</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
@@ -358,7 +358,7 @@ export default function CatchAllFindPage() {
         <div className="container mx-auto px-6 md:px-8">
              <div className="flex justify-between items-center py-8">
                 <Link href={backLinkUrl}>
-                    <p className="text-sm text-primary hover:underline">{backLinkText}</p>
+                    <p className="text-sm text-muted-foreground hover:text-foreground">{backLinkText}</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
