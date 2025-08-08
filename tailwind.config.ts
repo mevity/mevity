@@ -1,3 +1,4 @@
+
 import type {Config} from 'tailwindcss';
 
 export default {
@@ -16,6 +17,7 @@ export default {
         code: ['monospace'],
       },
       colors: {
+        'brand-green': '#356a35',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
