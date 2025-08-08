@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -116,7 +117,7 @@ function StateBrowsePage({ country, state }: { country: Country, state: State })
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
               {state.cities.map(city => {
                 const citySlug = createSlug(city.name);
-                const stateSlug = state.code; // Use state code for slug
+                const stateSlug = createSlug(state.name);
                 const href = `${countryPath}/find/best/${stateSlug}/${citySlug}`;
                 return (
                   <Link key={city.name} href={href}>
@@ -139,7 +140,7 @@ function StateBrowsePage({ country, state }: { country: Country, state: State })
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
               {popularModalities.map(modality => {
                 const modalitySlug = createSlug(modality);
-                const stateSlug = state.code; // Use state code for slug
+                const stateSlug = createSlug(state.name);
                 const href = `${countryPath}/find/${modalitySlug}/${stateSlug}/near-me`;
                 return (
                   <Link key={modality} href={href}>
@@ -200,8 +201,8 @@ export default function CatchAllFindPage() {
     return notFound();
   }
   
-  // Scenario 1: /us/find/ca  (Just a state code)
-  // Length of slug is 1, and it's a valid state code for the country.
+  // Scenario 1: /us/find/california  (Just a state name)
+  // Length of slug is 1, and it's a valid state slug for the country.
   if (slug.length === 1) {
     const state = findStateBySlug(country, slug[0]);
     if (state) {
@@ -213,7 +214,7 @@ export default function CatchAllFindPage() {
     }
   }
 
-  // Scenario 2: /us/find/yoga or /us/find/yoga/ca or /us/find/yoga/ca/los-angeles
+  // Scenario 2: /us/find/yoga or /us/find/yoga/california or /us/find/yoga/california/los-angeles
   // This is a practitioner search.
   const modalitySlug = slug[0] ? slug[0] : 'best';
   const stateSlug = slug[1] || '';
