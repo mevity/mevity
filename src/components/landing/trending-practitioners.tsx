@@ -13,7 +13,7 @@ export default function TrendingPractitioners() {
     return (
         <section>
             <div className="flex justify-between items-center mb-6">
-                <h2 className="text-3xl font-bold font-headline">Trending Practitioners</h2>
+                <h2 className="text-2xl font-bold font-headline">Trending Practitioners</h2>
                 <Link href="/us/find" passHref>
                     <Button variant="ghost" className="group">6 results <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></Button>
                 </Link>
