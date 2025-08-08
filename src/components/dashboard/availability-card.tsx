@@ -12,13 +12,13 @@ import { Separator } from '@/components/ui/separator';
 import { Trash2 } from 'lucide-react';
 
 const initialAvailability = [
-  { day: 'Sunday', available: false, start: '09:00', end: '17:00' },
-  { day: 'Monday', available: true, start: '09:00', end: '17:00' },
-  { day: 'Tuesday', available: true, start: '09:00', end: '17:00' },
-  { day: 'Wednesday', available: true, start: '09:00', end: '17:00' },
-  { day: 'Thursday', available: true, start: '09:00', end: '17:00' },
-  { day: 'Friday', available: true, start: '09:00', end: '17:00' },
-  { day: 'Saturday', available: false, start: '09:00', end: '17:00' },
+  { day: 'Sun', available: false, start: '09:00', end: '17:00' },
+  { day: 'Mon', available: true, start: '09:00', end: '17:00' },
+  { day: 'Tue', available: true, start: '09:00', end: '17:00' },
+  { day: 'Wed', available: true, start: '09:00', end: '17:00' },
+  { day: 'Thu', available: true, start: '09:00', end: '17:00' },
+  { day: 'Fri', available: true, start: '09:00', end: '17:00' },
+  { day: 'Sat', available: false, start: '09:00', end: '17:00' },
 ];
 
 export default function AvailabilityCard() {
@@ -47,7 +47,7 @@ export default function AvailabilityCard() {
             {availability.map(({ day, available, start, end }) => (
               <div key={day} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/50">
                 <div className="flex items-center justify-between w-full sm:w-auto">
-                   <p className="font-medium">{day}</p>
+                   <p className="font-medium w-24">{day}</p>
                    <Switch
                       checked={available}
                       onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
