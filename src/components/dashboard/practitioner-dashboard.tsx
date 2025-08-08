@@ -4,7 +4,7 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, Users, BarChart2, Eye, FileText } from 'lucide-react';
+import { Calendar, Users, Eye, DollarSign, FileText } from 'lucide-react';
 import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
@@ -59,10 +59,10 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatCard title="Upcoming Bookings" value="12" icon={Calendar} description="+5 from last week" />
-        <StatCard title="New Followers" value="+23" icon={Users} description="+10% this month" />
+        <StatCard title="Total Revenue" value="$4,250" icon={DollarSign} description="+15% from last month" />
+        <StatCard title="Total Followers" value={practitioner.followers.toLocaleString()} icon={Users} description="+23 since last week" />
+        <StatCard title="Total Bookings" value="89" icon={Calendar} description="+5 from last month" />
         <StatCard title="Profile Views" value="1.2k" icon={Eye} description="+201 since last month" />
-        <StatCard title="Engagement Rate" value="5.2%" icon={BarChart2} description="Top 15% of practitioners" />
       </div>
       
       <Tabs defaultValue="overview">
@@ -175,4 +175,3 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
     </div>
   );
 }
-
