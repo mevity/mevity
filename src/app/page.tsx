@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,12 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { useRouter } from 'next/navigation';
 import { practitioners, allModalities } from '@/lib/mock-data';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
+import ExploreByCategory from '@/components/landing/explore-by-category';
+import FeedPreview from '@/components/landing/feed-preview';
+import PopularGroups from '@/components/landing/popular-groups';
+import UpcomingEvents from '@/components/landing/upcoming-events';
+import TrendingPractitioners from '@/components/landing/trending-practitioners';
+import LandingFooter from '@/components/landing/landing-footer';
 
 function LandingHeader() {
     return (
@@ -236,10 +242,16 @@ export default function LandingPage() {
                     </div>
                 </main>
             </div>
+            <div className="py-12 md:py-20 bg-background">
+                <div className="container mx-auto space-y-12 md:space-y-20">
+                    <ExploreByCategory />
+                    <FeedPreview />
+                    <PopularGroups />
+                    <UpcomingEvents />
+                    <TrendingPractitioners />
+                </div>
+            </div>
+            <LandingFooter />
         </div>
     );
 }
-
-    
-
-    
