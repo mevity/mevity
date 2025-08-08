@@ -3,6 +3,7 @@
 
 
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -454,30 +455,29 @@ export const allModalities: Modality[] = [
     { name: "Bowen Therapists", category: 'Massage & Bodywork Therapies', seo: { adjective: "qualified", goals: ["pain relief", "body alignment", "relaxation"] }},
     { name: "Myofascial Release Therapists", category: 'Massage & Bodywork Therapies', seo: { adjective: "experienced", goals: ["pain relief", "mobility", "muscle release"] }},
     { name: "Trigger Point Release Therapists", category: 'Massage & Bodywork Therapies', seo: { adjective: "qualified", goals: ["pain relief", "muscle relaxation", "mobility"] }},
-    // Energy Healing & Spiritual Therapies
-    { name: "Reiki Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "emotional wellbeing", "relaxation"] }},
-    { name: "Pranic Healing Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "healing support", "stress relief"] }},
-    { name: "Crystal Healers", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "spiritual wellbeing", "relaxation"] }},
-    { name: "Sound Healers", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["relaxation", "emotional balance", "mindfulness"] }},
-    { name: "Polarity Therapists", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy flow", "balance", "wellbeing"] }},
-    { name: "Reflexologists", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "experienced", goals: ["relaxation", "circulation", "stress relief"] }},
-    // Holistic Coaching & Wellness
-    { name: "Life Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["personal growth", "clarity", "life balance"] }},
-    { name: "Health Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "qualified", goals: ["healthy lifestyle", "motivation", "clarity"] }},
-    { name: "Wellness Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "qualified", goals: ["lifestyle balance", "wellbeing", "motivation"] }},
-    { name: "Relationship Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["relationship clarity", "communication", "life balance"] }},
-    { name: "NLP Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "experienced", goals: ["mindset change", "clarity", "personal growth"] }},
-    { name: "Spiritual Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["spiritual growth", "clarity", "life direction"] }},
-    // Pregnancy & Child Wellness Services
-    { name: "Prenatal Educators", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["prenatal care", "birth preparation", "confidence"] }},
-    { name: "Doulas", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "trusted", goals: ["birth support", "prenatal care", "emotional wellbeing"] }},
-    { name: "Prenatal Yoga Instructors", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["prenatal fitness", "relaxation", "flexibility"] }},
-    { name: "Infant Massage Therapists", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["bonding", "relaxation", "baby comfort"] }},
-    // Counselling & Mental Health
+    { name: "Lymphatic Drainage Therapists", category: 'Massage & Bodywork Therapies', seo: { adjective: "qualified", goals: ["detoxification", "immune support", "relaxation"] }},
+    { name: "Shiatsu Practitioners", category: 'Massage & Bodywork Therapies', seo: { adjective: "experienced", goals: ["energy balance", "relaxation", "stress relief"] }},
+    { name: "Trigger Point Therapists", category: 'Massage & Bodywork Therapies', seo: { adjective: "qualified", goals: ["pain relief", "muscle tension", "mobility"] }},
+    
+    // Mind-Body & Movement Therapies
+    { name: "Meditation Teachers", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["mindfulness", "relaxation", "clarity"] }},
+    { name: "Yoga Instructors", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["flexibility", "relaxation", "balance"] }},
+    { name: "Pilates", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["core strength", "flexibility", "balance"] }},
+    { name: "Tai Chi & Qigong Instructors", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["balance", "energy flow", "flexibility"] }},
+    { name: "Breathwork Facilitators", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["relaxation", "clarity", "energy"] }},
+    { name: "Somatic Therapists", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["body awareness", "healing", "relaxation"] }},
+    { name: "Dance Movement Therapists", category: 'Mind-Body & Movement Therapies', seo: { adjective: "qualified", goals: ["emotional expression", "body awareness", "healing"] }},
+    { name: "Qi Gong Instructors", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["energy flow", "balance", "vitality"] }},
+
+    // Counseling & Mental Health
     { name: "Counselors", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["emotional wellbeing", "mental clarity", "resilience"] }},
     { name: "Psychologists", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["mental health", "emotional balance", "resilience"] }},
     { name: "Psychotherapists", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["emotional wellbeing", "mental clarity", "healing"] }},
     { name: "Hypnotherapists", category: 'Counseling & Mental Health', seo: { adjective: "experienced", goals: ["habit change", "stress relief", "clarity"] }},
+    { name: "Art Therapists", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["self-expression", "emotional healing", "creativity"] }},
+    { name: "Music Therapists", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["emotional expression", "healing", "wellbeing"] }},
+    { name: "Play Therapists", category: 'Counseling & Mental Health', seo: { adjective: "qualified", goals: ["child development", "emotional expression", "healing"] }},
+
     // Holistic & Alternative Medicine
     { name: "Ayurvedic Practitioners", category: 'Holistic & Alternative Medicine', seo: { adjective: "experienced", goals: ["natural healing", "balance", "wellbeing"] }},
     { name: "Ayurvedic Bodyworkers", category: 'Holistic & Alternative Medicine', seo: { adjective: "qualified", goals: ["relaxation", "detox", "balance"] }},
@@ -489,6 +489,26 @@ export const allModalities: Modality[] = [
     { name: "Integrative Medicine Practitioners", category: 'Holistic & Alternative Medicine', seo: { adjective: "experienced", goals: ["holistic care", "prevention", "wellbeing"] }},
     { name: "Functional Medicine Practitioners", category: 'Holistic & Alternative Medicine', seo: { adjective: "experienced", goals: ["root cause care", "prevention", "wellbeing"] }},
     { name: "Tibetan Medicine Practitioners", category: 'Holistic & Alternative Medicine', seo: { adjective: "experienced", goals: ["natural healing", "balance", "prevention"] }},
+    { name: "Unani Practitioners", category: 'Holistic & Alternative Medicine', seo: { adjective: "experienced", goals: ["natural healing", "balance", "holistic health"] }},
+
+    // Holistic Coaching & Wellness
+    { name: "Life Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["personal growth", "clarity", "life balance"] }},
+    { name: "Health Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "qualified", goals: ["healthy lifestyle", "motivation", "clarity"] }},
+    { name: "Wellness Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "qualified", goals: ["lifestyle balance", "wellbeing", "motivation"] }},
+    { name: "Relationship Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["relationship clarity", "communication", "life balance"] }},
+    { name: "NLP Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "experienced", goals: ["mindset change", "clarity", "personal growth"] }},
+    { name: "Spiritual Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "trusted", goals: ["spiritual growth", "clarity", "life direction"] }},
+    { name: "Business Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "experienced", goals: ["professional growth", "strategy", "success"] }},
+    { name: "Career Coaches", category: 'Holistic Coaching & Wellness', seo: { adjective: "experienced", goals: ["career development", "clarity", "transition"] }},
+
+    // Pregnancy & Child Wellness Services
+    { name: "Prenatal Educators", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["prenatal care", "birth preparation", "confidence"] }},
+    { name: "Doulas", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "trusted", goals: ["birth support", "prenatal care", "emotional wellbeing"] }},
+    { name: "Prenatal Yoga Instructors", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["prenatal fitness", "relaxation", "flexibility"] }},
+    { name: "Infant Massage Therapists", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "qualified", goals: ["bonding", "relaxation", "baby comfort"] }},
+    { name: "Lactation Consultants", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "certified", goals: ["breastfeeding support", "infant nutrition", "confidence"] }},
+    { name: "Childbirth Educators", category: 'Pregnancy & Child Wellness Services', seo: { adjective: "certified", goals: ["informed birth", "preparation", "empowerment"] }},
+
     // Nutrition & Herbal Therapies
     { name: "Aromatherapists", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["relaxation", "wellbeing", "balance"] }},
     { name: "Flower Essence Therapists", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["emotional balance", "relaxation", "wellbeing"] }},
@@ -498,17 +518,26 @@ export const allModalities: Modality[] = [
     { name: "Dietitians", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["nutrition guidance", "healthy lifestyle", "energy"] }},
     { name: "Weight Loss Coaches", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["healthy weight", "motivation", "energy"] }},
     { name: "Allergy Specialists", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["allergy relief", "prevention", "health"] }},
-    // Mind-Body & Movement Therapies
-    { name: "Meditation Teachers", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["mindfulness", "relaxation", "clarity"] }},
-    { name: "Yoga Instructors", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["flexibility", "relaxation", "balance"] }},
-    { name: "Pilates", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["core strength", "flexibility", "balance"] }},
-    { name: "Tai Chi & Qigong Instructors", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["balance", "energy flow", "flexibility"] }},
-    { name: "Breathwork Facilitators", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["relaxation", "clarity", "energy"] }},
-    { name: "Somatic Therapists", category: 'Mind-Body & Movement Therapies', seo: { adjective: "experienced", goals: ["body awareness", "healing", "relaxation"] }},
+    { name: "Sports Nutritionists", category: 'Nutrition & Herbal Therapies', seo: { adjective: "certified", goals: ["athletic performance", "recovery", "nutrition planning"] }},
+    { name: "Clinical Nutritionists", category: 'Nutrition & Herbal Therapies', seo: { adjective: "qualified", goals: ["medical nutrition therapy", "health management", "dietary planning"] }},
+
+    // Energy Healing & Spiritual Therapies
+    { name: "Reiki Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "emotional wellbeing", "relaxation"] }},
+    { name: "Pranic Healing Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "healing support", "stress relief"] }},
+    { name: "Crystal Healers", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy balance", "spiritual wellbeing", "relaxation"] }},
+    { name: "Sound Healers", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["relaxation", "emotional balance", "mindfulness"] }},
+    { name: "Polarity Therapists", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "trusted", goals: ["energy flow", "balance", "wellbeing"] }},
+    { name: "Reflexologists", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "experienced", goals: ["relaxation", "circulation", "stress relief"] }},
+    { name: "Shamanic Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "experienced", goals: ["spiritual healing", "personal transformation", "soul retrieval"] }},
+    { name: "Chakra Healers", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "experienced", goals: ["energy alignment", "balance", "vitality"] }},
+    { name: "Theta Healing Practitioners", category: 'Energy Healing & Spiritual Therapies', seo: { adjective: "certified", goals: ["subconscious reprogramming", "emotional healing", "empowerment"] }},
+
     // Chiropractic & Osteopathy
     { name: "Chiropractors", category: 'Chiropractic & Osteopathy', seo: { adjective: "qualified", goals: ["spinal health", "mobility", "pain relief"] }},
     { name: "Osteopaths", category: 'Chiropractic & Osteopathy', seo: { adjective: "qualified", goals: ["mobility", "pain relief", "balance"] }},
     { name: "Physical Therapists", category: 'Chiropractic & Osteopathy', seo: { adjective: "qualified", goals: ["mobility", "pain relief", "recovery"] }},
     { name: "Alexander Technique Teachers", category: 'Chiropractic & Osteopathy', seo: { adjective: "experienced", goals: ["posture", "mobility", "balance"] }},
-    { name: "Feldenkrais Practitioners", category: 'Chiropractic & Osteopathy', seo: { adjective: "experienced", goals: ["mobility", "body awareness", "balance"] }}
+    { name: "Feldenkrais Practitioners", category: 'Chiropractic & Osteopathy', seo: { adjective: "experienced", goals: ["mobility", "body awareness", "balance"] }},
+    { name: "Kinesiologists", category: 'Chiropractic & Osteopathy', seo: { adjective: "certified", goals: ["movement analysis", "injury prevention", "performance enhancement"] }},
+    { name: "Sports Therapists", category: 'Chiropractic & Osteopathy', seo: { adjective: "certified", goals: ["injury rehabilitation", "sports performance", "pain management"] }}
 ].map(m => ({ ...m, id: createSlug(m.name) }));
