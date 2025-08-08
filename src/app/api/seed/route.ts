@@ -1,7 +1,7 @@
 
 import { NextResponse } from 'next/server';
 import { db } from '@/lib/firebase';
-import { collection, writeBatch, doc } from 'firebase/firestore/lite';
+import { collection, writeBatch, doc } from 'firebase/firestore';
 import { countriesData } from '@/lib/seed-data';
 
 export async function GET() {
