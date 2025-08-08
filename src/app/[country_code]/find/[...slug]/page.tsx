@@ -97,6 +97,7 @@ export default function CatchAllFindPage() {
   const [country, setCountry] = useState<Country | null>(null);
   const [loading, setLoading] = useState(true);
   const [pageTitle, setPageTitle] = useState('');
+  const [pageDescription, setPageDescription] = useState('');
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
@@ -127,24 +128,55 @@ export default function CatchAllFindPage() {
   }, [countryCode]);
 
   useEffect(() => {
-    if (country && slug.length === 3) {
-      const [modalitySlug, stateCode, citySlug] = slug;
-      const state = findStateByCode(country, stateCode);
-      const modalityName = toTitleCase(modalitySlug);
-      const stateName = state ? state.name : toTitleCase(stateCode);
-      const cityName = toTitleCase(citySlug);
-      const newPageTitle = `${modalityName} in ${cityName}, ${stateName} – Mevity`;
-      if (pageTitle !== newPageTitle) {
-        setPageTitle(newPageTitle);
+    if (!country) return;
+
+    let newTitle = '';
+    let newDescription = '';
+    const [modalitySlug, locationSlug1, locationSlug2] = slug;
+    const modalityName = toTitleCase(modalitySlug);
+
+    if (slug.length === 1) {
+      newTitle = `Find ${modalityName} in ${country.name} – Mevity`;
+      newDescription = `Find top ${modalityName.toLowerCase()} classes and instructors across ${country.name}. Explore styles, join sessions, and connect with certified ${modalityName.toLowerCase()} teachers near you.`;
+    } else if (slug.length === 2) {
+      const state = findStateBySlug(country, locationSlug1);
+      if (state) {
+        newTitle = `${modalityName} in ${state.name} – Mevity`;
+        newDescription = `Discover skilled ${modalityName.toLowerCase()} in ${state.name}. Book relaxation, remedial, or sports massage with trusted local professionals.`;
+      }
+    } else if (slug.length === 3) {
+      const state = findStateByCode(country, locationSlug1);
+      const cityName = toTitleCase(locationSlug2);
+      if (state) {
+        newTitle = `${modalityName} in ${cityName}, ${state.name} – Mevity`;
+        newDescription = `Connect with experienced ${modalityName.toLowerCase()} in ${cityName}, ${state.name}. Book treatments to support pain relief, balance, and overall wellness.`;
       }
     }
-  }, [country, slug, pageTitle]);
+
+    if (newTitle && newTitle !== pageTitle) {
+      setPageTitle(newTitle);
+    }
+    if (newDescription && newDescription !== pageDescription) {
+      setPageDescription(newDescription);
+    }
+  }, [country, slug, pageTitle, pageDescription]);
 
   useEffect(() => {
-      if (typeof document !== 'undefined' && pageTitle) {
-        document.title = pageTitle;
+      if (typeof document !== 'undefined') {
+        if (pageTitle) {
+            document.title = pageTitle;
+        }
+        if (pageDescription) {
+            let metaDesc = document.querySelector('meta[name="description"]');
+            if (!metaDesc) {
+                metaDesc = document.createElement('meta');
+                metaDesc.setAttribute('name', 'description');
+                document.head.appendChild(metaDesc);
+            }
+            metaDesc.setAttribute('content', pageDescription);
+        }
       }
-  }, [pageTitle]);
+  }, [pageTitle, pageDescription]);
 
   if (loading) {
     return <div className="container mx-auto p-6 md:p-8">Loading...</div>;
