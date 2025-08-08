@@ -1,11 +1,12 @@
 
+
 'use client';
 
 import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, Users, Eye, DollarSign, FileText, TrendingUp, TrendingDown } from 'lucide-react';
+import { Calendar, Users, Eye, DollarSign, FileText, TrendingUp, TrendingDown, BarChart2 } from 'lucide-react';
 import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
@@ -18,11 +19,9 @@ type PractitionerDashboardProps = {
   practitioner: Practitioner;
 };
 
+type Metric = 'revenue' | 'followers' | 'bookings' | 'engagement';
+
 const chartConfigs = {
-  views: {
-    label: "Page Views",
-    color: "hsl(var(--chart-2))",
-  },
   revenue: {
     label: "Revenue",
     color: "hsl(var(--chart-1))",
@@ -34,6 +33,22 @@ const chartConfigs = {
   bookings: {
     label: "Bookings",
     color: "hsl(var(--chart-4))",
+  },
+  views: {
+    label: "Page Views",
+    color: "hsl(var(--chart-2))",
+  },
+  likes: {
+    label: "Likes",
+    color: "hsl(var(--chart-1))",
+  },
+  comments: {
+    label: "Comments",
+    color: "hsl(var(--chart-3))",
+  },
+  shares: {
+    label: "Shares",
+    color: "hsl(var(--chart-5))",
   },
 } satisfies Record<string, ChartConfig[string]>;
 
@@ -62,7 +77,7 @@ const StatCard = ({ title, value, previousValue, icon: Icon, format = (v) => v.t
 };
 
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
-    const [activeMetric, setActiveMetric] = useState<keyof typeof chartConfigs>('views');
+    const [activeMetric, setActiveMetric] = useState<Metric>('bookings');
     const [chartData, setChartData] = useState<any[]>([]);
 
     useEffect(() => {
@@ -73,17 +88,16 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
             for (let i = 11; i >= 0; i--) {
                 const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
                 const month = date.toLocaleString('default', { month: 'short' });
-                const monthViews = Math.floor(Math.random() * 500) + 100;
-                const monthRevenue = Math.floor(Math.random() * 3000) + 500;
-                const monthFollowers = Math.floor(Math.random() * 50) + 10;
-                const monthBookings = Math.floor(Math.random() * 30) + 5;
                 
                 data.push({
                     month: month,
-                    views: monthViews,
-                    revenue: monthRevenue,
-                    followers: monthFollowers,
-                    bookings: monthBookings,
+                    revenue: Math.floor(Math.random() * 3000) + 500,
+                    followers: Math.floor(Math.random() * 50) + 10,
+                    bookings: Math.floor(Math.random() * 30) + 5,
+                    views: Math.floor(Math.random() * 500) + 100,
+                    likes: Math.floor(Math.random() * 800) + 200,
+                    comments: Math.floor(Math.random() * 100) + 20,
+                    shares: Math.floor(Math.random() * 50) + 10,
                 });
             }
             setChartData(data);
@@ -91,19 +105,28 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
         generateChartData();
     }, []);
 
-    const chartConfig: ChartConfig = {
-        [activeMetric]: chartConfigs[activeMetric]
+    const chartConfig = activeMetric === 'engagement' ? {
+        views: chartConfigs.views,
+        likes: chartConfigs.likes,
+        comments: chartConfigs.comments,
+        shares: chartConfigs.shares,
+    } : {
+        [activeMetric]: chartConfigs[activeMetric as keyof typeof chartConfigs]
     };
+    
 
-    const metricLabels = {
-        views: 'Page Views',
+    const metricLabels: Record<Metric, string> = {
         revenue: 'Total Revenue',
         followers: 'New Followers',
         bookings: 'Total Bookings',
+        engagement: 'Overall Engagement',
     };
     
     const latestMonth = chartData[chartData.length - 1] || {};
     const previousMonth = chartData[chartData.length - 2] || {};
+    const totalEngagement = (latestMonth.views || 0) + (latestMonth.likes || 0) + (latestMonth.comments || 0) + (latestMonth.shares || 0);
+    const prevTotalEngagement = (previousMonth.views || 0) + (previousMonth.likes || 0) + (previousMonth.comments || 0) + (previousMonth.shares || 0);
+
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -124,7 +147,7 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
             <StatCard title="Revenue" value={latestMonth.revenue || 0} previousValue={previousMonth.revenue || 0} icon={DollarSign} format={(v) => `$${v.toLocaleString()}`} />
             <StatCard title="Followers" value={latestMonth.followers || 0} previousValue={previousMonth.followers || 0} icon={Users} />
             <StatCard title="Bookings" value={latestMonth.bookings || 0} previousValue={previousMonth.bookings || 0} icon={Calendar} />
-            <StatCard title="Profile Views" value={latestMonth.views || 0} previousValue={previousMonth.views || 0} icon={Eye} />
+            <StatCard title="Engagement" value={totalEngagement} previousValue={prevTotalEngagement} icon={BarChart2} />
           </div>
       )}
       
@@ -145,15 +168,15 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                       Showing {metricLabels[activeMetric]} for the last 12 months
                     </CardDescription>
                 </div>
-                <Select value={activeMetric} onValueChange={(value) => setActiveMetric(value as keyof typeof chartConfigs)}>
+                <Select value={activeMetric} onValueChange={(value) => setActiveMetric(value as Metric)}>
                     <SelectTrigger className="w-[180px]">
                         <SelectValue placeholder="Select metric" />
                     </SelectTrigger>
                     <SelectContent>
-                        <SelectItem value="views">Page Views</SelectItem>
+                        <SelectItem value="bookings">Total Bookings</SelectItem>
                         <SelectItem value="revenue">Total Revenue</SelectItem>
                         <SelectItem value="followers">New Followers</SelectItem>
-                        <SelectItem value="bookings">Total Bookings</SelectItem>
+                        <SelectItem value="engagement">Engagement</SelectItem>
                     </SelectContent>
                 </Select>
               </CardHeader>
@@ -187,11 +210,20 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                       cursor={false}
                       content={<ChartTooltipContent indicator="dot" />}
                     />
-                    <Bar
-                      dataKey={activeMetric}
-                      fill={`var(--color-${activeMetric})`}
-                      radius={4}
-                    />
+                    {activeMetric === 'engagement' ? (
+                        <>
+                            <Bar dataKey="views" fill="var(--color-views)" radius={4} />
+                            <Bar dataKey="likes" fill="var(--color-likes)" radius={4} />
+                            <Bar dataKey="comments" fill="var(--color-comments)" radius={4} />
+                            <Bar dataKey="shares" fill="var(--color-shares)" radius={4} />
+                        </>
+                    ) : (
+                        <Bar
+                            dataKey={activeMetric}
+                            fill={`var(--color-${activeMetric})`}
+                            radius={4}
+                        />
+                    )}
                   </BarChart>
                 </ChartContainer>
               </CardContent>
