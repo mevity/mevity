@@ -210,7 +210,7 @@ export default function CatchAllFindPage() {
   }, [pageTitle, pageDescription]);
 
   const RenderBreadcrumbs = () => (
-    <Breadcrumb className="mb-4">
+    <Breadcrumb>
         <BreadcrumbList>
             <BreadcrumbItem>
                 <BreadcrumbLink href="/">Home</BreadcrumbLink>
