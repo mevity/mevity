@@ -21,6 +21,7 @@ export default function ModalityList({ modalities }: ModalityListProps) {
     const countryCode = params.country_code as string || 'us';
 
     const sections = useMemo(() => {
+        if (!modalities) return [];
         const grouped: Record<string, Modality[]> = {};
         modalities.forEach(m => {
             if (!grouped[m.category]) {
@@ -30,7 +31,7 @@ export default function ModalityList({ modalities }: ModalityListProps) {
         });
         return Object.entries(grouped).map(([category, items]) => ({
             heading: category,
-            items: items.map(item => ({ name: item.name, slug: item.id }))
+            items: items.map(item => ({ name: item.name, slug: item.id, seo: item.seo }))
         }));
     }, [modalities]);
 
