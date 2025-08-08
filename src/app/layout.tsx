@@ -12,8 +12,8 @@ import { FriendProvider } from '@/contexts/FriendContext';
 import { BookmarkProvider } from '@/contexts/BookmarkContext';
 
 export const metadata: Metadata = {
-  title: 'Mevity Connect',
-  description: 'The global online community for alternative health.',
+  title: 'Mevity – Global Alternative & Holistic Wellness Community',
+  description: 'Join Mevity’s global community for alternative and holistic wellness. Connect with like-minded people, get personalised advice, join groups and events, and book trusted practitioners online or in person.',
 };
 
 export default function RootLayout({
