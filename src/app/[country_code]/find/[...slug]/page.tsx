@@ -27,11 +27,11 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => createSlug(s.name) === stateSlug || createSlug(s.code).toLowerCase() === stateSlug.toLowerCase());
+    return country.states.find(s => createSlug(s.code).toLowerCase() === stateSlug.toLowerCase());
 }
 
 // Component for displaying a list of practitioners
-function PractitionerResults({ title, countryCode }: { title: string, countryCode: string }) {
+function PractitionerResults({ title }: { title: string }) {
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
   const filteredPractitioners = practitioners;
@@ -39,9 +39,6 @@ function PractitionerResults({ title, countryCode }: { title: string, countryCod
   return (
     <>
       <div className="mb-6">
-        <Link href={`/${countryCode}/find`}>
-            <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
-        </Link>
         <h1 className="text-3xl font-bold font-headline mt-2">
             {title}
         </h1>
@@ -99,6 +96,7 @@ export default function CatchAllFindPage() {
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
+  const [modalitySlug, stateSlug, citySlug] = slug;
 
   useEffect(() => {
     if (!countryCode) return;
@@ -126,6 +124,19 @@ export default function CatchAllFindPage() {
   }, [countryCode]);
 
   useEffect(() => {
+    if (country && slug.length === 3) {
+      const state = findStateBySlug(country, stateSlug);
+      const modalityName = toTitleCase(modalitySlug);
+      const stateName = state ? state.name : toTitleCase(stateSlug);
+      const cityName = toTitleCase(citySlug);
+      const newPageTitle = `${modalityName} in ${cityName}, ${stateName} – Mevity`;
+      if (pageTitle !== newPageTitle) {
+        setPageTitle(newPageTitle);
+      }
+    }
+  }, [country, slug, stateSlug, modalitySlug, citySlug, pageTitle]);
+
+  useEffect(() => {
       if (typeof document !== 'undefined' && pageTitle) {
         document.title = pageTitle;
       }
@@ -139,12 +150,9 @@ export default function CatchAllFindPage() {
     return notFound();
   }
   
-  const [modalitySlug, stateSlug, citySlug] = slug;
-
   const modalityName = toTitleCase(modalitySlug);
 
   // Scenario 1: /us/find/yoga (Modality only)
-  // Show a list of states for that modality.
   if (slug.length === 1) {
     return (
         <div className="container mx-auto p-6 md:p-8">
@@ -154,34 +162,34 @@ export default function CatchAllFindPage() {
   }
 
   // Scenario 2: /us/find/yoga/ca (Modality and State)
-  // Show a list of cities for that modality in that state.
   if (slug.length === 2) {
     const state = findStateBySlug(country, stateSlug);
     if (state) {
       return <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />;
+    } else {
+        return notFound();
     }
   }
 
   // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State, City)
-  // This is a practitioner search.
-  const state = findStateBySlug(country, stateSlug);
+  if (slug.length === 3) {
+    const state = findStateBySlug(country, stateSlug);
+    const stateName = state ? state.name : toTitleCase(stateSlug);
+    const cityName = toTitleCase(citySlug);
+    const title = `${modalityName} in ${cityName}, ${stateName}`;
+
+    return (
+        <div className="container mx-auto p-6 md:p-8">
+            <div className="mb-6">
+                <Link href={`/${countryCode}/find/${modalitySlug}/${stateSlug}`}>
+                    <p className="text-sm text-primary hover:underline">&larr; Back to all cities in {stateName}</p>
+                </Link>
+            </div>
+            <PractitionerResults title={title} />
+        </div>
+    );
+  }
   
-  const stateName = state ? state.name : toTitleCase(stateSlug);
-  const cityName = toTitleCase(citySlug);
-
-  let title = `${modalityName} in ${cityName}, ${stateName}`;
-  
-  useEffect(() => {
-    const newPageTitle = `${modalityName} in ${cityName}, ${stateName} – Mevity`;
-    if (pageTitle !== newPageTitle) {
-      setPageTitle(newPageTitle);
-    }
-  }, [modalityName, cityName, stateName, pageTitle]);
-
-
-  return (
-    <div className="container mx-auto p-6 md:p-8">
-      <PractitionerResults title={title} countryCode={countryCode} />
-    </div>
-  );
+  // Fallback for any other slug combination
+  return notFound();
 }
