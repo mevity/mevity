@@ -152,10 +152,10 @@ export default function LandingPage() {
                     <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                                Transform Your Wellness Journey with Mevity
+                                Discover trusted practitioners & thriving wellness communities
                             </h1>
                             <p className="mt-4 text-md md:text-lg">
-                                Join a supportive community and engage with trusted holistic wellness practitioners. Experience Mevity—built with care for your journey toward mindful growth.
+                                Personalised feed, interest-based groups, live events and courses — all in one calm, welcoming space.
                             </p>
                             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
                                 <Link href="/login">
