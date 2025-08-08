@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,7 +9,9 @@ import { ArrowRight, Filter, Search, User, ChevronDown, Flame } from 'lucide-rea
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useRouter } from 'next/navigation';
+import { practitioners, popularModalities as popularTopics } from '@/lib/mock-data';
 
 function LandingHeader() {
     return (
@@ -54,14 +57,44 @@ function LandingHeader() {
 
 export default function LandingPage() {
     const router = useRouter();
+    const [searchQuery, setSearchQuery] = useState('');
+    const [suggestions, setSuggestions] = useState<string[]>([]);
+    const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
 
-    const handleSearch = () => {
-        // This is a placeholder for search functionality.
+    const allSearchableTerms = useMemo(() => {
+        const practitionerNames = practitioners.map(p => p.name);
+        const practitionerSpecialties = [...new Set(practitioners.map(p => p.specialty))];
+        return [...new Set([...practitionerNames, ...practitionerSpecialties, ...popularTopics])];
+    }, []);
+
+    useEffect(() => {
+        if (searchQuery.length > 1) {
+            const filteredSuggestions = allSearchableTerms
+                .filter(term => term.toLowerCase().includes(searchQuery.toLowerCase()))
+                .slice(0, 5); // Limit to 5 suggestions
+            setSuggestions(filteredSuggestions);
+            setIsSuggestionsOpen(filteredSuggestions.length > 0);
+        } else {
+            setSuggestions([]);
+            setIsSuggestionsOpen(false);
+        }
+    }, [searchQuery, allSearchableTerms]);
+
+
+    const handleSearch = (query?: string) => {
+        const finalQuery = query || searchQuery;
         // For now, it will just navigate to the practitioners page.
+        // In a real app, you'd pass the query: router.push(`/us/find?q=${finalQuery}`);
         router.push('/us/find');
+        setIsSuggestionsOpen(false);
     };
+
+    const handleSuggestionClick = (suggestion: string) => {
+        setSearchQuery(suggestion);
+        handleSearch(suggestion);
+    }
     
-    const popularTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss", "Gut Health", "Hormone Balance"];
+    const popularHealthTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss", "Gut Health", "Hormone Balance"];
 
     return (
         <div className="bg-background">
@@ -100,52 +133,72 @@ export default function LandingPage() {
                             </div>
                         </div>
                         <div className="w-full max-w-md justify-self-center md:justify-self-end">
-                            <Card className="bg-background/95 backdrop-blur-sm shadow-2xl">
-                                <CardHeader>
-                                    <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Practitioners Near You</CardTitle>
-
-                                </CardHeader>
-                                <CardContent>
-                                    <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
-                                        <div className="flex flex-col sm:flex-row gap-2">
-                                            <div className="relative flex-grow">
-                                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                                <Input
-                                                    placeholder="Search by practitioner, health topic, or modality..."
-                                                    className="pl-10 h-12 text-base bg-white dark:bg-input"
-                                                />
+                             <Popover open={isSuggestionsOpen} onOpenChange={setIsSuggestionsOpen}>
+                                <PopoverTrigger asChild>
+                                    <Card className="bg-background/95 backdrop-blur-sm shadow-2xl">
+                                        <CardHeader>
+                                            <CardTitle className="text-xl md:text-2xl text-left text-foreground font-headline">Find Practitioners Near You</CardTitle>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
+                                                <div className="flex flex-col sm:flex-row gap-2">
+                                                    <div className="relative flex-grow">
+                                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                                        <Input
+                                                            placeholder="Search by practitioner, health topic, or modality..."
+                                                            className="pl-10 h-12 text-base bg-white dark:bg-input"
+                                                            value={searchQuery}
+                                                            onChange={(e) => setSearchQuery(e.target.value)}
+                                                        />
+                                                    </div>
+                                                </div>
+                                                <div className="mt-4 flex items-center justify-between">
+                                                    <Button type="submit" variant="default" className="w-full">
+                                                        Search
+                                                    </Button>
+                                                    <Button variant="ghost" className="text-foreground/80 gap-2 ml-4">
+                                                        <Filter className="h-4 w-4"/> Filter
+                                                    </Button>
+                                                </div>
+                                            </form>
+                                            <div className="mt-4 pt-4 border-t border-border/50">
+                                                <h4 className="text-sm font-semibold text-muted-foreground mb-2 flex items-center">
+                                                    <Flame className="h-4 w-4 mr-1.5" />
+                                                    Popular Health Topics
+                                                </h4>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {popularHealthTopics.map(topic => (
+                                                        <Button 
+                                                            key={topic} 
+                                                            variant="outline" 
+                                                            size="sm" 
+                                                            className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
+                                                            onClick={() => handleSearch(topic)}
+                                                        >
+                                                            {topic}
+                                                        </Button>
+                                                    ))}
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="mt-4 flex items-center justify-between">
-                                            <Button type="submit" variant="default" className="w-full">
-                                                Search
-                                            </Button>
-                                            <Button variant="ghost" className="text-foreground/80 gap-2 ml-4">
-                                                <Filter className="h-4 w-4"/> Filter
-                                            </Button>
-                                        </div>
-                                    </form>
-                                    <div className="mt-4 pt-4 border-t border-border/50">
-                                        <h4 className="text-sm font-semibold text-muted-foreground mb-2 flex items-center">
-                                            <Flame className="h-4 w-4 mr-1.5" />
-                                            Popular Health Topics
-                                        </h4>
-                                        <div className="flex flex-wrap gap-2">
-                                            {popularTopics.map(topic => (
-                                                <Button 
-                                                    key={topic} 
-                                                    variant="outline" 
-                                                    size="sm" 
-                                                    className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
-                                                    onClick={() => router.push('/us/find')}
+                                        </CardContent>
+                                    </Card>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-[var(--radix-popover-trigger-width)] p-1">
+                                    <ul className="space-y-1">
+                                        {suggestions.map((suggestion) => (
+                                            <li key={suggestion}>
+                                                <Button
+                                                    variant="ghost"
+                                                    className="w-full justify-start font-normal"
+                                                    onClick={() => handleSuggestionClick(suggestion)}
                                                 >
-                                                    {topic}
+                                                    {suggestion}
                                                 </Button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                </CardContent>
-                            </Card>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </PopoverContent>
+                             </Popover>
                         </div>
                     </div>
                 </main>
@@ -153,3 +206,4 @@ export default function LandingPage() {
         </div>
     );
 }
+
