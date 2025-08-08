@@ -3,7 +3,6 @@
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { ChevronRight } from 'lucide-react';
 import type { State } from '@/lib/mock-data';
 
 interface CityListProps {
@@ -37,20 +36,21 @@ export default function CityList({ countryCode, state, modality }: CityListProps
                     <CardDescription>Find {modality.name} practitioners in a specific city within {state.name}.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-0">
                         {state.cities.map(city => {
                             const citySlug = createSlug(city.name);
                             const href = `${countryPath}/find/${modality.slug}/${stateCodeSlug}/${citySlug}`; 
                             return (
-                                <Link key={city.name} href={href}>
-                                    <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
-                                        <span>{city.name}</span>
-                                        <ChevronRight className="h-4 w-4" />
-                                    </p>
-                                </Link>
+                                <li key={city.name} className="border-b">
+                                    <Link href={href}>
+                                        <p className="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                            {city.name}
+                                        </p>
+                                    </Link>
+                                </li>
                             )
                         })}
-                    </div>
+                    </ul>
                 </CardContent>
             </Card>
         </div>
