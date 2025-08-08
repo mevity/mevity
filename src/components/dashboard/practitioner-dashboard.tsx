@@ -5,13 +5,14 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, Users, Eye, DollarSign, FileText } from 'lucide-react';
+import { Calendar, Users, Eye, DollarSign, FileText, TrendingUp, TrendingDown } from 'lucide-react';
 import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import AvailabilityCard from './availability-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
 
 type PractitionerDashboardProps = {
   practitioner: Practitioner;
@@ -36,32 +37,38 @@ const chartConfigs = {
   },
 } satisfies Record<string, ChartConfig[string]>;
 
-const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType, description: string }) => (
-    <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">{title}</CardTitle>
-            <Icon className="h-4 w-4 text-muted-foreground" />
-        </CardHeader>
-        <CardContent>
-            <div className="text-2xl font-bold">{value}</div>
-            <p className="text-xs text-muted-foreground">{description}</p>
-        </CardContent>
-    </Card>
-);
+const StatCard = ({ title, value, previousValue, icon: Icon, format = (v) => v.toLocaleString() }: { title: string; value: number; previousValue: number; icon: React.ElementType, format?: (value: number) => string; }) => {
+    const percentageChange = previousValue > 0 ? ((value - previousValue) / previousValue) * 100 : value > 0 ? 100 : 0;
+    const isPositive = percentageChange >= 0;
+
+    return (
+        <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium">{title}</CardTitle>
+                <Icon className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+                <div className="text-2xl font-bold">{format(value)}</div>
+                <div className="text-xs text-muted-foreground flex items-center gap-1">
+                    <span className={cn("font-semibold", isPositive ? "text-green-600" : "text-red-500")}>
+                        {isPositive ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
+                        {percentageChange.toFixed(1)}%
+                    </span>
+                     from last month
+                </div>
+            </CardContent>
+        </Card>
+    );
+};
 
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
     const [activeMetric, setActiveMetric] = useState<keyof typeof chartConfigs>('views');
     const [chartData, setChartData] = useState<any[]>([]);
-    const [totals, setTotals] = useState({ revenue: 0, followers: 0, bookings: 0, views: 0 });
 
     useEffect(() => {
         const generateChartData = () => {
             const data = [];
             const today = new Date();
-            let totalRevenue = 0;
-            let totalFollowers = 0;
-            let totalBookings = 0;
-            let totalViews = 0;
 
             for (let i = 11; i >= 0; i--) {
                 const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
@@ -78,19 +85,8 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                     followers: monthFollowers,
                     bookings: monthBookings,
                 });
-
-                totalViews += monthViews;
-                totalRevenue += monthRevenue;
-                totalFollowers += monthFollowers;
-                totalBookings += monthBookings;
             }
             setChartData(data);
-            setTotals({
-                revenue: totalRevenue,
-                followers: totalFollowers,
-                bookings: totalBookings,
-                views: totalViews,
-            });
         };
         generateChartData();
     }, []);
@@ -105,6 +101,9 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
         followers: 'New Followers',
         bookings: 'Total Bookings',
     };
+    
+    const latestMonth = chartData[chartData.length - 1] || {};
+    const previousMonth = chartData[chartData.length - 2] || {};
 
   return (
     <div className="container mx-auto p-6 md:p-8">
@@ -120,12 +119,14 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatCard title="Total Revenue" value={`$${totals.revenue.toLocaleString()}`} icon={DollarSign} description="Last 12 months" />
-        <StatCard title="New Followers" value={totals.followers.toLocaleString()} icon={Users} description="Last 12 months" />
-        <StatCard title="Total Bookings" value={totals.bookings.toLocaleString()} icon={Calendar} description="Last 12 months" />
-        <StatCard title="Profile Views" value={totals.views.toLocaleString()} icon={Eye} description="Last 12 months" />
-      </div>
+      {chartData.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+            <StatCard title="Revenue" value={latestMonth.revenue || 0} previousValue={previousMonth.revenue || 0} icon={DollarSign} format={(v) => `$${v.toLocaleString()}`} />
+            <StatCard title="Followers" value={latestMonth.followers || 0} previousValue={previousMonth.followers || 0} icon={Users} />
+            <StatCard title="Bookings" value={latestMonth.bookings || 0} previousValue={previousMonth.bookings || 0} icon={Calendar} />
+            <StatCard title="Profile Views" value={latestMonth.views || 0} previousValue={previousMonth.views || 0} icon={Eye} />
+          </div>
+      )}
       
       <Tabs defaultValue="overview">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4">
