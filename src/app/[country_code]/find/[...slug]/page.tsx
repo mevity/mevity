@@ -27,7 +27,7 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => createSlug(s.name) === stateSlug || createSlug(s.code) === stateSlug);
+    return country.states.find(s => createSlug(s.name) === stateSlug || createSlug(s.code).toLowerCase() === stateSlug.toLowerCase());
 }
 
 // Component for displaying a list of practitioners
@@ -95,6 +95,7 @@ export default function CatchAllFindPage() {
   const params = useParams();
   const [country, setCountry] = useState<Country | null>(null);
   const [loading, setLoading] = useState(true);
+  const [pageTitle, setPageTitle] = useState('');
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
@@ -124,6 +125,12 @@ export default function CatchAllFindPage() {
     fetchCountryData();
   }, [countryCode]);
 
+  useEffect(() => {
+      if (typeof document !== 'undefined' && pageTitle) {
+        document.title = pageTitle;
+      }
+  }, [pageTitle]);
+
   if (loading) {
     return <div className="container mx-auto p-6 md:p-8">Loading...</div>;
   }
@@ -146,7 +153,7 @@ export default function CatchAllFindPage() {
     );
   }
 
-  // Scenario 2: /us/find/yoga/california (Modality and State)
+  // Scenario 2: /us/find/yoga/ca (Modality and State)
   // Show a list of cities for that modality in that state.
   if (slug.length === 2) {
     const state = findStateBySlug(country, stateSlug);
@@ -155,27 +162,26 @@ export default function CatchAllFindPage() {
     }
   }
 
-  // Scenario 3: /us/find/yoga/california/los-angeles (Modality, State, City)
+  // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State, City)
   // This is a practitioner search.
   const state = findStateBySlug(country, stateSlug);
   
   const stateName = state ? state.name : toTitleCase(stateSlug);
   const cityName = toTitleCase(citySlug);
 
-  let pageTitle = `${modalityName} Practitioners`;
-  if (cityName && stateName) {
-    pageTitle = `${modalityName} Practitioners in ${cityName}, ${stateName}`;
-  } else if (stateName) {
-    pageTitle = `${modalityName} Practitioners in ${stateName}`;
-  } else {
-     pageTitle = `${modalityName} Practitioners in ${country.name}`;
-  }
+  let title = `${modalityName} in ${cityName}, ${stateName}`;
+  
+  useEffect(() => {
+    const newPageTitle = `${modalityName} in ${cityName}, ${stateName} – Mevity`;
+    if (pageTitle !== newPageTitle) {
+      setPageTitle(newPageTitle);
+    }
+  }, [modalityName, cityName, stateName, pageTitle]);
 
 
   return (
     <div className="container mx-auto p-6 md:p-8">
-      <PractitionerResults title={pageTitle} countryCode={countryCode} />
+      <PractitionerResults title={title} countryCode={countryCode} />
     </div>
   );
 }
-

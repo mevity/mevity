@@ -18,7 +18,7 @@ export default function CityList({ countryCode, state, modality }: CityListProps
     };
     
     const countryPath = `/${countryCode}`;
-    const stateSlug = createSlug(state.code);
+    const stateCodeSlug = createSlug(state.code);
 
     return (
         <div className="container mx-auto p-6 md:p-8">
@@ -43,7 +43,7 @@ export default function CityList({ countryCode, state, modality }: CityListProps
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-2">
                         {state.cities.map(city => {
                             const citySlug = createSlug(city.name);
-                            const href = `${countryPath}/find/${modality.slug}/${stateSlug}/${citySlug}`; 
+                            const href = `${countryPath}/find/${modality.slug}/${stateCodeSlug}/${citySlug}`; 
                             return (
                                 <Link key={city.name} href={href}>
                                     <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
