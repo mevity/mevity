@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -12,7 +13,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useRouter } from 'next/navigation';
 import { practitioners, popularModalities as popularTopics } from '@/lib/mock-data';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 
 function LandingHeader() {
     return (
@@ -58,6 +59,12 @@ function LandingHeader() {
                                 </Button>
                             </SheetTrigger>
                             <SheetContent side="right">
+                                <SheetHeader>
+                                  <SheetTitle>Menu</SheetTitle>
+                                  <SheetDescription>
+                                    Navigate through Mevity's features.
+                                  </SheetDescription>
+                                </SheetHeader>
                                 <nav className="flex flex-col gap-4 text-lg mt-8">
                                     <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
                                     <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
@@ -237,4 +244,5 @@ export default function LandingPage() {
         </div>
     );
 }
+
 
