@@ -47,14 +47,14 @@ const StatCard = ({ title, value, icon: Icon, description }: { title: string; va
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
   return (
     <div className="container mx-auto p-6 md:p-8">
-       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-bold font-headline">Welcome back, {practitioner.name}!</h1>
           <p className="text-muted-foreground mt-1">
             Here's what's happening with your practice.
           </p>
         </div>
-        <Button asChild className="mt-4 md:mt-0">
+        <Button asChild className="w-full md:w-auto">
           <Link href={`/p/${practitioner.username}`}>View Public Profile</Link>
         </Button>
       </div>

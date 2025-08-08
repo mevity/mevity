@@ -53,12 +53,12 @@ export default function DashboardPage() {
   if (loading || authLoading) {
     return (
       <div className="container mx-auto p-6 md:p-8 space-y-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <Skeleton className="h-8 w-48" />
                 <Skeleton className="h-4 w-64 mt-2" />
             </div>
-            <Skeleton className="h-10 w-40 mt-4 md:mt-0" />
+            <Skeleton className="h-10 w-40" />
         </div>
         <DashboardStats.Skeleton />
         <Skeleton className="h-10 w-full" />

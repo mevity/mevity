@@ -45,30 +45,38 @@ export default function AvailabilityCard() {
           <h3 className="font-semibold text-lg">Weekly Hours</h3>
           <div className="space-y-3">
             {availability.map(({ day, available, start, end }) => (
-              <div key={day} className="grid grid-cols-[1fr_auto] items-center gap-4 p-3 rounded-lg bg-muted/50">
-                <div className="grid grid-cols-[100px_1fr] items-center gap-4">
+              <div key={day} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/50">
+                <div className="flex items-center justify-between w-full sm:w-auto">
                    <p className="font-medium">{day}</p>
-                   {available ? (
-                     <div className="flex items-center gap-2">
-                        <Input 
-                            type="time" 
-                            value={start} 
-                            onChange={e => handleAvailabilityChange(day, 'start', e.target.value)}
-                            className="w-full" />
-                        <span>-</span>
-                        <Input 
-                            type="time" 
-                            value={end} 
-                            onChange={e => handleAvailabilityChange(day, 'end', e.target.value)}
-                            className="w-full" />
-                     </div>
-                   ) : (
-                     <p className="text-muted-foreground text-sm">Unavailable</p>
-                   )}
+                   <Switch
+                      checked={available}
+                      onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
+                      className="sm:hidden"
+                    />
+                </div>
+                <div className="flex-1 w-full">
+                  {available ? (
+                    <div className="flex items-center gap-2">
+                      <Input 
+                          type="time" 
+                          value={start} 
+                          onChange={e => handleAvailabilityChange(day, 'start', e.target.value)}
+                          className="w-full" />
+                      <span>-</span>
+                      <Input 
+                          type="time" 
+                          value={end} 
+                          onChange={e => handleAvailabilityChange(day, 'end', e.target.value)}
+                          className="w-full" />
+                    </div>
+                  ) : (
+                    <p className="text-muted-foreground text-sm">Unavailable</p>
+                  )}
                 </div>
                 <Switch
                   checked={available}
                   onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
+                  className="hidden sm:flex"
                 />
               </div>
             ))}
@@ -90,7 +98,7 @@ export default function AvailabilityCard() {
                   <p className="font-medium">
                       {selectedDate ? selectedDate.toLocaleDateString() : 'Select a date'}
                   </p>
-                  <div className="flex items-center justify-center gap-2">
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
                     <Button variant="outline">Set Custom Hours</Button>
                     <Button variant="destructive" size="icon">
                         <Trash2 className="h-4 w-4"/>
