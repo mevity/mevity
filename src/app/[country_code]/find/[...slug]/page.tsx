@@ -236,8 +236,17 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <div className="container mx-auto p-6 md:p-8">
-            <RenderBreadcrumbs />
-            <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
+            <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} breadcrumbs={
+                <Breadcrumb>
+                    <BreadcrumbList>
+                        <BreadcrumbItem>
+                            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                        {breadcrumbs}
+                    </BreadcrumbList>
+                </Breadcrumb>
+            } />
         </div>
     );
   }

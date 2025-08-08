@@ -7,6 +7,7 @@ import { MapPin, ChevronRight } from 'lucide-react';
 import type { Country } from '@/lib/mock-data';
 import { useParams } from 'next/navigation';
 import { Skeleton } from '../ui/skeleton';
+import React from 'react';
 
 const createSlug = (text: string) => {
   if (!text) return '';
@@ -16,9 +17,10 @@ const createSlug = (text: string) => {
 interface LocationListProps {
   country: Country;
   modality: { name: string; slug: string };
+  breadcrumbs: React.ReactNode;
 }
 
-export default function LocationList({ country, modality }: LocationListProps) {
+export default function LocationList({ country, modality, breadcrumbs }: LocationListProps) {
   const params = useParams();
   const countryCode = params.country_code as string;
 
@@ -43,9 +45,12 @@ export default function LocationList({ country, modality }: LocationListProps) {
   return (
     <Card>
         <CardHeader className="bg-muted/30 p-8">
-             <Link href={`/${countryCode}/find`}>
-                <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
-            </Link>
+            <div className="flex justify-between items-center mb-4">
+                <Link href={`/${countryCode}/find`}>
+                    <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
+                </Link>
+                {breadcrumbs}
+            </div>
             <div className="flex items-center justify-between mt-2">
             <div>
                 <CardTitle className="text-3xl font-bold font-headline">Find {modality.name} in {country.name}</CardTitle>
