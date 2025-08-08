@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import type { Country } from '@/lib/mock-data';
 import { Skeleton } from '../ui/skeleton';
 import React from 'react';
@@ -62,7 +62,7 @@ export default function LocationList({ country, modality }: LocationListProps) {
                     <li key={state.name} className="border-b">
                     <Link href={`/${country.code}/find/${modality.slug}/${createSlug(state.name)}`} 
                         className="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                            {state.name}
+                            {state.name} ({state.code})
                     </Link>
                     </li>
                 ))}
