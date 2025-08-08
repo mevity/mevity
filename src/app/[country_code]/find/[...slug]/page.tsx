@@ -25,7 +25,7 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => createSlug(s.name) === stateSlug || s.code.toLowerCase() === stateSlug);
+    return country.states.find(s => createSlug(s.name) === stateSlug || createSlug(s.code) === stateSlug);
 }
 
 // Component for displaying a list of practitioners
