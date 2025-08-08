@@ -12,7 +12,7 @@ export default function PopularGroups() {
     const popularGroups = groups.slice(0, 3);
     const { isMember, toggleJoin } = useGroup();
 
-    const groupMembers = users.slice(0, 5);
+    const groupMembers = users.slice(0, 4);
 
     return (
         <section>
