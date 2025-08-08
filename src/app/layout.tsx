@@ -9,6 +9,7 @@ import { FollowProvider } from '@/contexts/FollowContext';
 import { GroupProvider } from '@/contexts/GroupContext';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { FriendProvider } from '@/contexts/FriendContext';
+import { BookmarkProvider } from '@/contexts/BookmarkContext';
 
 export const metadata: Metadata = {
   title: 'Mevity Connect',
@@ -41,12 +42,14 @@ export default function RootLayout({
             <FriendProvider>
               <FollowProvider>
                 <GroupProvider>
-                  <SidebarProvider>
-                    <Sidebar>
-                      <MainNav />
-                    </Sidebar>
-                    <SidebarInset>{children}</SidebarInset>
-                  </SidebarProvider>
+                  <BookmarkProvider>
+                    <SidebarProvider>
+                      <Sidebar>
+                        <MainNav />
+                      </Sidebar>
+                      <SidebarInset>{children}</SidebarInset>
+                    </SidebarProvider>
+                  </BookmarkProvider>
                 </GroupProvider>
               </FollowProvider>
             </FriendProvider>

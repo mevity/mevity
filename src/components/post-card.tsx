@@ -18,6 +18,7 @@ import CommentSection from './comment-section';
 import ParsedContent from './parsed-content';
 import { cn } from '@/lib/utils';
 import { useParams } from 'next/navigation';
+import { useBookmark } from '@/contexts/BookmarkContext';
 
 type PostCardProps = {
   post: Post;
@@ -30,6 +31,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(post.likes);
   const [comments, setComments] = useState<Comment[]>(post.comments);
+  const { isBookmarked, toggleBookmark } = useBookmark();
 
   const handleLike = () => {
     setIsLiked(!isLiked);
@@ -40,6 +42,9 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
     setComments([...comments, newComment]);
   }
 
+  const handleBookmark = () => {
+    toggleBookmark(post.id);
+  }
 
   const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
     const href = post.author.role === 'practitioner' 
@@ -118,9 +123,9 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
              <span className="text-sm font-semibold text-muted-foreground">{formatCount(comments.length)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={handleBookmark}>
             <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-                <Bookmark className="h-5 w-5" />
+                <Bookmark className={cn("h-5 w-5", isBookmarked(post.id) && "fill-current")} />
             </div>
           </Button>
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(7342)}</span>

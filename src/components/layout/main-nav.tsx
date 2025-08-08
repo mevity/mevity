@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Settings,
   Heart,
+  Bookmark,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -29,6 +30,7 @@ const navItems = [
   { href: '/feed', icon: Home, label: 'Feed' },
   { href: '/following', icon: UserCheck, label: 'Following' },
   { href: '/friends', icon: Users, label: 'Friends' },
+  { href: '/bookmarks', icon: Bookmark, label: 'Bookmarks' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/us/find', icon: Heart, label: 'Practitioners' },
