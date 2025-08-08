@@ -184,7 +184,9 @@ export default function CatchAllFindPage() {
     let newDescription = '';
     const newBreadcrumbs: React.ReactNode[] = [];
 
-    const [modalitySlug, locationSlug1, locationSlug2] = slug;
+    const modalitySlug = slug[0];
+    const locationSlug1 = slug[1];
+    const locationSlug2 = slug[2];
     const modalityName = toTitleCase(modalitySlug);
     
     // Base breadcrumbs
@@ -272,7 +274,9 @@ export default function CatchAllFindPage() {
     return notFound();
   }
   
-  const [modalitySlug, locationSlug1, locationSlug2] = slug;
+  const modalitySlug = slug[0];
+  const locationSlug1 = slug[1];
+  const locationSlug2 = slug[2];
   const modalityName = toTitleCase(modalitySlug);
 
   // Scenario 1: /us/find/yoga (Modality only)
