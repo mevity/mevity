@@ -62,6 +62,7 @@ DashboardStats.Skeleton = function DashboardStatsSkeleton() {
           </CardHeader>
           <CardContent>
             <Skeleton className="h-8 w-12" />
+             <Skeleton className="h-3 w-28 mt-1" />
           </CardContent>
         </Card>
       ))}
