@@ -48,9 +48,9 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
     <div className="container mx-auto p-6 md:p-8">
        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
         <div>
-          <h1 className="text-3xl font-bold font-headline">Practitioner Dashboard</h1>
+          <h1 className="text-3xl font-bold font-headline">Welcome back, {practitioner.name}!</h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, {practitioner.name}! Here's what's happening with your practice.
+            Here's what's happening with your practice.
           </p>
         </div>
         <Button asChild className="mt-4 md:mt-0">
