@@ -5,13 +5,13 @@ import { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { ArrowRight, Filter, Search, User, ChevronDown, Flame, Menu } from 'lucide-react';
+import { ArrowRight, Filter, Search, User, ChevronDown, Flame, Menu, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useRouter } from 'next/navigation';
-import { practitioners, allModalities } from '@/lib/mock-data';
+import { practitioners, allModalities, users } from '@/lib/mock-data';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetTrigger } from '@/components/ui/sheet';
 import ExploreByCategory from '@/components/landing/explore-by-category';
 import FeedPreview from '@/components/landing/feed-preview';
@@ -19,6 +19,7 @@ import PopularGroups from '@/components/landing/popular-groups';
 import UpcomingEvents from '@/components/landing/upcoming-events';
 import TrendingPractitioners from '@/components/landing/trending-practitioners';
 import LandingFooter from '@/components/landing/landing-footer';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 function LandingHeader() {
     return (
@@ -103,6 +104,7 @@ export default function LandingPage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [suggestions, setSuggestions] = useState<string[]>([]);
     const [isSuggestionsOpen, setIsSuggestionsOpen] = useState(false);
+    const heroUsers = users.slice(0, 5);
 
     const allSearchableTerms = useMemo(() => {
         const practitionerNames = practitioners.map(p => p.name);
@@ -169,6 +171,17 @@ export default function LandingPage() {
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
                                     </Button>
                                 </Link>
+                                <div className="flex items-center gap-3">
+                                    <div className="flex -space-x-2 overflow-hidden">
+                                        {heroUsers.map((user) => (
+                                            <Avatar key={user.id} className="inline-block h-8 w-8 rounded-full ring-2 ring-background">
+                                                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                                                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                            </Avatar>
+                                        ))}
+                                    </div>
+                                    <p className="text-sm">Loved by thousands<br/>around the world</p>
+                                </div>
                             </div>
                         </div>
                         <div className="w-full max-w-md justify-self-center md:justify-self-end">
@@ -255,3 +268,4 @@ export default function LandingPage() {
         </div>
     );
 }
+
