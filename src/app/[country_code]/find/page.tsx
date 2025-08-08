@@ -11,8 +11,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { allModalities } from '@/lib/mock-data';
 
 export default function PractitionersPage() {
+  // In a real app, this would be fetched from Firestore, e.g.:
+  // const modalities = await getDocs(collection(db, 'modalities'));
+  const modalities = allModalities;
+
   return (
     <div className="container mx-auto px-6 md:px-8">
       <div className="flex justify-between items-center py-6 md:py-8">
@@ -33,7 +38,7 @@ export default function PractitionersPage() {
         </Breadcrumb>
       </div>
       <div className="pb-6 md:pb-8">
-        <ModalityList />
+        <ModalityList modalities={modalities} />
       </div>
     </div>
   );

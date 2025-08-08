@@ -1,11 +1,12 @@
 
+
 'use client';
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { practitioners, type Country, type State, type Practitioner } from '@/lib/mock-data';
+import { practitioners, type Country, type State, type Practitioner, allModalities, Modality } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 import { useParams, notFound, useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
@@ -153,6 +154,9 @@ export default function CatchAllFindPage() {
   const countryCode = params.country_code as string;
   const slug = Array.isArray(params.slug) ? params.slug : (params.slug ? [params.slug] : []);
   
+  // In a real app, this would be fetched from Firestore
+  const modalities: Modality[] = allModalities;
+
   useEffect(() => {
     if (!countryCode) return;
 
@@ -188,7 +192,9 @@ export default function CatchAllFindPage() {
     const modalitySlug = slug[0];
     const locationSlug1 = slug[1];
     const locationSlug2 = slug[2];
-    const modalityName = toTitleCase(modalitySlug);
+    
+    const modality = modalities.find(m => m.id === modalitySlug);
+    const modalityName = modality?.name || toTitleCase(modalitySlug);
     
     // Base breadcrumbs
     newBreadcrumbs.push(
@@ -199,14 +205,16 @@ export default function CatchAllFindPage() {
 
     if (slug.length === 1) { // Modality
       newTitle = `Find ${modalityName} in ${country.name} – Mevity`;
-      newDescription = generateDescription({ modality: modalityName, region: country.name });
+      if (modality) {
+          newDescription = generateDescription({ modality: { name: modality.name, seo: modality.seo }, region: country.name });
+      }
       newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
       newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbPage>{modalityName}</BreadcrumbPage></BreadcrumbItem>);
     } else if (slug.length === 2) { // State
       const state = findStateBySlug(country, locationSlug1);
-      if (state) {
+      if (state && modality) {
         newTitle = `${modalityName} in ${state.name} – Mevity`;
-        newDescription = generateDescription({ modality: modalityName, region: state.name });
+        newDescription = generateDescription({ modality: { name: modality.name, seo: modality.seo }, region: state.name });
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
         newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
@@ -215,9 +223,9 @@ export default function CatchAllFindPage() {
     } else if (slug.length === 3) { // City
       const state = findStateByCode(country, locationSlug1);
       const cityName = toTitleCase(locationSlug2);
-      if (state) {
+      if (state && modality) {
         newTitle = `${modalityName} in ${cityName}, ${state.name} – Mevity`;
-        newDescription = generateDescription({ modality: modalityName, city: cityName, region: state.name });
+        newDescription = generateDescription({ modality: { name: modality.name, seo: modality.seo }, city: cityName, region: state.name });
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
         newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
@@ -230,7 +238,7 @@ export default function CatchAllFindPage() {
     if (newTitle) setPageTitle(newTitle);
     if (newDescription) setPageDescription(newDescription);
     if (newBreadcrumbs.length > 0) setBreadcrumbs(newBreadcrumbs);
-  }, [country, slug, countryCode]);
+  }, [country, slug, countryCode, modalities]);
 
   useEffect(() => {
       if (typeof document !== 'undefined') {
@@ -278,7 +286,8 @@ export default function CatchAllFindPage() {
   const modalitySlug = slug[0];
   const locationSlug1 = slug[1];
   const locationSlug2 = slug[2];
-  const modalityName = toTitleCase(modalitySlug);
+  const modality = modalities.find(m => m.id === modalitySlug);
+  const modalityName = modality?.name || toTitleCase(modalitySlug);
 
   // Scenario 1: /us/find/yoga (Modality only)
   // Shows list of states/regions for that modality

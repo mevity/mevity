@@ -1,127 +1,38 @@
 
+
 'use client';
 
 import { useEffect, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useParams } from 'next/navigation';
+import type { Modality } from '@/lib/mock-data';
+import Link from 'next/link';
 
-const modalitiesData = [
-    {
-    category: 'Holistic & Alternative Medicine',
-    items: [
-      'Ayurvedic Practitioners',
-      'Ayurvedic Bodyworkers',
-      'Traditional Chinese Medicine Practitioners',
-      'Acupuncturists',
-      'Naturopaths',
-      'Homeopaths',
-      'Herbalists',
-      'Integrative Medicine Practitioners',
-      'Functional Medicine Practitioners',
-      'Tibetan Medicine Practitioners',
-    ],
-  },
-  {
-    category: 'Mind-Body & Movement Therapies',
-    items: [
-      'Meditation Teachers',
-      'Yoga Instructors',
-      'Pilates',
-      'Tai Chi & Qigong Instructors',
-      'Breathwork Facilitators',
-      'Somatic Therapists',
-    ],
-  },
-  {
-    category: 'Energy Healing & Spiritual Therapies',
-    items: [
-      'Reiki Practitioners',
-      'Pranic Healing Practitioners',
-      'Crystal Healers',
-      'Sound Healers',
-      'Polarity Therapists',
-      'Reflexologists',
-    ],
-  },
-  {
-    category: 'Massage & Bodywork Therapies',
-    items: [
-      'Massage Therapists',
-      'Swedish Massage Therapists',
-      'Deep Tissue Massage Therapists',
-      'Sports Massage Therapists',
-      'Thai Massage Therapists',
-      'Cupping Therapists',
-      'Acupressure Therapists',
-      'Craniosacral Therapists',
-      'Rolfing Practitioners',
-      'Bowen Therapists',
-      'Myofascial Release Therapists',
-      'Trigger Point Release Therapists',
-    ],
-  },
-  {
-    category: 'Chiropractic & Osteopathy',
-    items: [
-      'Chiropractors',
-      'Osteopaths',
-      'Physical Therapists',
-      'Alexander Technique Teachers',
-      'Feldenkrais Practitioners',
-    ],
-  },
-  {
-    category: 'Nutrition & Herbal Therapies',
-    items: [
-      'Aromatherapists',
-      'Flower Essence Therapists',
-      'Nutritionists',
-      'Functional Nutritionists',
-      'Ayurvedic Nutritionists',
-      'Dietitians',
-      'Weight Loss Coaches',
-      'Allergy Specialists',
-    ],
-  },
-   {
-    category: 'Counseling & Mental Health',
-    items: [
-      'Counselors',
-      'Psychologists',
-      'Psychotherapists',
-      'Hypnotherapists',
-    ],
-  },
-  {
-    category: 'Holistic Coaching & Wellness',
-    items: [
-      'Life Coaches',
-      'Health Coaches',
-      'Wellness Coaches',
-      'Relationship Coaches',
-      'NLP Coaches',
-      'Spiritual Coaches',
-    ],
-  },
-  {
-    category: 'Pregnancy & Child Wellness Services',
-    items: [
-      'Prenatal Educators',
-      'Doulas',
-      'Prenatal Yoga Instructors',
-      'Infant Massage Therapists',
-    ],
-  },
-];
+interface ModalityListProps {
+    modalities: Modality[];
+}
 
 const createSlug = (text: string) => {
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
-export default function ModalityList() {
+export default function ModalityList({ modalities }: ModalityListProps) {
     const params = useParams();
     const countryCode = params.country_code as string || 'us';
-    const sections = useMemo(() => modalitiesData.map(m => ({ heading: m.category, items: m.items })), []);
+
+    const sections = useMemo(() => {
+        const grouped: Record<string, Modality[]> = {};
+        modalities.forEach(m => {
+            if (!grouped[m.category]) {
+                grouped[m.category] = [];
+            }
+            grouped[m.category].push(m);
+        });
+        return Object.entries(grouped).map(([category, items]) => ({
+            heading: category,
+            items: items.map(item => ({ name: item.name, slug: item.id }))
+        }));
+    }, [modalities]);
 
     const balanceModalities = useCallback(async (sections, {
         maxShortfallLines = 3,
@@ -149,14 +60,14 @@ export default function ModalityList() {
         };
         const cols = getColumnCount();
 
-        const sectionHTML = (s: { heading: string, items: string[]}) => `
+        const sectionHTML = (s: { heading: string, items: {name: string, slug: string}[]}) => `
             <div class="section mb-6 break-inside-avoid">
                 <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
                 <ul class="space-y-0">
                     ${(s.items || []).map(i => `
                         <li class="border-b border-border">
-                             <a href="/${countryCode}/find/${createSlug(i)}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                                ${i}
+                             <a href="/${countryCode}/find/${i.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                ${i.name}
                             </a>
                         </li>`).join('')}
                 </ul>
