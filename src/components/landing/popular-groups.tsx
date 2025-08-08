@@ -23,7 +23,7 @@ export default function PopularGroups() {
                 {popularGroups.map(group => (
                     <Card key={group.id} className="flex flex-col">
                         <CardHeader>
-                            <CardTitle>{group.name}</CardTitle>
+                            <h3 className="font-semibold text-lg">{group.name}</h3>
                         </CardHeader>
                         <CardContent className="flex-grow">
                             <div className="flex items-center text-sm text-muted-foreground">
