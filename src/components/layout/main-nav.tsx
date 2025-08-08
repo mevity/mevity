@@ -31,7 +31,7 @@ const navItems = [
   { href: '/friends', icon: Users, label: 'Friends' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
-  { href: '/find', icon: Heart, label: 'Practitioners' },
+  { href: '/us/find', icon: Heart, label: 'Practitioners' },
   { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
 ];
 

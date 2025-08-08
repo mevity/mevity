@@ -14,7 +14,7 @@ import { useParams } from 'next/navigation';
 export default function LocationList() {
   const params = useParams();
   const countryCode = params.country_code as string || 'us';
-  const [selectedCountry, setSelectedCountry] = useState<Country>(countries.find(c => c.code === countryCode) || countries[0]);
+  const selectedCountry = countries.find(c => c.code === countryCode) || countries[0];
 
   return (
     <Card>
@@ -38,7 +38,7 @@ export default function LocationList() {
               {countries.map((country) => (
                 <Link href={`/${country.code}/find?tab=locations`} key={country.code}>
                   <Button
-                    variant={selectedCountry.name === country.name ? 'default' : 'outline'}
+                    variant={selectedCountry.code === country.code ? 'default' : 'outline'}
                     className="rounded-full"
                   >
                     {country.name}
