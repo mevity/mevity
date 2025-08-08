@@ -24,6 +24,7 @@ import {
 import React from 'react';
 import Head from 'next/head';
 import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
+import { generateDescription } from '@/lib/seo-utils';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -198,14 +199,14 @@ export default function CatchAllFindPage() {
 
     if (slug.length === 1) { // Modality
       newTitle = `Find ${modalityName} in ${country.name} – Mevity`;
-      newDescription = `Find top ${modalityName.toLowerCase()} classes and instructors across ${country.name}. Explore styles, join sessions, and connect with certified ${modalityName.toLowerCase()} teachers near you.`;
+      newDescription = generateDescription({ modality: modalityName, region: country.name });
       newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
       newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbPage>{modalityName}</BreadcrumbPage></BreadcrumbItem>);
     } else if (slug.length === 2) { // State
       const state = findStateBySlug(country, locationSlug1);
       if (state) {
         newTitle = `${modalityName} in ${state.name} – Mevity`;
-        newDescription = `Discover skilled ${modalityName.toLowerCase()} in ${state.name}. Book relaxation, remedial, or sports massage with trusted local professionals.`;
+        newDescription = generateDescription({ modality: modalityName, region: state.name });
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
         newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
@@ -216,7 +217,7 @@ export default function CatchAllFindPage() {
       const cityName = toTitleCase(locationSlug2);
       if (state) {
         newTitle = `${modalityName} in ${cityName}, ${state.name} – Mevity`;
-        newDescription = `Connect with experienced ${modalityName.toLowerCase()} in ${cityName}, ${state.name}. Book treatments to support pain relief, balance, and overall wellness.`;
+        newDescription = generateDescription({ modality: modalityName, city: cityName, region: state.name });
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
         newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
         newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
@@ -329,8 +330,8 @@ export default function CatchAllFindPage() {
       return (
         <div className="container mx-auto px-6 md:px-8">
             <div className="flex justify-between items-center py-8">
-                <Link href={backLinkUrl}>
-                    <p className="text-sm text-muted-foreground hover:text-foreground">{backLinkText}</p>
+                 <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
+                    {backLinkText}
                 </Link>
                 <RenderBreadcrumbs />
             </div>
@@ -357,8 +358,8 @@ export default function CatchAllFindPage() {
     return (
         <div className="container mx-auto px-6 md:px-8">
              <div className="flex justify-between items-center py-8">
-                <Link href={backLinkUrl}>
-                    <p className="text-sm text-muted-foreground hover:text-foreground">{backLinkText}</p>
+                <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
+                    {backLinkText}
                 </Link>
                 <RenderBreadcrumbs />
             </div>
