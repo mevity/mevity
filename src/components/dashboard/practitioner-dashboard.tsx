@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -8,28 +9,48 @@ import { Calendar, Users, Eye, DollarSign, FileText } from 'lucide-react';
 import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts';
 import AvailabilityCard from './availability-card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type PractitionerDashboardProps = {
   practitioner: Practitioner;
 };
 
 const chartData = [
-  { month: "January", views: 186 },
-  { month: "February", views: 305 },
-  { month: "March", views: 237 },
-  { month: "April", views: 280 },
-  { month: "May", views: 209 },
-  { month: "June", views: 214 },
+    { month: "Jan", views: 186, revenue: 80, followers: 20, bookings: 5 },
+    { month: "Feb", views: 305, revenue: 90, followers: 30, bookings: 8 },
+    { month: "Mar", views: 237, revenue: 120, followers: 45, bookings: 12 },
+    { month: "Apr", views: 280, revenue: 150, followers: 50, bookings: 15 },
+    { month: "May", views: 209, revenue: 130, followers: 60, bookings: 14 },
+    { month: "Jun", views: 214, revenue: 180, followers: 75, bookings: 18 },
+    { month: "Jul", views: 350, revenue: 220, followers: 80, bookings: 20 },
+    { month: "Aug", views: 420, revenue: 250, followers: 95, bookings: 25 },
+    { month: "Sep", views: 380, revenue: 230, followers: 100, bookings: 22 },
+    { month: "Oct", views: 450, revenue: 280, followers: 120, bookings: 28 },
+    { month: "Nov", views: 400, revenue: 260, followers: 130, bookings: 26 },
+    { month: "Dec", views: 500, revenue: 300, followers: 150, bookings: 30 },
 ]
 
-const chartConfig = {
+const chartConfigs = {
   views: {
     label: "Page Views",
-    color: "hsl(var(--primary))",
+    color: "hsl(var(--chart-2))",
   },
-} satisfies ChartConfig;
+  revenue: {
+    label: "Revenue",
+    color: "hsl(var(--chart-1))",
+  },
+  followers: {
+    label: "Followers",
+    color: "hsl(var(--chart-3))",
+  },
+  bookings: {
+    label: "Bookings",
+    color: "hsl(var(--chart-4))",
+  },
+} satisfies Record<string, ChartConfig[string]>;
+
 
 const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType, description: string }) => (
     <Card>
@@ -45,6 +66,19 @@ const StatCard = ({ title, value, icon: Icon, description }: { title: string; va
 );
 
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
+    const [activeMetric, setActiveMetric] = useState<keyof typeof chartConfigs>('views');
+
+    const chartConfig: ChartConfig = {
+        [activeMetric]: chartConfigs[activeMetric]
+    };
+
+    const metricLabels = {
+        views: 'Page Views',
+        revenue: 'Total Revenue',
+        followers: 'Total Followers',
+        bookings: 'Total Bookings',
+    };
+
   return (
     <div className="container mx-auto p-6 md:p-8">
        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -76,20 +110,35 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
 
         <TabsContent value="overview" className="mt-6">
              <Card>
-              <CardHeader>
-                <CardTitle>Profile Performance</CardTitle>
-                <CardDescription>
-                  Showing total page views for the last 6 months
-                </CardDescription>
+              <CardHeader className="flex-row items-center justify-between gap-4">
+                <div className="space-y-1.5">
+                    <CardTitle>Profile Performance</CardTitle>
+                    <CardDescription>
+                      Showing {metricLabels[activeMetric]} for the last 12 months
+                    </CardDescription>
+                </div>
+                <Select value={activeMetric} onValueChange={(value) => setActiveMetric(value as keyof typeof chartConfigs)}>
+                    <SelectTrigger className="w-[180px]">
+                        <SelectValue placeholder="Select metric" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="views">Page Views</SelectItem>
+                        <SelectItem value="revenue">Total Revenue</SelectItem>
+                        <SelectItem value="followers">Total Followers</SelectItem>
+                        <SelectItem value="bookings">Total Bookings</SelectItem>
+                    </SelectContent>
+                </Select>
               </CardHeader>
               <CardContent>
-                <ChartContainer config={chartConfig}>
-                  <AreaChart
+                <ChartContainer config={chartConfig} className="h-[300px] w-full">
+                  <BarChart
                     accessibilityLayer
                     data={chartData}
                     margin={{
-                      left: 12,
-                      right: 12,
+                      top: 20,
+                      right: 20,
+                      bottom: 20,
+                      left: 20,
                     }}
                   >
                     <CartesianGrid vertical={false} />
@@ -98,34 +147,23 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                       tickLine={false}
                       axisLine={false}
                       tickMargin={8}
-                      tickFormatter={(value) => value.slice(0, 3)}
+                    />
+                    <YAxis
+                      tickLine={false}
+                      axisLine={false}
+                      tickMargin={8}
+                      width={30}
                     />
                     <ChartTooltip
                       cursor={false}
                       content={<ChartTooltipContent indicator="dot" />}
                     />
-                    <defs>
-                        <linearGradient id="fillViews" x1="0" y1="0" x2="0" y2="1">
-                        <stop
-                            offset="5%"
-                            stopColor="var(--color-views)"
-                            stopOpacity={0.8}
-                        />
-                        <stop
-                            offset="95%"
-                            stopColor="var(--color-views)"
-                            stopOpacity={0.1}
-                        />
-                        </linearGradient>
-                    </defs>
-                    <Area
-                      dataKey="views"
-                      type="natural"
-                      fill="url(#fillViews)"
-                      stroke="var(--color-views)"
-                      stackId="a"
+                    <Bar
+                      dataKey={activeMetric}
+                      fill={`var(--color-${activeMetric})`}
+                      radius={4}
                     />
-                  </AreaChart>
+                  </BarChart>
                 </ChartContainer>
               </CardContent>
             </Card>
