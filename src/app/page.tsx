@@ -172,9 +172,9 @@ export default function LandingPage() {
                                     </Button>
                                 </Link>
                                 <div className="flex items-center gap-3">
-                                    <div className="flex -space-x-2 overflow-hidden">
+                                    <div className="flex -space-x-2">
                                         {heroUsers.map((user) => (
-                                            <Avatar key={user.id} className="inline-block h-8 w-8 rounded-full ring-2 ring-background">
+                                            <Avatar key={user.id} className="inline-block h-10 w-10 rounded-full ring-2 ring-background">
                                                 <AvatarImage src={user.avatarUrl} alt={user.name} />
                                                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                                             </Avatar>
@@ -268,4 +268,5 @@ export default function LandingPage() {
         </div>
     );
 }
+
 
