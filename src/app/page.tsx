@@ -163,11 +163,6 @@ export default function LandingPage() {
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
                                     </Button>
                                 </Link>
-                                <Link href="/us/find">
-                                    <Button size="lg" variant="ghost" className="text-white hover:text-white hover:bg-white/10 font-semibold text-base w-full sm:w-auto">
-                                        Find a Practitioner
-                                    </Button>
-                                </Link>
                             </div>
                         </div>
                         <div className="w-full max-w-md justify-self-center md:justify-self-end">
@@ -244,5 +239,7 @@ export default function LandingPage() {
         </div>
     );
 }
+
+    
 
     
