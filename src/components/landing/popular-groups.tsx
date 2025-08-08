@@ -16,7 +16,7 @@ export default function PopularGroups() {
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-3xl font-bold font-headline">Popular Groups</h2>
                 <Link href="/groups" passHref>
-                    <Button variant="ghost">Browse groups <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button variant="ghost" className="group">Browse groups <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></Button>
                 </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

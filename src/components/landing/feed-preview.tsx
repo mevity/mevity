@@ -34,7 +34,7 @@ export default function FeedPreview() {
             <div className="flex justify-between items-center mb-6">
                 <h2 className="text-3xl font-bold font-headline">Your Feed Preview</h2>
                 <Link href="/feed" passHref>
-                    <Button variant="ghost">Open full feed <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button variant="ghost" className="group">Open full feed <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></Button>
                 </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
