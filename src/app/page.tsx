@@ -69,7 +69,7 @@ export default function LandingPage() {
              <div className="relative">
                 <div className="absolute inset-0">
                     <Image
-                        src="https://i.ibb.co/3kCbcC9/image.png"
+                        src="https://placehold.co/1920x1080.png"
                         alt="Woman smiling"
                         fill
                         className="object-cover"

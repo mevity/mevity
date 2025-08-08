@@ -66,7 +66,7 @@ export function UserProfileForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <div className="flex items-center gap-4">
             <Avatar className='h-20 w-20'>
-                <AvatarImage src='https://i.ibb.co/3kCbcC9/image.png' />
+                <AvatarImage src='https://placehold.co/100x100.png' />
                 <AvatarFallback>JD</AvatarFallback>
             </Avatar>
             <Button>Change Photo</Button>

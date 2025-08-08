@@ -52,7 +52,7 @@ function PostSettingsDialog({
         <div className="py-4 space-y-6">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
-              <AvatarImage src="https://i.ibb.co/3kCbcC9/image.png" alt="Jane Doe" />
+              <AvatarImage src="https://placehold.co/100x100.png" alt="Jane Doe" />
               <AvatarFallback>JD</AvatarFallback>
             </Avatar>
             <div>
@@ -136,7 +136,7 @@ export default function CreatePost() {
           <Card className="p-4 cursor-pointer hover:bg-muted/50 transition-colors">
             <div className="flex items-center gap-4">
               <Avatar>
-                <AvatarImage src="https://i.ibb.co/3kCbcC9/image.png" alt="Jane Doe" />
+                <AvatarImage src="https://placehold.co/100x100.png" alt="Jane Doe" />
                 <AvatarFallback>JD</AvatarFallback>
               </Avatar>
               <div className="w-full text-left text-muted-foreground">
@@ -149,7 +149,7 @@ export default function CreatePost() {
           <DialogHeader>
             <div className="flex items-center gap-3">
               <Avatar>
-                <AvatarImage src="https://i.ibb.co/3kCbcC9/image.png" alt="Jane Doe" />
+                <AvatarImage src="https://placehold.co/100x100.png" alt="Jane Doe" />
                 <AvatarFallback>JD</AvatarFallback>
               </Avatar>
               <div>

@@ -51,7 +51,7 @@ export function UserNav() {
           className="relative h-auto w-full justify-start gap-2 p-2 text-left"
         >
           <Avatar className="h-8 w-8">
-            <AvatarImage src={user.photoURL || "https://i.ibb.co/3kCbcC9/image.png"} alt={user.displayName || "User"} />
+            <AvatarImage src={user.photoURL || "https://placehold.co/100x100.png"} alt={user.displayName || "User"} />
             <AvatarFallback>{user.email?.charAt(0).toUpperCase()}</AvatarFallback>
           </Avatar>
           <div className="group-data-[collapsible=icon]:hidden">

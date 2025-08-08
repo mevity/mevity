@@ -22,7 +22,7 @@ export default function CommentSection({ comments: initialComments }: CommentSec
         id: `c${Date.now()}`,
         author: {
           name: 'Jane Doe', // This would be the current logged-in user
-          avatarUrl: 'https://i.ibb.co/3kCbcC9/image.png',
+          avatarUrl: 'https://placehold.co/100x100.png',
         },
         content: newComment.trim(),
         createdAt: 'Just now',
@@ -54,7 +54,7 @@ export default function CommentSection({ comments: initialComments }: CommentSec
 
         <div className="flex items-center gap-3 pt-4">
           <Avatar className="h-8 w-8">
-            <AvatarImage src="https://i.ibb.co/3kCbcC9/image.png" alt="Jane Doe" />
+            <AvatarImage src="https://placehold.co/100x100.png" alt="Jane Doe" />
             <AvatarFallback>JD</AvatarFallback>
           </Avatar>
           <Input
