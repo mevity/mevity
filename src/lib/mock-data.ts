@@ -4,6 +4,7 @@
 
 
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -129,18 +130,6 @@ export type Modality = {
     goals: string[];
   };
 };
-
-
-export const popularModalities = [
-    "Yoga",
-    "Meditation",
-    "Acupuncture",
-    "Massage Therapy",
-    "Reiki",
-    "Naturopathy",
-    "Bowen Therapists"
-]
-
 
 export const users: User[] = [
   {

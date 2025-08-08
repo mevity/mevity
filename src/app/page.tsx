@@ -12,8 +12,8 @@ import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useRouter } from 'next/navigation';
-import { practitioners, popularModalities as popularTopics } from '@/lib/mock-data';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { practitioners, allModalities } from '@/lib/mock-data';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 
 function LandingHeader() {
     return (
@@ -102,7 +102,8 @@ export default function LandingPage() {
     const allSearchableTerms = useMemo(() => {
         const practitionerNames = practitioners.map(p => p.name);
         const practitionerSpecialties = [...new Set(practitioners.map(p => p.specialty))];
-        return [...new Set([...practitionerNames, ...practitionerSpecialties, ...popularTopics])];
+        const modalityNames = allModalities.map(m => m.name);
+        return [...new Set([...practitionerNames, ...practitionerSpecialties, ...modalityNames])];
     }, []);
 
     useEffect(() => {
@@ -244,5 +245,4 @@ export default function LandingPage() {
         </div>
     );
 }
-
 
