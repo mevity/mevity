@@ -9,6 +9,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import type { Practitioner } from '@/lib/mock-data';
+import { useAuth } from '@/contexts/AuthContext';
+import { useToast } from '@/hooks/use-toast';
+import { db } from '@/lib/firebase';
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { Loader2 } from 'lucide-react';
 
 type BookingWidgetProps = {
   practitioner: Practitioner;
@@ -32,6 +37,9 @@ export default function BookingWidget({ practitioner, isOpen, onOpenChange }: Bo
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
   const [selectedTime, setSelectedTime] = useState<string | undefined>();
   const [step, setStep] = useState(1);
+  const [isBooking, setIsBooking] = useState(false);
+  const { user } = useAuth();
+  const { toast } = useToast();
 
   const selectedService = services.find(s => s.id === selectedServiceId);
 
@@ -43,16 +51,53 @@ export default function BookingWidget({ practitioner, isOpen, onOpenChange }: Bo
     }
   }
 
-  const handleBook = () => {
-    // Final booking logic here
-    console.log({
-      practitionerId: practitioner.id,
-      serviceId: selectedServiceId,
-      date: selectedDate?.toDateString(),
-      time: selectedTime,
-      price: selectedService?.price
-    });
-    onOpenChange(false); // Close dialog on completion
+  const handleBook = async () => {
+    if (!user) {
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Error',
+        description: 'You must be logged in to book a session.',
+      });
+      return;
+    }
+    if (!selectedService || !selectedDate || !selectedTime) {
+        toast({
+            variant: 'destructive',
+            title: 'Missing Information',
+            description: 'Please ensure all booking details are selected.',
+        });
+        return;
+    }
+
+    setIsBooking(true);
+    try {
+      await addDoc(collection(db, 'bookings'), {
+        userId: user.uid,
+        practitionerId: practitioner.id,
+        practitionerName: practitioner.name,
+        serviceId: selectedService.id,
+        serviceName: selectedService.name,
+        date: selectedDate.toISOString().split('T')[0], // Store date as YYYY-MM-DD
+        time: selectedTime,
+        price: selectedService.price,
+        status: 'confirmed',
+        createdAt: serverTimestamp(),
+      });
+      toast({
+        title: 'Booking Confirmed!',
+        description: `Your session with ${practitioner.name} is scheduled.`,
+      });
+      onOpenChange(false);
+    } catch (error) {
+      console.error("Booking error:", error);
+      toast({
+        variant: 'destructive',
+        title: 'Booking Failed',
+        description: 'There was a problem confirming your booking. Please try again.',
+      });
+    } finally {
+        setIsBooking(false);
+    }
   }
   
   const reset = () => {
@@ -148,13 +193,16 @@ export default function BookingWidget({ practitioner, isOpen, onOpenChange }: Bo
 
         <DialogFooter>
             {step > 1 && (
-                <Button variant="outline" onClick={() => setStep(step - 1)}>Back</Button>
+                <Button variant="outline" onClick={() => setStep(step - 1)} disabled={isBooking}>Back</Button>
             )}
             {step < 3 && (
                 <Button onClick={handleNextStep} disabled={(step === 1 && !selectedServiceId) || (step === 2 && (!selectedDate || !selectedTime))}>Next</Button>
             )}
             {step === 3 && (
-                <Button onClick={handleBook}>Confirm & Book</Button>
+                <Button onClick={handleBook} disabled={isBooking}>
+                  {isBooking && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {isBooking ? 'Confirming...' : 'Confirm & Book'}
+                </Button>
             )}
         </DialogFooter>
       </DialogContent>

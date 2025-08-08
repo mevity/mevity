@@ -18,10 +18,11 @@ This file tracks our progress against the project vision and roadmap.
 - [x] Implement friend request/follow functionality on user/practitioner profiles.
 - [x] Implement a functional "Courses" tab on practitioner profiles.
 - [x] Implement a functional "Events" tab on practitioner profiles.
+- [x] Enable the "Book a Session" widget with full functionality.
 
 ## 🚧 Up Next: Finalize Offerings
 
-- [ ] Enable the "Book a Session" widget with full functionality.
+- [ ] Add a user-facing dashboard to view upcoming bookings.
 
 ## 🚀 Future Milestones
 
@@ -36,4 +37,3 @@ This file tracks our progress against the project vision and roadmap.
 - [ ] Build out real-time notifications.
 - [ ] Implement direct messaging between users.
 - [ ] Add interactive features to groups (polls, Q&A).
-
