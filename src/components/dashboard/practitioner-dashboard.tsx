@@ -211,10 +211,10 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                     />
                     {activeMetric === 'engagement' ? (
                         <>
-                            <Bar dataKey="views" fill="var(--color-views)" radius={4} stackId="a" />
-                            <Bar dataKey="likes" fill="var(--color-likes)" radius={4} stackId="a" />
-                            <Bar dataKey="comments" fill="var(--color-comments)" radius={4} stackId="a" />
-                            <Bar dataKey="shares" fill="var(--color-shares)" radius={4} stackId="a" />
+                            <Bar dataKey="views" fill="var(--color-views)" radius={4} />
+                            <Bar dataKey="likes" fill="var(--color-likes)" radius={4} />
+                            <Bar dataKey="comments" fill="var(--color-comments)" radius={4} />
+                            <Bar dataKey="shares" fill="var(--color-shares)" radius={4} />
                         </>
                     ) : (
                         <Bar
