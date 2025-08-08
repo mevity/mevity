@@ -63,8 +63,8 @@ export default function CountrySelector() {
           <Image
             src={currentCountry.flagUrl}
             alt={`${currentCountry.name} flag`}
-            width={28}
-            height={20}
+            width={25}
+            height={18}
             className="rounded-[3px]"
           />
           <span>{currentCountry.name}</span>
@@ -82,8 +82,8 @@ export default function CountrySelector() {
                 <Image
                 src={country.flagUrl}
                 alt={`${country.name} flag`}
-                width={28}
-                height={20}
+                width={25}
+                height={18}
                 className="rounded-[3px]"
                 />
                 <span>{country.name}</span>
@@ -94,4 +94,5 @@ export default function CountrySelector() {
     </DropdownMenu>
   );
 }
+
 
