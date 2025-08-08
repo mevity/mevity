@@ -37,6 +37,8 @@ const navItems = [
 
 export default function MainNav() {
   const pathname = usePathname();
+  const params = usePathname();
+  const countryCode = params.split('/')[1] || 'us';
 
   const isFindActive = (href: string) => {
     if (href.endsWith('/find')) {
@@ -44,6 +46,8 @@ export default function MainNav() {
     }
     return pathname === href;
   }
+  
+  const practitionerLink = `/us/find`;
 
   return (
     <>
@@ -66,23 +70,26 @@ export default function MainNav() {
       </div>
       <SidebarContent>
         <SidebarMenu>
-          {navItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-              <SidebarMenuButton
-                asChild
-                size="lg"
-                isActive={isFindActive(item.href)}
-                tooltip={{
-                  children: item.label,
-                }}
-              >
-                <Link href={item.href}>
-                  <item.icon className="h-5 w-5" />
-                  <span>{item.label}</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {navItems.map((item) => {
+            const href = item.href === '/us/find' ? practitionerLink : item.href;
+            return (
+                <SidebarMenuItem key={item.href}>
+                <SidebarMenuButton
+                    asChild
+                    size="lg"
+                    isActive={isFindActive(href)}
+                    tooltip={{
+                    children: item.label,
+                    }}
+                >
+                    <Link href={href}>
+                    <item.icon className="h-5 w-5" />
+                    <span>{item.label}</span>
+                    </Link>
+                </SidebarMenuButton>
+                </SidebarMenuItem>
+            )
+          })}
         </SidebarMenu>
       </SidebarContent>
       <SidebarFooter>
