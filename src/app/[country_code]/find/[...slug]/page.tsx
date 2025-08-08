@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import React from 'react';
 import Head from 'next/head';
+import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -45,7 +46,7 @@ const findStateByCode = (country: Country, stateCode: string): State | undefined
 }
 
 // Component for displaying a list of practitioners
-function PractitionerResults({ title }: { title: string }) {
+function PractitionerResults({ title, loading }: { title: string, loading: boolean }) {
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
   const filteredPractitioners = practitioners;
@@ -94,40 +95,44 @@ function PractitionerResults({ title }: { title: string }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredPractitioners.map((p) => (
-          <Card key={p.id} className="flex flex-col p-4">
-            <CardHeader className="items-center text-center">
-              <Avatar className="h-24 w-24 mb-4">
-                <AvatarImage src={p.avatarUrl} alt={p.name} />
-                <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-              <CardTitle>{p.name}</CardTitle>
-              <CardDescription>{p.specialty}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <p className="text-muted-foreground text-sm text-center">
-                {p.bio}
-              </p>
-              <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                <div className="text-center">
-                  <p className="font-bold">{p.followers.toLocaleString()}</p>
-                  <p className="text-muted-foreground">Followers</p>
+        {loading ? (
+            Array.from({ length: 6 }).map((_, i) => <PractitionerCardSkeleton key={i} />)
+        ) : (
+            filteredPractitioners.map((p) => (
+            <Card key={p.id} className="flex flex-col p-4">
+                <CardHeader className="items-center text-center">
+                <Avatar className="h-24 w-24 mb-4">
+                    <AvatarImage src={p.avatarUrl} alt={p.name} />
+                    <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <CardTitle>{p.name}</CardTitle>
+                <CardDescription>{p.specialty}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                <p className="text-muted-foreground text-sm text-center">
+                    {p.bio}
+                </p>
+                <div className="flex justify-center items-center gap-4 mt-4 text-sm">
+                    <div className="text-center">
+                    <p className="font-bold">{p.followers.toLocaleString()}</p>
+                    <p className="text-muted-foreground">Followers</p>
+                    </div>
+                    <div className="text-center">
+                    <div className="flex items-center justify-center font-bold">
+                        {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
+                    </div>
+                    <p className="text-muted-foreground">Rating</p>
+                    </div>
                 </div>
-                <div className="text-center">
-                  <div className="flex items-center justify-center font-bold">
-                    {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
-                  </div>
-                  <p className="text-muted-foreground">Rating</p>
+                </CardContent>
+                <div className="p-6 pt-0 flex items-center gap-2">
+                <Link href={`/p/${p.username}`} passHref className="flex-1">
+                    <Button className="w-full rounded-full">View Profile</Button>
+                </Link>
                 </div>
-              </div>
-            </CardContent>
-            <div className="p-6 pt-0 flex items-center gap-2">
-              <Link href={`/p/${p.username}`} passHref className="flex-1">
-                <Button className="w-full rounded-full">View Profile</Button>
-              </Link>
-            </div>
-          </Card>
-        ))}
+            </Card>
+            ))
+        )}
       </div>
     </>
   );
@@ -253,8 +258,14 @@ export default function CatchAllFindPage() {
     </Breadcrumb>
   );
 
-  if (loading) {
-    return <div className="container mx-auto px-6 md:px-8 py-8">Loading...</div>;
+  if (loading && !country) {
+    return (
+        <div className="container mx-auto px-6 md:px-8">
+            <div className="py-8">
+                <LocationList country={null} modality={{name: 'practitioners', slug: ''}} />
+            </div>
+        </div>
+    );
   }
   
   if (!country) {
@@ -269,7 +280,7 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <div className="container mx-auto px-6 md:px-8">
-            <div className="flex justify-between items-center py-8">
+             <div className="flex justify-between items-center py-8">
                 <Link href={`/${countryCode}/find`}>
                     <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
                 </Link>
@@ -283,8 +294,29 @@ export default function CatchAllFindPage() {
   }
   
   const state = slug.length === 2 ? findStateBySlug(country, locationSlug1) : findStateByCode(country, locationSlug1);
-  const backLinkText = slug.length === 3 && state ? `← Back to ${modalityName} in ${state.name}` : `← Back to ${modalityName}`;
-  const backLinkUrl = slug.length === 3 && state ? `/${countryCode}/find/${modalitySlug}/${createSlug(state.name)}` : `/${countryCode}/find/${modalitySlug}`;
+  
+  const getBackLink = () => {
+    if (slug.length === 2) { // state page
+        return {
+            text: `← Back to all modalities`,
+            url: `/${countryCode}/find`
+        }
+    }
+     if (slug.length === 3 && state) { // city page
+         return {
+            text: `← Back to ${modalityName} in ${state.name}`,
+            url: `/${countryCode}/find/${modalitySlug}/${createSlug(state.name)}`
+        }
+    }
+    // practitioner results page
+    return {
+        text: `← Back to ${modalityName}`,
+        url: `/${countryCode}/find/${modalitySlug}`
+    }
+  }
+
+  const { text: backLinkText, url: backLinkUrl } = getBackLink();
+  
 
   // Scenario 2: /us/find/yoga/california (Modality and State SLUG)
   // Shows list of cities for that state/modality
@@ -327,7 +359,7 @@ export default function CatchAllFindPage() {
                 <RenderBreadcrumbs />
             </div>
             <div className="pb-8">
-                <PractitionerResults title={title} />
+                <PractitionerResults title={title} loading={loading} />
             </div>
         </div>
     );
