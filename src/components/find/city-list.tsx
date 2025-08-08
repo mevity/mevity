@@ -18,14 +18,11 @@ export default function CityList({ countryCode, state, modality }: CityListProps
     };
     
     const countryPath = `/${countryCode}`;
-    const stateCodeSlug = createSlug(state.code);
+    const stateCodeSlug = state.code.toLowerCase();
 
     return (
-        <div className="container mx-auto p-6 md:p-8">
+        <div>
             <div className="mb-6">
-                 <Link href={`${countryPath}/find/${modality.slug}`}>
-                    <p className="text-sm text-primary hover:underline">&larr; Back to {countryCode.toUpperCase()} Locations for {modality.name}</p>
-                </Link>
                 <h1 className="text-3xl font-bold font-headline mt-2">
                     {modality.name} in {state.name}
                 </h1>

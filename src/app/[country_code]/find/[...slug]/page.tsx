@@ -13,6 +13,15 @@ import { db } from '@/lib/firebase';
 import { useEffect, useState } from 'react';
 import LocationList from '@/components/find/location-list';
 import CityList from '@/components/find/city-list';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+import React from 'react';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -98,6 +107,7 @@ export default function CatchAllFindPage() {
   const [loading, setLoading] = useState(true);
   const [pageTitle, setPageTitle] = useState('');
   const [pageDescription, setPageDescription] = useState('');
+  const [breadcrumbs, setBreadcrumbs] = useState<React.ReactNode[]>([]);
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
@@ -132,34 +142,52 @@ export default function CatchAllFindPage() {
 
     let newTitle = '';
     let newDescription = '';
+    const newBreadcrumbs: React.ReactNode[] = [];
+
     const [modalitySlug, locationSlug1, locationSlug2] = slug;
     const modalityName = toTitleCase(modalitySlug);
+    
+    // Base breadcrumbs
+    newBreadcrumbs.push(
+      <BreadcrumbItem key="find">
+        <BreadcrumbLink href={`/${countryCode}/find`}>Find</BreadcrumbLink>
+      </BreadcrumbItem>
+    );
 
-    if (slug.length === 1) {
+    if (slug.length === 1) { // Modality
       newTitle = `Find ${modalityName} in ${country.name} – Mevity`;
       newDescription = `Find top ${modalityName.toLowerCase()} classes and instructors across ${country.name}. Explore styles, join sessions, and connect with certified ${modalityName.toLowerCase()} teachers near you.`;
-    } else if (slug.length === 2) {
+      newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
+      newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbPage>{modalityName}</BreadcrumbPage></BreadcrumbItem>);
+    } else if (slug.length === 2) { // State
       const state = findStateBySlug(country, locationSlug1);
       if (state) {
         newTitle = `${modalityName} in ${state.name} – Mevity`;
         newDescription = `Discover skilled ${modalityName.toLowerCase()} in ${state.name}. Book relaxation, remedial, or sports massage with trusted local professionals.`;
+        newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
+        newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
+        newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
+        newBreadcrumbs.push(<BreadcrumbItem key="state"><BreadcrumbPage>{state.name}</BreadcrumbPage></BreadcrumbItem>);
       }
-    } else if (slug.length === 3) {
+    } else if (slug.length === 3) { // City
       const state = findStateByCode(country, locationSlug1);
       const cityName = toTitleCase(locationSlug2);
       if (state) {
         newTitle = `${modalityName} in ${cityName}, ${state.name} – Mevity`;
         newDescription = `Connect with experienced ${modalityName.toLowerCase()} in ${cityName}, ${state.name}. Book treatments to support pain relief, balance, and overall wellness.`;
+        newBreadcrumbs.push(<BreadcrumbSeparator key="sep1" />);
+        newBreadcrumbs.push(<BreadcrumbItem key="modality"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}`}>{modalityName}</BreadcrumbLink></BreadcrumbItem>);
+        newBreadcrumbs.push(<BreadcrumbSeparator key="sep2" />);
+        newBreadcrumbs.push(<BreadcrumbItem key="state"><BreadcrumbLink href={`/${countryCode}/find/${modalitySlug}/${createSlug(state.name)}`}>{state.name}</BreadcrumbLink></BreadcrumbItem>);
+        newBreadcrumbs.push(<BreadcrumbSeparator key="sep3" />);
+        newBreadcrumbs.push(<BreadcrumbItem key="city"><BreadcrumbPage>{cityName}</BreadcrumbPage></BreadcrumbItem>);
       }
     }
 
-    if (newTitle && newTitle !== pageTitle) {
-      setPageTitle(newTitle);
-    }
-    if (newDescription && newDescription !== pageDescription) {
-      setPageDescription(newDescription);
-    }
-  }, [country, slug, pageTitle, pageDescription]);
+    if (newTitle && newTitle !== pageTitle) setPageTitle(newTitle);
+    if (newDescription && newDescription !== pageDescription) setPageDescription(newDescription);
+    if (newBreadcrumbs.length > 0) setBreadcrumbs(newBreadcrumbs);
+  }, [country, slug, pageTitle, pageDescription, countryCode]);
 
   useEffect(() => {
       if (typeof document !== 'undefined') {
@@ -178,6 +206,18 @@ export default function CatchAllFindPage() {
       }
   }, [pageTitle, pageDescription]);
 
+  const RenderBreadcrumbs = () => (
+    <Breadcrumb className="mb-4">
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="/">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        {breadcrumbs}
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+
   if (loading) {
     return <div className="container mx-auto p-6 md:p-8">Loading...</div>;
   }
@@ -194,6 +234,7 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <div className="container mx-auto p-6 md:p-8">
+            <RenderBreadcrumbs />
             <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
         </div>
     );
@@ -204,9 +245,13 @@ export default function CatchAllFindPage() {
   if (slug.length === 2) {
     const state = findStateBySlug(country, locationSlug1);
     if (state) {
-      return <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />;
+      return (
+        <div className="container mx-auto p-6 md:p-8">
+            <RenderBreadcrumbs />
+            <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />
+        </div>
+       )
     } else {
-        // This could be a fallback or a notFound, depending on desired behavior for invalid state slugs
         return notFound();
     }
   }
@@ -224,11 +269,7 @@ export default function CatchAllFindPage() {
 
     return (
         <div className="container mx-auto p-6 md:p-8">
-            <div className="mb-6">
-                <Link href={`/${countryCode}/find/${modalitySlug}/${createSlug(stateName)}`}>
-                    <p className="text-sm text-primary hover:underline">&larr; Back to all cities in {stateName}</p>
-                </Link>
-            </div>
+            <RenderBreadcrumbs />
             <PractitionerResults title={title} />
         </div>
     );
