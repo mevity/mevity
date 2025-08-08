@@ -236,7 +236,10 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <div className="container mx-auto p-6 md:p-8">
-            <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} breadcrumbs={
+            <div className="flex justify-between items-center mb-4">
+                <Link href={`/${countryCode}/find`}>
+                    <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
+                </Link>
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>
@@ -246,7 +249,8 @@ export default function CatchAllFindPage() {
                         {breadcrumbs}
                     </BreadcrumbList>
                 </Breadcrumb>
-            } />
+            </div>
+            <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
         </div>
     );
   }
