@@ -52,23 +52,45 @@ const StatCard = ({ title, value, icon: Icon, description }: { title: string; va
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
     const [activeMetric, setActiveMetric] = useState<keyof typeof chartConfigs>('views');
     const [chartData, setChartData] = useState<any[]>([]);
+    const [totals, setTotals] = useState({ revenue: 0, followers: 0, bookings: 0, views: 0 });
 
     useEffect(() => {
         const generateChartData = () => {
             const data = [];
             const today = new Date();
+            let totalRevenue = 0;
+            let totalFollowers = 0;
+            let totalBookings = 0;
+            let totalViews = 0;
+
             for (let i = 11; i >= 0; i--) {
                 const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
                 const month = date.toLocaleString('default', { month: 'short' });
+                const monthViews = Math.floor(Math.random() * 500) + 100;
+                const monthRevenue = Math.floor(Math.random() * 3000) + 500;
+                const monthFollowers = Math.floor(Math.random() * 50) + 10;
+                const monthBookings = Math.floor(Math.random() * 30) + 5;
+                
                 data.push({
                     month: month,
-                    views: Math.floor(Math.random() * 500) + 100,
-                    revenue: Math.floor(Math.random() * 300) + 50,
-                    followers: Math.floor(Math.random() * 150) + 10,
-                    bookings: Math.floor(Math.random() * 30) + 5,
+                    views: monthViews,
+                    revenue: monthRevenue,
+                    followers: monthFollowers,
+                    bookings: monthBookings,
                 });
+
+                totalViews += monthViews;
+                totalRevenue += monthRevenue;
+                totalFollowers += monthFollowers;
+                totalBookings += monthBookings;
             }
             setChartData(data);
+            setTotals({
+                revenue: totalRevenue,
+                followers: totalFollowers,
+                bookings: totalBookings,
+                views: totalViews,
+            });
         };
         generateChartData();
     }, []);
@@ -80,7 +102,7 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
     const metricLabels = {
         views: 'Page Views',
         revenue: 'Total Revenue',
-        followers: 'Total Followers',
+        followers: 'New Followers',
         bookings: 'Total Bookings',
     };
 
@@ -99,10 +121,10 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatCard title="Total Revenue" value="$4,250" icon={DollarSign} description="+15% from last month" />
-        <StatCard title="Total Followers" value={practitioner.followers.toLocaleString()} icon={Users} description="+23 since last week" />
-        <StatCard title="Total Bookings" value="89" icon={Calendar} description="+5 from last month" />
-        <StatCard title="Profile Views" value="1.2k" icon={Eye} description="+201 since last month" />
+        <StatCard title="Total Revenue" value={`$${totals.revenue.toLocaleString()}`} icon={DollarSign} description="Last 12 months" />
+        <StatCard title="New Followers" value={totals.followers.toLocaleString()} icon={Users} description="Last 12 months" />
+        <StatCard title="Total Bookings" value={totals.bookings.toLocaleString()} icon={Calendar} description="Last 12 months" />
+        <StatCard title="Profile Views" value={totals.views.toLocaleString()} icon={Eye} description="Last 12 months" />
       </div>
       
       <Tabs defaultValue="overview">
@@ -129,7 +151,7 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                     <SelectContent>
                         <SelectItem value="views">Page Views</SelectItem>
                         <SelectItem value="revenue">Total Revenue</SelectItem>
-                        <SelectItem value="followers">Total Followers</SelectItem>
+                        <SelectItem value="followers">New Followers</SelectItem>
                         <SelectItem value="bookings">Total Bookings</SelectItem>
                     </SelectContent>
                 </Select>
@@ -157,7 +179,8 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
                       tickLine={false}
                       axisLine={false}
                       tickMargin={8}
-                      width={30}
+                      width={activeMetric === 'revenue' ? 50 : 30}
+                      tickFormatter={(value) => activeMetric === 'revenue' ? `$${(value / 1000)}k` : value.toString()}
                     />
                     <ChartTooltip
                       cursor={false}
