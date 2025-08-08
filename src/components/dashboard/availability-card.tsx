@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
@@ -11,7 +11,20 @@ import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
 import { Trash2 } from 'lucide-react';
 
-const initialAvailability = [
+type DayAvailability = {
+  day: string;
+  available: boolean;
+  start: string;
+  end: string;
+};
+
+type DateOverride = {
+  available: boolean;
+  start: string;
+  end: string;
+};
+
+const initialAvailability: DayAvailability[] = [
   { day: 'Sun', available: false, start: '09:00', end: '17:00' },
   { day: 'Mon', available: true, start: '09:00', end: '17:00' },
   { day: 'Tue', available: true, start: '09:00', end: '17:00' },
@@ -23,7 +36,30 @@ const initialAvailability = [
 
 export default function AvailabilityCard() {
   const [availability, setAvailability] = useState(initialAvailability);
+  const [dateOverrides, setDateOverrides] = useState<Record<string, DateOverride>>({});
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
+  
+  // State for the override inputs
+  const [overrideAvailable, setOverrideAvailable] = useState(true);
+  const [overrideStart, setOverrideStart] = useState('09:00');
+  const [overrideEnd, setOverrideEnd] = useState('17:00');
+
+  useEffect(() => {
+    if (selectedDate) {
+      const dateKey = selectedDate.toISOString().split('T')[0];
+      const existingOverride = dateOverrides[dateKey];
+      if (existingOverride) {
+        setOverrideAvailable(existingOverride.available);
+        setOverrideStart(existingOverride.start);
+        setOverrideEnd(existingOverride.end);
+      } else {
+        // Reset to default when selecting a new date without an override
+        setOverrideAvailable(true);
+        setOverrideStart('09:00');
+        setOverrideEnd('17:00');
+      }
+    }
+  }, [selectedDate, dateOverrides]);
 
   const handleAvailabilityChange = (day: string, field: 'available' | 'start' | 'end', value: boolean | string) => {
     setAvailability(prev => 
@@ -32,6 +68,32 @@ export default function AvailabilityCard() {
       )
     );
   };
+  
+  const handleSetOverride = () => {
+    if (selectedDate) {
+      const dateKey = selectedDate.toISOString().split('T')[0];
+      setDateOverrides(prev => ({
+        ...prev,
+        [dateKey]: {
+          available: overrideAvailable,
+          start: overrideStart,
+          end: overrideEnd,
+        },
+      }));
+    }
+  };
+
+  const handleRemoveOverride = () => {
+    if (selectedDate) {
+      const dateKey = selectedDate.toISOString().split('T')[0];
+      const newOverrides = { ...dateOverrides };
+      delete newOverrides[dateKey];
+      setDateOverrides(newOverrides);
+    }
+  };
+
+  const dateKey = selectedDate ? selectedDate.toISOString().split('T')[0] : '';
+  const hasOverride = dateOverrides.hasOwnProperty(dateKey);
 
   return (
     <Card>
@@ -45,8 +107,13 @@ export default function AvailabilityCard() {
           <h3 className="font-semibold text-lg">Weekly Hours</h3>
           <div className="space-y-3">
             {availability.map(({ day, available, start, end }) => (
-              <div key={day} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/50">
+              <div key={day} className="flex items-center gap-4 p-3 rounded-lg bg-muted/50">
                 <p className="font-medium w-12">{day}</p>
+                 <Switch
+                  checked={available}
+                  onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
+                  aria-label={`Toggle availability for ${day}`}
+                />
                 <div className="flex-1 w-full">
                   {available ? (
                     <div className="flex items-center gap-2">
@@ -63,13 +130,9 @@ export default function AvailabilityCard() {
                           className="w-full" />
                     </div>
                   ) : (
-                    <p className="text-muted-foreground text-sm">Unavailable</p>
+                    <p className="text-muted-foreground text-sm flex-1">Unavailable</p>
                   )}
                 </div>
-                <Switch
-                  checked={available}
-                  onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
-                />
               </div>
             ))}
           </div>
@@ -84,17 +147,37 @@ export default function AvailabilityCard() {
                 selected={selectedDate}
                 onSelect={setSelectedDate}
                 className="rounded-md"
+                modifiers={{ overridden: Object.keys(dateOverrides).map(d => new Date(d + 'T00:00:00')) }}
+                modifiersStyles={{ overridden: {
+                    boxShadow: 'inset 0 0 0 1.5px currentColor',
+                    borderRadius: '9999px',
+                }}}
               />
               <Separator className="my-4"/>
               <div className="w-full space-y-4 text-center">
                   <p className="font-medium">
-                      {selectedDate ? selectedDate.toLocaleDateString() : 'Select a date'}
+                      {selectedDate ? selectedDate.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : 'Select a date'}
                   </p>
-                  <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
-                    <Button variant="outline">Set Custom Hours</Button>
-                    <Button variant="destructive" size="icon">
-                        <Trash2 className="h-4 w-4"/>
-                    </Button>
+                  <div className="w-full max-w-sm mx-auto space-y-4 px-4">
+                    <div className="flex items-center justify-center gap-4">
+                      <Label htmlFor="override-available">Available</Label>
+                      <Switch id="override-available" checked={overrideAvailable} onCheckedChange={setOverrideAvailable} />
+                    </div>
+                    {overrideAvailable && (
+                      <div className="flex items-center gap-2">
+                        <Input type="time" value={overrideStart} onChange={e => setOverrideStart(e.target.value)} />
+                        <span>-</span>
+                        <Input type="time" value={overrideEnd} onChange={e => setOverrideEnd(e.target.value)} />
+                      </div>
+                    )}
+                    <div className="flex flex-col sm:flex-row items-center justify-center gap-2">
+                      <Button variant="outline" onClick={handleSetOverride}>{hasOverride ? 'Update Custom Hours' : 'Set Custom Hours'}</Button>
+                      {hasOverride && (
+                          <Button variant="destructive" size="icon" onClick={handleRemoveOverride}>
+                              <Trash2 className="h-4 w-4"/>
+                          </Button>
+                      )}
+                    </div>
                   </div>
               </div>
             </div>
