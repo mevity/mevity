@@ -49,12 +49,12 @@ const StatCard = ({ title, value, previousValue, icon: Icon, format = (v) => v.t
             </CardHeader>
             <CardContent>
                 <div className="text-2xl font-bold">{format(value)}</div>
-                <div className="text-xs text-muted-foreground flex items-center gap-1">
-                    <span className={cn("font-semibold", isPositive ? "text-green-600" : "text-red-500")}>
+                <div className="text-xs text-muted-foreground flex items-center">
+                    <span className={cn("font-semibold flex items-center", isPositive ? "text-green-600" : "text-red-500")}>
                         {isPositive ? <TrendingUp className="h-4 w-4" /> : <TrendingDown className="h-4 w-4" />}
-                        {percentageChange.toFixed(1)}%
+                        <span className="ml-1">{percentageChange.toFixed(1)}%</span>
                     </span>
-                     from last month
+                     <span className="ml-1">from last month</span>
                 </div>
             </CardContent>
         </Card>
