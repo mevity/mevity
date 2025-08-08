@@ -5,13 +5,14 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { ArrowRight, Filter, Search, User, ChevronDown, Flame } from 'lucide-react';
+import { ArrowRight, Filter, Search, User, ChevronDown, Flame, Menu } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useRouter } from 'next/navigation';
 import { practitioners, popularModalities as popularTopics } from '@/lib/mock-data';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 function LandingHeader() {
     return (
@@ -29,24 +30,54 @@ function LandingHeader() {
                         <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
                     </nav>
                     <div className="flex items-center gap-2">
-                        <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                                <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground/50 text-muted-foreground">
-                                    <div className="bg-muted rounded-full p-2">
-                                        <User className="h-5 w-5" />
-                                    </div>
-                                    <ChevronDown className="h-5 w-5" />
+                        <div className="hidden md:flex">
+                             <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <Button variant="outline" className="flex items-center gap-2 rounded-full p-1 pr-3 h-10 border-muted-foreground/50 text-muted-foreground">
+                                        <div className="bg-muted rounded-full p-2">
+                                            <User className="h-5 w-5" />
+                                        </div>
+                                        <ChevronDown className="h-5 w-5" />
+                                    </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent className="w-48" align="end">
+                                    <DropdownMenuItem asChild>
+                                        <Link href="/login">Sign In</Link>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem asChild>
+                                        <Link href="/login">Sign Up</Link>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </div>
+                       
+                        <Sheet>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" size="icon" className="md:hidden">
+                                    <Menu className="h-5 w-5" />
                                 </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent className="w-48" align="end">
-                                <DropdownMenuItem asChild>
-                                    <Link href="/login">Sign In</Link>
-                                </DropdownMenuItem>
-                                <DropdownMenuItem asChild>
-                                    <Link href="/login">Sign Up</Link>
-                                </DropdownMenuItem>
-                            </DropdownMenuContent>
-                        </DropdownMenu>
+                            </SheetTrigger>
+                            <SheetContent side="right">
+                                <nav className="flex flex-col gap-4 text-lg mt-8">
+                                    <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
+                                    <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
+                                    <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
+                                     <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                             <Button variant="outline" className="w-full justify-start text-left mt-4">Sign In / Sign Up</Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent className="w-48" align="end">
+                                            <DropdownMenuItem asChild>
+                                                <Link href="/login">Sign In</Link>
+                                            </DropdownMenuItem>
+                                            <DropdownMenuItem asChild>
+                                                <Link href="/login">Sign Up</Link>
+                                            </DropdownMenuItem>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </nav>
+                            </SheetContent>
+                        </Sheet>
                     </div>
                 </div>
             </div>

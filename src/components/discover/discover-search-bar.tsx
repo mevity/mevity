@@ -32,7 +32,7 @@ export default function DiscoverSearchBar() {
           className="pl-12 h-12 text-base"
         />
       </div>
-      <div className="flex flex-col md:flex-row gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-row gap-2">
         <Select defaultValue="all">
           <SelectTrigger className="h-10">
             <SelectValue placeholder="Content Type" />
@@ -63,7 +63,7 @@ export default function DiscoverSearchBar() {
           <PopoverTrigger asChild>
             <Button variant="outline" className="h-10 justify-start font-normal text-muted-foreground">
                 <SlidersHorizontal className="mr-2 h-4 w-4" />
-                Topics/Tags
+                Topics
                 {selectedTopics.length > 0 && <span className="ml-2 inline-flex items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-semibold text-primary-foreground">{selectedTopics.length}</span>}
             </Button>
           </PopoverTrigger>
@@ -87,8 +87,8 @@ export default function DiscoverSearchBar() {
         </Popover>
 
         <Button className="h-10 flex-shrink-0">Search</Button>
-        <Button variant="ghost" className="h-10 flex-shrink-0">
-          Reset Filters
+        <Button variant="ghost" className="h-10 flex-shrink-0 text-sm">
+          Reset
         </Button>
       </div>
     </div>

@@ -11,6 +11,7 @@ import {
   SidebarFooter,
   SidebarContent,
   SidebarInput,
+  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -55,7 +56,12 @@ export default function MainNav() {
             <Link href="/" className="flex items-center gap-2">
               <span className="text-3xl font-bold font-logo">Mevity</span>
             </Link>
-          <ThemeToggle />
+          <div className="flex items-center gap-1">
+            <ThemeToggle />
+            <div className="md:hidden">
+                <SidebarTrigger />
+            </div>
+          </div>
         </div>
       </SidebarHeader>
       <div className="relative p-2">

@@ -81,12 +81,12 @@ export default function PractitionerProfilePage() {
           {generateStructuredData()}
         </script>
       </Head>
-      <div className="container mx-auto p-6 md:p-8">
+      <div className="container mx-auto p-4 md:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
-            <div className="bg-card rounded-lg shadow-sm p-8 flex flex-col">
-              <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] items-start gap-8 flex-grow">
-                <div className="flex flex-col items-center gap-4">
+            <div className="bg-card rounded-lg shadow-sm p-6 md:p-8 flex flex-col">
+              <div className="grid grid-cols-1 md:grid-cols-[120px_1fr] lg:grid-cols-[150px_1fr] items-start gap-6 md:gap-8 flex-grow">
+                <div className="flex flex-col items-center gap-4 w-full">
                   <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
                     <Image 
                         src={practitioner.avatarUrl} 
@@ -96,49 +96,49 @@ export default function PractitionerProfilePage() {
                       />
                   </div>
                 </div>
-                <div className="text-left">
-                  <div className="flex justify-between items-start">
+                <div className="text-center md:text-left">
+                  <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div>
-                      <h1 className="text-3xl font-bold font-headline">{practitioner.name}</h1>
-                      <p className="text-lg text-primary">{practitioner.specialty}</p>
+                      <h1 className="text-2xl md:text-3xl font-bold font-headline">{practitioner.name}</h1>
+                      <p className="text-md md:text-lg text-primary">{practitioner.specialty}</p>
                     </div>
                     <Button
                       onClick={() => toggleFollow(practitioner.id)}
                       variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
-                      className="rounded-full"
+                      className="rounded-full w-full md:w-auto"
                     >
                       {!isFollowing(practitioner.id) && <Plus className="h-4 w-4 mr-2" />}
                       {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
                     </Button>
                   </div>
-                  <p className="mt-2 text-muted-foreground max-w-prose">{practitioner.bio}</p>
+                  <p className="mt-4 text-muted-foreground max-w-prose">{practitioner.bio}</p>
                 </div>
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-4 mt-8 pt-6 border-t">
-                  <div className="flex flex-wrap items-center gap-6">
-                      <div className="text-left">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-6 md:mt-8 pt-6 border-t">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-6">
+                      <div className="text-center md:text-left">
                         <p className="font-bold text-lg">{practitioner.followers.toLocaleString()}</p>
                         <p className="text-sm text-muted-foreground">Followers</p>
                       </div>
-                      <div className="text-left">
-                        <div className="flex items-center font-bold text-lg">
+                      <div className="text-center md:text-left">
+                        <div className="flex items-center justify-center md:justify-start font-bold text-lg">
                           {practitioner.rating} <Star className="h-4 w-4 ml-1 fill-yellow-400 text-yellow-400" />
                         </div>
                         <p className="text-sm text-muted-foreground">Rating</p>
                       </div>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
-                      <Button variant="outline" className="rounded-full">
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 w-full md:w-auto">
+                      <Button variant="outline" className="rounded-full flex-1 md:flex-none">
                         <MessageCircle className="h-4 w-4 mr-2" />
                         Message
                       </Button>
-                      <Button onClick={() => setIsBookingOpen(true)} className="rounded-full bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
+                      <Button onClick={() => setIsBookingOpen(true)} className="rounded-full flex-1 md:flex-none bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
                   </div>
               </div>
             </div>
 
             <Tabs defaultValue="posts" className="mt-8">
-              <TabsList className="grid w-full grid-cols-5">
+              <TabsList className="grid w-full grid-cols-2 sm:grid-cols-3 md:grid-cols-5">
                 <TabsTrigger value="posts">Posts</TabsTrigger>
                 <TabsTrigger value="about">About</TabsTrigger>
                 <TabsTrigger value="courses">Courses</TabsTrigger>
@@ -183,10 +183,10 @@ export default function PractitionerProfilePage() {
                   }}
                   className="w-full"
                 >
-                  <div className="flex justify-between items-center mb-4">
-                      <h2 className="text-2xl font-bold font-headline">What people are saying</h2>
-                      <div className="flex items-center gap-2">
-                          <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)} className="rounded-full">Write a Review</Button>
+                  <div className="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
+                      <h2 className="text-2xl font-bold font-headline text-center md:text-left">What people are saying</h2>
+                      <div className="flex items-center gap-2 w-full md:w-auto">
+                          <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)} className="rounded-full flex-1 md:flex-none">Write a Review</Button>
                           <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
                           <CarouselNext className="relative top-auto right-auto -translate-y-0" />
                       </div>
