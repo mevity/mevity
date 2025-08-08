@@ -1,6 +1,8 @@
 
 'use client';
 
+import { useEffect } from 'react';
+import Head from 'next/head';
 import ModalityList from '@/components/find/modality-list';
 import CountrySelector from '@/components/find/country-selector';
 import {
@@ -18,7 +20,29 @@ export default function PractitionersPage() {
   // const modalities = await getDocs(collection(db, 'modalities'));
   const modalities = allModalities;
 
+  const pageTitle = 'Explore All Wellness & Alternative Health Categories – Mevity';
+  const pageDescription = 'Discover every wellness and alternative health category in one place. Browse our full directory to find the right practitioner for your health and wellbeing.';
+
+  useEffect(() => {
+    document.title = pageTitle;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', pageDescription);
+    } else {
+      const newMeta = document.createElement('meta');
+      newMeta.setAttribute('name', 'description');
+      newMeta.setAttribute('content', pageDescription);
+      document.head.appendChild(newMeta);
+    }
+  }, [pageTitle, pageDescription]);
+
+
   return (
+    <>
+    <Head>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+    </Head>
     <div className="container mx-auto px-6 md:px-8">
       <div className="flex justify-between items-center py-6 md:py-8">
         <div className="flex items-center gap-4">
@@ -41,5 +65,6 @@ export default function PractitionersPage() {
         <ModalityList modalities={modalities} />
       </div>
     </div>
+    </>
   );
 }
