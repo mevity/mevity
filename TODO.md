@@ -1,3 +1,4 @@
+
 # Mevity Platform To-Do List
 
 This file tracks our progress against the project vision and roadmap.
@@ -12,22 +13,21 @@ This file tracks our progress against the project vision and roadmap.
     - [x] Refined the color palette for a cohesive light and dark theme.
 - [x] Make the "Like" button on posts functional.
 - [x] Make the "Comment" section on posts functional (persist new comments).
+- [x] Make the "Bookmark" button on posts functional.
+- [x] Implement friend request/follow functionality on user/practitioner profiles.
+- [x] Implement a functional "Courses" tab on practitioner profiles.
+- [x] Implement a functional "Events" tab on practitioner profiles.
 
-## 🚧 Up Next: Deepen Social Engagement
+## 🚧 Up Next: Finalize Offerings
 
-- [ ] Make the "Bookmark" button on posts functional.
-- [ ] Implement friend request/follow functionality on user/practitioner profiles.
+- [ ] Enable the "Book a Session" widget with full functionality.
 
 ## 🚀 Future Milestones
 
 ### Practitioner Offerings & Monetization
-- [ ] Implement a functional "Courses" tab on practitioner profiles.
-- [ ] Implement a functional "Events" tab on practitioner profiles.
-- [ ] Enable the "Book a Session" widget with full functionality.
 - [ ] Develop subscription tiers and monetization features.
 
 ### AI & Personalization
-- [ ] Integrate the AI Moderation tool directly into the content creation and reporting flow.
 - [ ] Implement an AI-powered post summary feature.
 - [ ] Develop the personalized feed algorithm.
 

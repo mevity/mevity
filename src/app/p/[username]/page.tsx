@@ -180,8 +180,12 @@ export default function PractitionerProfilePage() {
                 </div>
               </TabsContent>
               <TabsContent value="events" className="mt-6">
-                <div className="text-center text-muted-foreground py-16">
-                  <p>Events are coming soon!</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {events.length > 0 ? (
+                    events.map((event) => <EventCard key={event.id} event={event} />)
+                  ) : (
+                    <p className="text-center text-muted-foreground py-8 col-span-full">No events available.</p>
+                  )}
                 </div>
               </TabsContent>
               <TabsContent value="reviews" className="mt-6">
