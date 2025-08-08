@@ -15,7 +15,11 @@ import {
 export default function PractitionersPage() {
   return (
     <div className="container mx-auto px-6 md:px-8">
-      <div className="flex justify-end py-6 md:py-8">
+      <div className="flex justify-between items-center py-6 md:py-8">
+        <div className="flex items-center gap-4">
+          <h1 className="text-3xl font-bold font-headline">Find a Practitioner</h1>
+          <CountrySelector />
+        </div>
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -27,10 +31,6 @@ export default function PractitionersPage() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-      </div>
-      <div className="flex items-center gap-4 mb-6">
-        <h1 className="text-3xl font-bold font-headline">Find a Practitioner</h1>
-        <CountrySelector />
       </div>
       <div className="pb-6 md:pb-8">
         <ModalityList />
