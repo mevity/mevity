@@ -53,7 +53,7 @@ export default function LocationList() {
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-2">
           {selectedCountry.states.map((state) => (
             <div key={state.name}>
-              <Link href={`/${selectedCountry.code}/find/${state.code}`}>
+              <Link href={`/${selectedCountry.code}/${state.code}`}>
                  <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
                     <span>{state.name}</span>
                     <ChevronRight className="h-4 w-4" />
