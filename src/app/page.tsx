@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -165,7 +166,7 @@ export default function LandingPage() {
                             <p className="mt-4 text-md md:text-lg">
                                 Personalised feed, interest-based groups, live events and courses — all in one calm, welcoming space.
                             </p>
-                            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                            <div className="mt-8 flex flex-col items-center md:items-start gap-4">
                                 <Link href="/login">
                                      <Button size="lg" variant="outline" className="group border-white bg-white hover:bg-gray-100 text-foreground/80 hover:text-foreground dark:bg-accent dark:hover:bg-accent/90 dark:text-accent-foreground dark:hover:text-accent-foreground dark:border-accent font-semibold text-base w-full sm:w-auto">
                                         Join Our Community <ArrowRight className="ml-1 transition-transform duration-300 group-hover:translate-x-3" />
@@ -180,7 +181,7 @@ export default function LandingPage() {
                                             </Avatar>
                                         ))}
                                     </div>
-                                    <p className="text-sm">Loved by thousands<br/>around the world</p>
+                                    <p className="text-sm">Trusted by thousands worldwide</p>
                                 </div>
                             </div>
                         </div>
@@ -268,6 +269,7 @@ export default function LandingPage() {
         </div>
     );
 }
+
 
 
 
