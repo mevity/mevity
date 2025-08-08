@@ -9,6 +9,7 @@ import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
 import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
+import AvailabilityCard from './availability-card';
 
 type PractitionerDashboardProps = {
   practitioner: Practitioner;
@@ -131,18 +132,7 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
         </TabsContent>
 
         <TabsContent value="schedule" className="mt-6">
-            <Card className="flex flex-col h-full items-center justify-center py-16 bg-muted/50">
-                <CardHeader>
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
-                        <Calendar className="h-8 w-8 text-primary" />
-                    </div>
-                    <CardTitle className="text-center">Schedule Management</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow pt-4 text-center text-muted-foreground">
-                    <p className="mb-4">Full schedule and availability management is coming soon.</p>
-                    <Button>Manage Availability</Button>
-                </CardContent>
-            </Card>
+            <AvailabilityCard />
         </TabsContent>
         <TabsContent value="content" className="mt-6">
             <Card className="flex flex-col h-full items-center justify-center py-16 bg-muted/50">
