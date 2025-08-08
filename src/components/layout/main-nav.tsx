@@ -18,8 +18,6 @@ import {
   Search,
   Compass,
   UserCheck,
-  ShieldCheck,
-  Settings,
   Heart,
   Bookmark,
 } from 'lucide-react';
@@ -34,7 +32,6 @@ const navItems = [
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/us/find', icon: Heart, label: 'Practitioners' },
-  { href: '/moderation', icon: ShieldCheck, label: 'Moderation' },
 ];
 
 export default function MainNav() {
