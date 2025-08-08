@@ -109,8 +109,8 @@ export default function CatchAllFindPage() {
   const [pageDescription, setPageDescription] = useState('');
   const [breadcrumbs, setBreadcrumbs] = useState<React.ReactNode[]>([]);
 
-  const slug = (params.slug as string[]) || [];
-  const countryCode = params.country_code as string || 'us';
+  const slug = Array.isArray(params.slug) ? params.slug : (params.slug ? [params.slug] : []);
+  const countryCode = (params.country_code as string) || 'us';
   
   useEffect(() => {
     if (!countryCode) return;
@@ -184,10 +184,10 @@ export default function CatchAllFindPage() {
       }
     }
 
-    if (newTitle && newTitle !== pageTitle) setPageTitle(newTitle);
-    if (newDescription && newDescription !== pageDescription) setPageDescription(newDescription);
+    if (newTitle) setPageTitle(newTitle);
+    if (newDescription) setPageDescription(newDescription);
     if (newBreadcrumbs.length > 0) setBreadcrumbs(newBreadcrumbs);
-  }, [country, slug, pageTitle, pageDescription, countryCode]);
+  }, [country, slug, countryCode]);
 
   useEffect(() => {
       if (typeof document !== 'undefined') {
