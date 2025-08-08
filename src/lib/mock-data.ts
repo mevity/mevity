@@ -1,4 +1,5 @@
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -97,6 +98,8 @@ export type Review = {
 
 export type City = {
   name: string;
+  population?: number;
+  coordinates?: { lat: number; lng: number };
 };
 
 export type State = {
@@ -108,12 +111,14 @@ export type State = {
 export type Country = {
   name: string;
   code: string;
+  flagUrl: string;
   states: State[];
 };
 
 export const us_locations: Country = {
     name: 'United States',
     code: 'us',
+    flagUrl: 'https://i.ibb.co/L0f4mJd/us-flag.png',
     states: [
       { name: 'Alabama', code: 'al', cities: [{ name: 'Birmingham' }, { name: 'Montgomery' }] },
       { name: 'Alaska', code: 'ak', cities: [{ name: 'Anchorage' }] },
@@ -171,6 +176,7 @@ export const us_locations: Country = {
 export const au_locations: Country = {
     name: 'Australia',
     code: 'au',
+    flagUrl: 'https://i.ibb.co/M7HWKfq/au-flag.png',
     states: [
       { name: 'Australian Capital Territory', code: 'act', cities: [{ name: 'Canberra' }] },
       { name: 'New South Wales', code: 'nsw', cities: [{ name: 'Sydney' }, { name: 'Newcastle' }, { name: 'Wollongong' }] },
@@ -186,6 +192,7 @@ export const au_locations: Country = {
 export const nz_locations: Country = {
     name: 'New Zealand',
     code: 'nz',
+    flagUrl: 'https://i.ibb.co/LdYvF7B/nz-flag.png',
     states: [
         { name: 'Auckland Region', code: 'auk', cities: [{ name: 'Auckland' }] },
         { name: 'Wellington Region', code: 'wtg', cities: [{ name: 'Wellington' }] },
@@ -195,6 +202,7 @@ export const nz_locations: Country = {
 export const ca_locations: Country = {
     name: 'Canada',
     code: 'ca',
+    flagUrl: 'https://i.ibb.co/hK4fVv3/ca-flag.png',
     states: [
         { name: 'Ontario', code: 'on', cities: [{ name: 'Toronto' }] },
         { name: 'British Columbia', code: 'bc', cities: [{ name: 'Vancouver' }] },
@@ -205,6 +213,7 @@ export const ca_locations: Country = {
 export const gb_locations: Country = {
     name: 'United Kingdom',
     code: 'gb',
+    flagUrl: 'https://i.ibb.co/v4t3zTT/gb-flag.png',
     states: [
         { name: 'England', code: 'eng', cities: [{ name: 'London' }, { name: 'Manchester' }] },
         { name: 'Scotland', code: 'sct', cities: [{ name: 'Glasgow' }, { name: 'Edinburgh' }] },
