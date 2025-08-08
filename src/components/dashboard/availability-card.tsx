@@ -39,7 +39,7 @@ export default function AvailabilityCard() {
         <CardTitle>Manage Your Availability</CardTitle>
         <CardDescription>Set your standard weekly hours and add specific date overrides for holidays or custom schedules.</CardDescription>
       </CardHeader>
-      <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* Weekly Hours Section */}
         <div className="space-y-4">
           <h3 className="font-semibold text-lg">Weekly Hours</h3>
