@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -16,21 +16,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 type PractitionerDashboardProps = {
   practitioner: Practitioner;
 };
-
-const chartData = [
-    { month: "Jan", views: 186, revenue: 80, followers: 20, bookings: 5 },
-    { month: "Feb", views: 305, revenue: 90, followers: 30, bookings: 8 },
-    { month: "Mar", views: 237, revenue: 120, followers: 45, bookings: 12 },
-    { month: "Apr", views: 280, revenue: 150, followers: 50, bookings: 15 },
-    { month: "May", views: 209, revenue: 130, followers: 60, bookings: 14 },
-    { month: "Jun", views: 214, revenue: 180, followers: 75, bookings: 18 },
-    { month: "Jul", views: 350, revenue: 220, followers: 80, bookings: 20 },
-    { month: "Aug", views: 420, revenue: 250, followers: 95, bookings: 25 },
-    { month: "Sep", views: 380, revenue: 230, followers: 100, bookings: 22 },
-    { month: "Oct", views: 450, revenue: 280, followers: 120, bookings: 28 },
-    { month: "Nov", views: 400, revenue: 260, followers: 130, bookings: 26 },
-    { month: "Dec", views: 500, revenue: 300, followers: 150, bookings: 30 },
-]
 
 const chartConfigs = {
   views: {
@@ -51,7 +36,6 @@ const chartConfigs = {
   },
 } satisfies Record<string, ChartConfig[string]>;
 
-
 const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType, description: string }) => (
     <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -67,6 +51,27 @@ const StatCard = ({ title, value, icon: Icon, description }: { title: string; va
 
 export default function PractitionerDashboard({ practitioner }: PractitionerDashboardProps) {
     const [activeMetric, setActiveMetric] = useState<keyof typeof chartConfigs>('views');
+    const [chartData, setChartData] = useState<any[]>([]);
+
+    useEffect(() => {
+        const generateChartData = () => {
+            const data = [];
+            const today = new Date();
+            for (let i = 11; i >= 0; i--) {
+                const date = new Date(today.getFullYear(), today.getMonth() - i, 1);
+                const month = date.toLocaleString('default', { month: 'short' });
+                data.push({
+                    month: month,
+                    views: Math.floor(Math.random() * 500) + 100,
+                    revenue: Math.floor(Math.random() * 300) + 50,
+                    followers: Math.floor(Math.random() * 150) + 10,
+                    bookings: Math.floor(Math.random() * 30) + 5,
+                });
+            }
+            setChartData(data);
+        };
+        generateChartData();
+    }, []);
 
     const chartConfig: ChartConfig = {
         [activeMetric]: chartConfigs[activeMetric]
