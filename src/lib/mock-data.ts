@@ -111,8 +111,7 @@ export type Country = {
   states: State[];
 };
 
-export const countries: Country[] = [
-  {
+export const us_locations: Country = {
     name: 'United States',
     code: 'us',
     states: [
@@ -167,8 +166,9 @@ export const countries: Country[] = [
       { name: 'Wisconsin', code: 'wi', cities: [{ name: 'Milwaukee' }] },
       { name: 'Wyoming', code: 'wy', cities: [{ name: 'Cheyenne' }] },
     ],
-  },
-  {
+  };
+
+export const au_locations: Country = {
     name: 'Australia',
     code: 'au',
     states: [
@@ -181,16 +181,18 @@ export const countries: Country[] = [
       { name: 'Victoria', code: 'vic', cities: [{ name: 'Melbourne' }, { name: 'Geelong' }, { name: 'Ballarat' }] },
       { name: 'Western Australia', code: 'wa', cities: [{ name: 'Perth' }, { name: 'Fremantle' }, { name: 'Mandurah' }] },
     ],
-  },
-  {
+  };
+
+export const nz_locations: Country = {
     name: 'New Zealand',
     code: 'nz',
     states: [
         { name: 'Auckland Region', code: 'auk', cities: [{ name: 'Auckland' }] },
         { name: 'Wellington Region', code: 'wtg', cities: [{ name: 'Wellington' }] },
     ]
-  },
-  {
+  };
+
+export const ca_locations: Country = {
     name: 'Canada',
     code: 'ca',
     states: [
@@ -198,17 +200,25 @@ export const countries: Country[] = [
         { name: 'British Columbia', code: 'bc', cities: [{ name: 'Vancouver' }] },
         { name: 'Quebec', code: 'qc', cities: [{ name: 'Montreal' }] },
     ],
-  },
-  {
+  };
+
+export const gb_locations: Country = {
     name: 'United Kingdom',
     code: 'gb',
     states: [
         { name: 'England', code: 'eng', cities: [{ name: 'London' }, { name: 'Manchester' }] },
         { name: 'Scotland', code: 'sct', cities: [{ name: 'Glasgow' }, { name: 'Edinburgh' }] },
     ],
-  },
-];
+  };
 
+
+export const countries: Country[] = [
+  us_locations,
+  au_locations,
+  nz_locations,
+  ca_locations,
+  gb_locations
+];
 
 export const popularModalities = [
     "Yoga",
