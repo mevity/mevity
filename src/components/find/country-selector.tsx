@@ -49,6 +49,7 @@ export default function CountrySelector() {
           <DropdownMenuItem
             key={country.code}
             onClick={() => handleCountryChange(country.code)}
+            className="focus:bg-transparent focus:text-accent-foreground data-[highlighted]:bg-accent/50"
           >
             <div className="flex items-center gap-2">
                 <Image
