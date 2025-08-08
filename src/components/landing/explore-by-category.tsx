@@ -8,7 +8,6 @@ import { ArrowRight } from 'lucide-react';
 export default function ExploreByCategory() {
     const categories = Array.from(new Set(allModalities.map(m => m.category))).slice(0, 5);
     const categoryData = categories.map(category => {
-        const items = allModalities.filter(m => m.category === category);
         return {
             name: category,
             description: `Browse specialists, groups and events`,
@@ -35,7 +34,7 @@ export default function ExploreByCategory() {
                                 <p className="text-muted-foreground mt-1">{category.description}</p>
                                 <Link href={`/us/find`} passHref>
                                     <Button variant="outline" className="mt-4">
-                                        Category
+                                        Explore
                                     </Button>
                                 </Link>
                             </div>
@@ -52,7 +51,7 @@ export default function ExploreByCategory() {
                             <p className="text-muted-foreground mt-1">Browse specialists, groups and events</p>
                             <Link href={`/us/find`} passHref>
                                 <Button variant="outline" className="mt-4">
-                                    Category
+                                    Explore
                                 </Button>
                             </Link>
                         </div>
