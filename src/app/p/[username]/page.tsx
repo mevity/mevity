@@ -217,15 +217,15 @@ export default function PractitionerProfilePage() {
             </Tabs>
           </div>
           <aside className="space-y-6">
+            <BookingWidget 
+              practitioner={practitioner}
+              isOpen={isBookingOpen}
+              onOpenChange={setIsBookingOpen}
+            />
             <SimilarPractitioners currentPractitionerId={practitioner.id} />
           </aside>
         </div>
 
-        <BookingWidget 
-          practitioner={practitioner}
-          isOpen={isBookingOpen}
-          onOpenChange={setIsBookingOpen}
-        />
          <WriteReviewDialog
           practitioner={practitioner}
           isOpen={isReviewDialogOpen}
