@@ -46,14 +46,7 @@ export default function AvailabilityCard() {
           <div className="space-y-3">
             {availability.map(({ day, available, start, end }) => (
               <div key={day} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-3 rounded-lg bg-muted/50">
-                <div className="flex items-center justify-between w-full sm:w-auto">
-                   <p className="font-medium w-24">{day}</p>
-                   <Switch
-                      checked={available}
-                      onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
-                      className="sm:hidden"
-                    />
-                </div>
+                <p className="font-medium w-12">{day}</p>
                 <div className="flex-1 w-full">
                   {available ? (
                     <div className="flex items-center gap-2">
@@ -76,7 +69,6 @@ export default function AvailabilityCard() {
                 <Switch
                   checked={available}
                   onCheckedChange={checked => handleAvailabilityChange(day, 'available', checked)}
-                  className="hidden sm:flex"
                 />
               </div>
             ))}
