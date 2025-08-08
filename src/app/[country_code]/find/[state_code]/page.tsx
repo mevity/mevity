@@ -49,7 +49,8 @@ export default function StatePage() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
               {state.cities.map(city => {
                 const citySlug = createSlug(city.name);
-                const href = `${countryPath}/find/best/${state.code}/${citySlug}`;
+                const stateSlug = createSlug(state.name);
+                const href = `${countryPath}/find/best/${stateSlug}/${citySlug}`;
                 return (
                   <Link key={city.name} href={href}>
                     <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
@@ -71,7 +72,8 @@ export default function StatePage() {
             <div className="grid grid-cols-2 gap-x-6 gap-y-2">
               {popularModalities.map(modality => {
                 const modalitySlug = createSlug(modality);
-                const href = `${countryPath}/find/${modalitySlug}/${state.code}/near-me`;
+                const stateSlug = createSlug(state.name);
+                const href = `${countryPath}/find/${modalitySlug}/${stateSlug}/near-me`;
                 return (
                   <Link key={modality} href={href}>
                     <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
