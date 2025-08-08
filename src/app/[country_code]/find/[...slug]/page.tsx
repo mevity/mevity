@@ -27,7 +27,11 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => s.code.toLowerCase() === stateSlug.toLowerCase());
+    return country.states.find(s => createSlug(s.name) === stateSlug);
+};
+
+const findStateByCode = (country: Country, stateCode: string): State | undefined => {
+    return country.states.find(s => s.code.toLowerCase() === stateCode.toLowerCase());
 }
 
 // Component for displaying a list of practitioners
@@ -96,8 +100,7 @@ export default function CatchAllFindPage() {
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
-  const [modalitySlug, stateSlug, citySlug] = slug;
-
+  
   useEffect(() => {
     if (!countryCode) return;
 
@@ -125,16 +128,17 @@ export default function CatchAllFindPage() {
 
   useEffect(() => {
     if (country && slug.length === 3) {
-      const state = findStateBySlug(country, stateSlug);
+      const [modalitySlug, stateCode, citySlug] = slug;
+      const state = findStateByCode(country, stateCode);
       const modalityName = toTitleCase(modalitySlug);
-      const stateName = state ? state.name : toTitleCase(stateSlug);
+      const stateName = state ? state.name : toTitleCase(stateCode);
       const cityName = toTitleCase(citySlug);
       const newPageTitle = `${modalityName} in ${cityName}, ${stateName} – Mevity`;
       if (pageTitle !== newPageTitle) {
         setPageTitle(newPageTitle);
       }
     }
-  }, [country, slug, stateSlug, modalitySlug, citySlug, pageTitle]);
+  }, [country, slug, pageTitle]);
 
   useEffect(() => {
       if (typeof document !== 'undefined' && pageTitle) {
@@ -150,9 +154,11 @@ export default function CatchAllFindPage() {
     return notFound();
   }
   
+  const [modalitySlug, locationSlug1, locationSlug2] = slug;
   const modalityName = toTitleCase(modalitySlug);
 
   // Scenario 1: /us/find/yoga (Modality only)
+  // Shows list of states/regions for that modality
   if (slug.length === 1) {
     return (
         <div className="container mx-auto p-6 md:p-8">
@@ -161,30 +167,33 @@ export default function CatchAllFindPage() {
     );
   }
 
-  // Scenario 2: /us/find/yoga/ca (Modality and State)
+  // Scenario 2: /us/find/yoga/california (Modality and State SLUG)
+  // Shows list of cities for that state/modality
   if (slug.length === 2) {
-    const state = findStateBySlug(country, stateSlug);
+    const state = findStateBySlug(country, locationSlug1);
     if (state) {
       return <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />;
     } else {
+        // This could be a fallback or a notFound, depending on desired behavior for invalid state slugs
         return notFound();
     }
   }
 
-  // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State, City)
+  // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State CODE, City)
+  // Shows practitioner results
   if (slug.length === 3) {
-    const state = findStateBySlug(country, stateSlug);
+    const state = findStateByCode(country, locationSlug1);
     if (!state) {
         return notFound();
     }
     const stateName = state.name;
-    const cityName = toTitleCase(citySlug);
+    const cityName = toTitleCase(locationSlug2);
     const title = `${modalityName} in ${cityName}, ${stateName}`;
 
     return (
         <div className="container mx-auto p-6 md:p-8">
             <div className="mb-6">
-                <Link href={`/${countryCode}/find/${modalitySlug}/${stateSlug}`}>
+                <Link href={`/${countryCode}/find/${modalitySlug}/${createSlug(stateName)}`}>
                     <p className="text-sm text-primary hover:underline">&larr; Back to all cities in {stateName}</p>
                 </Link>
             </div>
