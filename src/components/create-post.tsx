@@ -27,8 +27,11 @@ import {
   ChevronDown,
   Info,
   Clock,
+  Loader2,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
+import { moderateContent } from '@/ai/flows/ai-moderation-assistant';
+import { useToast } from '@/hooks/use-toast';
 
 type Audience = 'anyone' | 'connections' | 'group';
 
@@ -119,6 +122,9 @@ export default function CreatePost() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [audience, setAudience] = useState<Audience>('anyone');
+  const [postContent, setPostContent] = useState('');
+  const [isModerating, setIsModerating] = useState(false);
+  const { toast } = useToast();
 
   const getAudienceText = () => {
     switch(audience) {
@@ -128,6 +134,48 @@ export default function CreatePost() {
       default: return 'Anyone';
     }
   }
+
+  const handlePost = async () => {
+    if (!postContent.trim()) {
+        toast({
+            variant: 'destructive',
+            title: 'Empty post',
+            description: 'You cannot submit an empty post.',
+        });
+        return;
+    }
+
+    setIsModerating(true);
+    try {
+      const moderationResult = await moderateContent({ text: postContent });
+      if (moderationResult.isFlagged) {
+        toast({
+          variant: 'destructive',
+          title: 'Post flagged',
+          description: moderationResult.reason,
+        });
+      } else {
+        // Here you would typically add the post to the feed
+        // For now, we'll just show a success message and close the dialog
+        toast({
+          title: 'Post successful!',
+          description: 'Your post has been shared.',
+        });
+        setPostContent('');
+        setIsOpen(false);
+      }
+    } catch (error) {
+      console.error("Moderation error:", error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Could not check post content. Please try again.',
+      });
+    } finally {
+      setIsModerating(false);
+    }
+  };
+
 
   return (
     <>
@@ -166,6 +214,8 @@ export default function CreatePost() {
             <Textarea
               placeholder="What's happening, Jane?"
               className="min-h-48 border-none focus-visible:ring-0 px-4 bg-card text-base"
+              value={postContent}
+              onChange={(e) => setPostContent(e.target.value)}
             />
           </div>
           <DialogFooter className="flex-col sm:flex-row sm:justify-between items-center gap-2">
@@ -187,7 +237,10 @@ export default function CreatePost() {
                 <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground">
                     <Clock className="h-5 w-5" />
                 </Button>
-              <Button onClick={() => setIsOpen(false)} className="rounded-full">Post</Button>
+              <Button onClick={handlePost} disabled={isModerating} className="rounded-full">
+                {isModerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isModerating ? 'Checking...' : 'Post'}
+              </Button>
             </div>
           </DialogFooter>
         </DialogContent>

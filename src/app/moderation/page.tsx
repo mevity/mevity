@@ -9,7 +9,7 @@ export default function ModerationPage() {
         <CardHeader>
           <CardTitle>Content Review</CardTitle>
           <CardDescription>
-            Enter any text content below to check if it violates Mevity's community guidelines. The AI will analyze the text for hate speech, misinformation, or harmful advice.
+            This page is a direct interface to our AI moderation tool. Enter any text below to check if it violates Mevity's community guidelines. This same model is used to automatically review new posts before they are published.
           </CardDescription>
         </CardHeader>
         <CardContent>

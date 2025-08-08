@@ -14,6 +14,7 @@ This file tracks our progress against the project vision and roadmap.
 - [x] Make the "Like" button on posts functional.
 - [x] Make the "Comment" section on posts functional (persist new comments).
 - [x] Make the "Bookmark" button on posts functional.
+- [x] Integrate the AI Moderation tool directly into the content creation and reporting flow.
 
 ## 🚧 Up Next: Deepen Social Engagement
 
@@ -28,7 +29,6 @@ This file tracks our progress against the project vision and roadmap.
 - [ ] Develop subscription tiers and monetization features.
 
 ### AI & Personalization
-- [ ] Integrate the AI Moderation tool directly into the content creation and reporting flow.
 - [ ] Implement an AI-powered post summary feature.
 - [ ] Develop the personalized feed algorithm.
 
