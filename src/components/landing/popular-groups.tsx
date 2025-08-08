@@ -43,7 +43,7 @@ export default function PopularGroups() {
                                             <Star key={i} className="h-4 w-4 text-yellow-400 fill-yellow-400" />
                                         ))}
                                     </div>
-                                    <p className="text-sm font-normal text-muted-foreground">1000+ Members Joined</p>
+                                    <p className="text-sm font-normal text-muted-foreground">{group.memberCount.toLocaleString()}+ Members Joined</p>
                                 </div>
                             </div>
                         </CardContent>
