@@ -8,7 +8,7 @@ body {
 
 @layer base {
   :root {
-    --background: 40 33% 95%; /* Clean Off-White */
+    --background: 40 20% 95%; /* Clean Off-White */
     --foreground: 167 25% 21%; /* Dark Grey-Green */
     --card: 0 0% 100%;
     --card-foreground: 167 25% 21%;
@@ -33,7 +33,7 @@ body {
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
-    --sidebar-background: 40 33% 97%;
+    --sidebar-background: 40 20% 97%;
     --sidebar-foreground: 167 25% 21%;
     --sidebar-primary: 167 25% 33%;
     --sidebar-primary-foreground: 40 33% 98%;
