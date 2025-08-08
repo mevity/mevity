@@ -27,7 +27,7 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => createSlug(s.code).toLowerCase() === stateSlug.toLowerCase());
+    return country.states.find(s => s.code.toLowerCase() === stateSlug.toLowerCase());
 }
 
 // Component for displaying a list of practitioners
@@ -174,7 +174,10 @@ export default function CatchAllFindPage() {
   // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State, City)
   if (slug.length === 3) {
     const state = findStateBySlug(country, stateSlug);
-    const stateName = state ? state.name : toTitleCase(stateSlug);
+    if (!state) {
+        return notFound();
+    }
+    const stateName = state.name;
     const cityName = toTitleCase(citySlug);
     const title = `${modalityName} in ${cityName}, ${stateName}`;
 
