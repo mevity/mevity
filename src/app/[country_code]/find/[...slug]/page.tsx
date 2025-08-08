@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { practitioners, type Country, type State } from '@/lib/mock-data';
+import { practitioners, type Country, type State, type Practitioner } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
 import { useParams, notFound, useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
@@ -22,6 +22,7 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import React from 'react';
+import Head from 'next/head';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -50,8 +51,39 @@ function PractitionerResults({ title }: { title: string }) {
   const filteredPractitioners = practitioners;
   const router = useRouter();
 
+  const generateItemListStructuredData = (practitionersList: Practitioner[]) => {
+    const itemListElement = practitionersList.map((p, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "HealthAndBeautyBusiness",
+        "name": p.name,
+        "url": `/p/${p.username}`,
+        "image": p.avatarUrl,
+        "description": p.bio,
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": p.rating.toString(),
+          "reviewCount": "5" // Placeholder
+        },
+      }
+    }));
+
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "itemListElement": itemListElement,
+    };
+    return JSON.stringify(structuredData);
+  }
+
   return (
     <>
+      <Head>
+        <script type="application/ld+json">
+          {generateItemListStructuredData(filteredPractitioners)}
+        </script>
+      </Head>
       <div className="mb-6">
         <h1 className="text-3xl font-bold font-headline mt-2">
             {title}
@@ -112,8 +144,8 @@ export default function CatchAllFindPage() {
   
   const router = useRouter();
 
+  const countryCode = params.country_code as string;
   const slug = Array.isArray(params.slug) ? params.slug : (params.slug ? [params.slug] : []);
-  const countryCode = (params.country_code as string) || 'us';
   
   useEffect(() => {
     if (!countryCode) return;
@@ -222,7 +254,7 @@ export default function CatchAllFindPage() {
   );
 
   if (loading) {
-    return <div className="container mx-auto px-6 md:px-8 py-6 md:py-8">Loading...</div>;
+    return <div className="container mx-auto px-6 md:px-8 py-8">Loading...</div>;
   }
   
   if (!country) {
@@ -237,36 +269,36 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <div className="container mx-auto px-6 md:px-8">
-            <div className="flex justify-between items-center py-6 md:py-8">
+            <div className="flex justify-between items-center py-8">
                 <Link href={`/${countryCode}/find`}>
                     <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
-            <div className="pb-6 md:pb-8">
+            <div className="pb-8">
                 <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
         </div>
     );
   }
   
-  const backLinkUrl = `/${countryCode}/find/${modalitySlug}`;
-  const backLinkText = `← Back to ${modalityName}`;
+  const state = slug.length === 2 ? findStateBySlug(country, locationSlug1) : findStateByCode(country, locationSlug1);
+  const backLinkText = slug.length === 3 && state ? `← Back to ${modalityName} in ${state.name}` : `← Back to ${modalityName}`;
+  const backLinkUrl = slug.length === 3 && state ? `/${countryCode}/find/${modalitySlug}/${createSlug(state.name)}` : `/${countryCode}/find/${modalitySlug}`;
 
   // Scenario 2: /us/find/yoga/california (Modality and State SLUG)
   // Shows list of cities for that state/modality
   if (slug.length === 2) {
-    const state = findStateBySlug(country, locationSlug1);
     if (state) {
       return (
         <div className="container mx-auto px-6 md:px-8">
-            <div className="flex justify-between items-center py-6 md:py-8">
+            <div className="flex justify-between items-center py-8">
                 <Link href={backLinkUrl}>
                     <p className="text-sm text-primary hover:underline">{backLinkText}</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
-             <div className="pb-6 md:pb-8">
+             <div className="pb-8">
                 <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
         </div>
@@ -279,7 +311,6 @@ export default function CatchAllFindPage() {
   // Scenario 3: /us/find/yoga/ca/los-angeles (Modality, State CODE, City)
   // Shows practitioner results
   if (slug.length === 3) {
-    const state = findStateByCode(country, locationSlug1);
     if (!state) {
         return notFound();
     }
@@ -289,13 +320,13 @@ export default function CatchAllFindPage() {
 
     return (
         <div className="container mx-auto px-6 md:px-8">
-             <div className="flex justify-between items-center py-6 md:py-8">
+             <div className="flex justify-between items-center py-8">
                 <Link href={backLinkUrl}>
                     <p className="text-sm text-primary hover:underline">{backLinkText}</p>
                 </Link>
                 <RenderBreadcrumbs />
             </div>
-            <div className="pb-6 md:pb-8">
+            <div className="pb-8">
                 <PractitionerResults title={title} />
             </div>
         </div>
