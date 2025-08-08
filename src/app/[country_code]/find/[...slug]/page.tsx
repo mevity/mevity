@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { practitioners, type Country, type State } from '@/lib/mock-data';
 import { Star } from 'lucide-react';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, notFound, useRouter } from 'next/navigation';
 import { doc, getDoc } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useEffect, useState } from 'react';
@@ -48,6 +48,7 @@ function PractitionerResults({ title }: { title: string }) {
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
   const filteredPractitioners = practitioners;
+  const router = useRouter();
 
   return (
     <>
@@ -108,6 +109,8 @@ export default function CatchAllFindPage() {
   const [pageTitle, setPageTitle] = useState('');
   const [pageDescription, setPageDescription] = useState('');
   const [breadcrumbs, setBreadcrumbs] = useState<React.ReactNode[]>([]);
+  
+  const router = useRouter();
 
   const slug = Array.isArray(params.slug) ? params.slug : (params.slug ? [params.slug] : []);
   const countryCode = (params.country_code as string) || 'us';
@@ -207,17 +210,15 @@ export default function CatchAllFindPage() {
   }, [pageTitle, pageDescription]);
 
   const RenderBreadcrumbs = () => (
-    <div className="flex justify-end">
-        <Breadcrumb className="mb-4">
+    <Breadcrumb className="mb-4">
         <BreadcrumbList>
             <BreadcrumbItem>
-            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+                <BreadcrumbLink href="/">Home</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             {breadcrumbs}
         </BreadcrumbList>
-        </Breadcrumb>
-    </div>
+    </Breadcrumb>
   );
 
   if (loading) {
@@ -240,20 +241,15 @@ export default function CatchAllFindPage() {
                 <Link href={`/${countryCode}/find`}>
                     <p className="text-sm text-primary hover:underline">&larr; Back to all modalities</p>
                 </Link>
-                <Breadcrumb>
-                    <BreadcrumbList>
-                        <BreadcrumbItem>
-                            <BreadcrumbLink href="/">Home</BreadcrumbLink>
-                        </BreadcrumbItem>
-                        <BreadcrumbSeparator />
-                        {breadcrumbs}
-                    </BreadcrumbList>
-                </Breadcrumb>
+                <RenderBreadcrumbs />
             </div>
             <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
         </div>
     );
   }
+  
+  const backLinkUrl = `/${countryCode}/find/${modalitySlug}`;
+  const backLinkText = `← Back to ${modalityName}`;
 
   // Scenario 2: /us/find/yoga/california (Modality and State SLUG)
   // Shows list of cities for that state/modality
@@ -262,7 +258,12 @@ export default function CatchAllFindPage() {
     if (state) {
       return (
         <div className="container mx-auto p-6 md:p-8">
-            <RenderBreadcrumbs />
+            <div className="flex justify-between items-center mb-4">
+                <Link href={backLinkUrl}>
+                    <p className="text-sm text-primary hover:underline">{backLinkText}</p>
+                </Link>
+                <RenderBreadcrumbs />
+            </div>
             <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />
         </div>
        )
@@ -284,7 +285,12 @@ export default function CatchAllFindPage() {
 
     return (
         <div className="container mx-auto p-6 md:p-8">
-            <RenderBreadcrumbs />
+             <div className="flex justify-between items-center mb-4">
+                <Link href={backLinkUrl}>
+                    <p className="text-sm text-primary hover:underline">{backLinkText}</p>
+                </Link>
+                <RenderBreadcrumbs />
+            </div>
             <PractitionerResults title={title} />
         </div>
     );
