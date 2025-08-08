@@ -22,7 +22,7 @@ export default function TrendingPractitioners() {
                 {trending.map(p => (
                     <Card key={p.id}>
                         <CardContent className="p-4 flex items-center gap-4">
-                            <Avatar className="h-12 w-12">
+                            <Avatar className="h-12 w-12 flex-shrink-0">
                                 <AvatarImage src={p.avatarUrl} alt={p.name} />
                                 <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
                             </Avatar>
