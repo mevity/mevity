@@ -51,7 +51,7 @@ export default function CountrySelector() {
             onClick={() => handleCountryChange(country.code)}
             className={cn(
               'flex items-center gap-2',
-              country.code === currentCountryCode && 'bg-accent'
+              country.code === currentCountryCode && 'font-bold'
             )}
           >
             <Image
