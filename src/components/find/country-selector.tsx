@@ -49,19 +49,17 @@ export default function CountrySelector() {
           <DropdownMenuItem
             key={country.code}
             onClick={() => handleCountryChange(country.code)}
-            className={cn(
-              'flex items-center gap-2',
-              country.code === currentCountryCode && 'font-bold'
-            )}
           >
-            <Image
-              src={country.flagUrl}
-              alt={`${country.name} flag`}
-              width={20}
-              height={15}
-              className="rounded-sm"
-            />
-            <span>{country.name}</span>
+            <div className="flex items-center gap-2">
+                <Image
+                src={country.flagUrl}
+                alt={`${country.name} flag`}
+                width={20}
+                height={15}
+                className="rounded-sm"
+                />
+                <span>{country.name}</span>
+            </div>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
