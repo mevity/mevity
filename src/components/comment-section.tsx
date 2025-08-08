@@ -10,10 +10,10 @@ import type { Comment } from '@/lib/mock-data';
 
 type CommentSectionProps = {
   comments: Comment[];
+  onNewComment: (comment: Comment) => void;
 };
 
-export default function CommentSection({ comments: initialComments }: CommentSectionProps) {
-  const [comments, setComments] = useState<Comment[]>(initialComments);
+export default function CommentSection({ comments, onNewComment }: CommentSectionProps) {
   const [newComment, setNewComment] = useState('');
 
   const handlePostComment = () => {
@@ -27,7 +27,7 @@ export default function CommentSection({ comments: initialComments }: CommentSec
         content: newComment.trim(),
         createdAt: 'Just now',
       };
-      setComments([...comments, newCommentData]);
+      onNewComment(newCommentData);
       setNewComment('');
     }
   };

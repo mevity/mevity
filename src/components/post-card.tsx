@@ -13,7 +13,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { MessageCircle, Heart, Share2, Bookmark } from 'lucide-react';
-import type { Post } from '@/lib/mock-data';
+import type { Post, Comment } from '@/lib/mock-data';
 import CommentSection from './comment-section';
 import ParsedContent from './parsed-content';
 import { cn } from '@/lib/utils';
@@ -29,11 +29,16 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(post.likes);
+  const [comments, setComments] = useState<Comment[]>(post.comments);
 
   const handleLike = () => {
     setIsLiked(!isLiked);
     setLikeCount(isLiked ? likeCount - 1 : likeCount + 1);
   };
+  
+  const handleNewComment = (newComment: Comment) => {
+    setComments([...comments, newComment]);
+  }
 
 
   const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
@@ -110,7 +115,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
                 <MessageCircle className="h-5 w-5" />
             </div>
           </Button>
-             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.comments.length)}</span>
+             <span className="text-sm font-semibold text-muted-foreground">{formatCount(comments.length)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
@@ -129,7 +134,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
             <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
         </div>
       </CardFooter>
-      {showComments && <CommentSection comments={post.comments} />}
+      {showComments && <CommentSection comments={comments} onNewComment={handleNewComment} />}
     </Card>
   );
 }
