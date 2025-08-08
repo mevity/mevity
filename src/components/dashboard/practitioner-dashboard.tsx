@@ -1,35 +1,34 @@
 
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Calendar, Users, BarChart2, Eye, FileText, Settings } from 'lucide-react';
+import { Calendar, Users, BarChart2, Eye, FileText } from 'lucide-react';
 import type { Practitioner } from '@/lib/mock-data';
 import Link from 'next/link';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
+import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { Area, AreaChart, CartesianGrid, XAxis } from 'recharts';
 
 type PractitionerDashboardProps = {
   practitioner: Practitioner;
 };
 
 const chartData = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
-  { month: "April", desktop: 73 },
-  { month: "May", desktop: 209 },
-  { month: "June", desktop: 214 },
+  { month: "January", views: 186 },
+  { month: "February", views: 305 },
+  { month: "March", views: 237 },
+  { month: "April", views: 280 },
+  { month: "May", views: 209 },
+  { month: "June", views: 214 },
 ]
 
 const chartConfig = {
-  desktop: {
-    label: "Desktop",
+  views: {
+    label: "Page Views",
     color: "hsl(var(--primary))",
   },
-}
+} satisfies ChartConfig;
 
 const StatCard = ({ title, value, icon: Icon, description }: { title: string; value: string; icon: React.ElementType, description: string }) => (
     <Card>
@@ -75,50 +74,105 @@ export default function PractitionerDashboard({ practitioner }: PractitionerDash
         </TabsList>
 
         <TabsContent value="overview" className="mt-6">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Profile Views Over Time</CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <ChartContainer config={chartConfig} className="h-[200px] w-full">
-                        <BarChart accessibilityLayer data={chartData}>
-                             <CartesianGrid vertical={false} />
-                            <XAxis
-                                dataKey="month"
-                                tickLine={false}
-                                tickMargin={10}
-                                axisLine={false}
-                                tickFormatter={(value) => value.slice(0, 3)}
-                            />
-                            <ChartTooltip content={<ChartTooltipContent />} />
-                            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-                        </BarChart>
-                    </ChartContainer>
-                </CardContent>
+             <Card>
+              <CardHeader>
+                <CardTitle>Profile Performance</CardTitle>
+                <CardDescription>
+                  Showing total page views for the last 6 months
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ChartContainer config={chartConfig}>
+                  <AreaChart
+                    accessibilityLayer
+                    data={chartData}
+                    margin={{
+                      left: 12,
+                      right: 12,
+                    }}
+                  >
+                    <CartesianGrid vertical={false} />
+                    <XAxis
+                      dataKey="month"
+                      tickLine={false}
+                      axisLine={false}
+                      tickMargin={8}
+                      tickFormatter={(value) => value.slice(0, 3)}
+                    />
+                    <ChartTooltip
+                      cursor={false}
+                      content={<ChartTooltipContent indicator="dot" />}
+                    />
+                    <defs>
+                        <linearGradient id="fillViews" x1="0" y1="0" x2="0" y2="1">
+                        <stop
+                            offset="5%"
+                            stopColor="var(--color-views)"
+                            stopOpacity={0.8}
+                        />
+                        <stop
+                            offset="95%"
+                            stopColor="var(--color-views)"
+                            stopOpacity={0.1}
+                        />
+                        </linearGradient>
+                    </defs>
+                    <Area
+                      dataKey="views"
+                      type="natural"
+                      fill="url(#fillViews)"
+                      stroke="var(--color-views)"
+                      stackId="a"
+                    />
+                  </AreaChart>
+                </ChartContainer>
+              </CardContent>
             </Card>
         </TabsContent>
 
         <TabsContent value="schedule" className="mt-6">
-            <div className="text-center text-muted-foreground py-16 border-2 border-dashed rounded-lg">
-                <Calendar className="mx-auto h-12 w-12 mb-4" />
-                <p className="mb-4">Full schedule management is coming soon.</p>
-                <Button>Manage Availability</Button>
-            </div>
+            <Card className="flex flex-col h-full items-center justify-center py-16 bg-muted/50">
+                <CardHeader>
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+                        <Calendar className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="text-center">Schedule Management</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow pt-4 text-center text-muted-foreground">
+                    <p className="mb-4">Full schedule and availability management is coming soon.</p>
+                    <Button>Manage Availability</Button>
+                </CardContent>
+            </Card>
         </TabsContent>
         <TabsContent value="content" className="mt-6">
-            <div className="text-center text-muted-foreground py-16 border-2 border-dashed rounded-lg">
-                <FileText className="mx-auto h-12 w-12 mb-4" />
-                <p className="mb-4">Content and post management features are on the way.</p>
-                <Button>Create a New Post</Button>
-            </div>
+            <Card className="flex flex-col h-full items-center justify-center py-16 bg-muted/50">
+                <CardHeader>
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+                        <FileText className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="text-center">Content Tools</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow pt-4 text-center text-muted-foreground">
+                    <p className="mb-4">Tools for managing your posts, articles, and courses are on the way.</p>
+                    <Button>Create a New Post</Button>
+                </CardContent>
+            </Card>
         </TabsContent>
         <TabsContent value="clients" className="mt-6">
-            <div className="text-center text-muted-foreground py-16 border-2 border-dashed rounded-lg">
-                <Users className="mx-auto h-12 w-12 mb-4" />
-                <p className="mb-4">Your client list and management tools will be available here.</p>
-            </div>
+             <Card className="flex flex-col h-full items-center justify-center py-16 bg-muted/50">
+                <CardHeader>
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 mb-4">
+                        <Users className="h-8 w-8 text-primary" />
+                    </div>
+                    <CardTitle className="text-center">Client Management</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow pt-4 text-center text-muted-foreground">
+                    <p className="mb-4">Your client list and management tools will be available here soon.</p>
+                </CardContent>
+            </Card>
         </TabsContent>
       </Tabs>
     </div>
   );
 }
+
