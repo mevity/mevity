@@ -14,9 +14,9 @@ import {
 
 export default function PractitionersPage() {
   return (
-    <div className="container mx-auto p-6 md:p-8">
-      <div className="flex justify-end">
-        <Breadcrumb className="mb-4">
+    <div className="container mx-auto px-6 md:px-8">
+      <div className="flex justify-end py-6 md:py-8">
+        <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
               <BreadcrumbLink href="/">Home</BreadcrumbLink>
@@ -32,7 +32,9 @@ export default function PractitionersPage() {
         <h1 className="text-3xl font-bold font-headline">Find a Practitioner</h1>
         <CountrySelector />
       </div>
-      <ModalityList />
+      <div className="pb-6 md:pb-8">
+        <ModalityList />
+      </div>
     </div>
   );
 }
