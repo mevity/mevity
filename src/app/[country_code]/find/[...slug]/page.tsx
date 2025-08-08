@@ -207,15 +207,17 @@ export default function CatchAllFindPage() {
   }, [pageTitle, pageDescription]);
 
   const RenderBreadcrumbs = () => (
-    <Breadcrumb className="mb-4">
-      <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/">Home</BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        {breadcrumbs}
-      </BreadcrumbList>
-    </Breadcrumb>
+    <div className="flex justify-end">
+        <Breadcrumb className="mb-4">
+        <BreadcrumbList>
+            <BreadcrumbItem>
+            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            {breadcrumbs}
+        </BreadcrumbList>
+        </Breadcrumb>
+    </div>
   );
 
   if (loading) {
