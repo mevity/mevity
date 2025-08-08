@@ -15,6 +15,7 @@ This file tracks our progress against the project vision and roadmap.
 - [x] Make the "Comment" section on posts functional (persist new comments).
 - [x] Make the "Bookmark" button on posts functional.
 - [x] Integrate the AI Moderation tool directly into the content creation and reporting flow.
+- [x] Implement friend request/follow functionality on user/practitioner profiles.
 
 ## 🚧 Up Next: Deepen Social Engagement
 
