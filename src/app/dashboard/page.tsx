@@ -12,6 +12,22 @@ import { users, type User } from '@/lib/mock-data';
 import MemberDashboard from '@/components/dashboard/member-dashboard';
 import PractitionerDashboard from '@/components/dashboard/practitioner-dashboard';
 import DashboardStats from '@/components/dashboard/dashboard-stats';
+import type { Timestamp } from 'firebase/firestore';
+
+export type Booking = {
+  id: string;
+  userId: string;
+  practitionerId: string;
+  practitionerName: string;
+  serviceId: string;
+  serviceName: string;
+  date: string;
+  time: string;
+  price: number;
+  status: 'confirmed' | 'cancelled';
+  createdAt: Timestamp;
+};
+
 
 export default function DashboardPage() {
   const { user, loading: authLoading } = useAuth();

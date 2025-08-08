@@ -18,16 +18,7 @@ import { useFriend } from '@/contexts/FriendContext';
 import { courses, type Member } from '@/lib/mock-data';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
-
-export type Booking = {
-  id: string;
-  practitionerName: string;
-  serviceName: string;
-  date: string;
-  time: string;
-  price: number;
-  status: 'confirmed' | 'cancelled';
-};
+import type { Booking } from '@/app/dashboard/page';
 
 export type Course = (typeof courses)[0];
 
@@ -191,4 +182,3 @@ export default function MemberDashboard({ member }: MemberDashboardProps) {
     </div>
   );
 }
-
