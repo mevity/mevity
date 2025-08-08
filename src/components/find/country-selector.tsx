@@ -1,8 +1,11 @@
 
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { countries } from '@/lib/mock-data';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import type { Country } from '@/lib/mock-data';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,18 +15,42 @@ import {
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import { ChevronDown } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CountrySelector() {
   const params = useParams();
   const router = useRouter();
+  const [countries, setCountries] = useState<Country[]>([]);
+  const [loading, setLoading] = useState(true);
+  
   const currentCountryCode = params.country_code as string;
+
+  useEffect(() => {
+    const fetchCountries = async () => {
+      try {
+        const countriesCollection = collection(db, 'countries');
+        const countrySnapshot = await getDocs(countriesCollection);
+        const countriesList = countrySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Country));
+        setCountries(countriesList);
+      } catch (error) {
+        console.error("Error fetching countries:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCountries();
+  }, []);
 
   const currentCountry = countries.find((c) => c.code === currentCountryCode);
 
   const handleCountryChange = (newCountryCode: string) => {
     router.push(`/${newCountryCode}/find`);
   };
+
+  if (loading) {
+    return <Skeleton className="h-10 w-32" />;
+  }
 
   if (!currentCountry) {
     return null;

@@ -1,6 +1,7 @@
 
 
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -27,7 +28,7 @@ export type Practitioner = BaseUser & {
 export type User = Practitioner | Member;
 
 export type Comment = {
-  id: string;
+  id:string;
   author: {
     name: string;
     avatarUrl: string;
@@ -116,35 +117,6 @@ export type Country = {
   flagUrl: string;
   states: State[];
 };
-
-export const countries: Omit<Country, 'states'>[] = [
-  {
-    name: 'United States',
-    code: 'us',
-    flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=US',
-  },
-  {
-    name: 'Australia',
-    code: 'au',
-    flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=AU',
-  },
-  {
-    name: 'New Zealand',
-    code: 'nz',
-    flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=NZ',
-  },
-  {
-    name: 'Canada',
-    code: 'ca',
-    flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=CA',
-  },
-  {
-    name: 'United Kingdom',
-    code: 'gb',
-    flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=GB',
-  },
-];
-
 
 export const popularModalities = [
     "Yoga",
@@ -450,113 +422,4 @@ export const reviews: Review[] = [
     rating: 5,
     content: "I was skeptical about online sessions, but Dr. Reed creates a warm and supportive environment. I've learned so much and highly recommend her.",
   }
-];
-
-export const modalitiesData = [
-    {
-    category: 'Holistic & Alternative Medicine',
-    items: [
-      'Ayurvedic Practitioners',
-      'Ayurvedic Bodyworkers',
-      'Traditional Chinese Medicine Practitioners',
-      'Acupuncturists',
-      'Naturopaths',
-      'Homeopaths',
-      'Herbalists',
-      'Integrative Medicine Practitioners',
-      'Functional Medicine Practitioners',
-      'Tibetan Medicine Practitioners',
-    ],
-  },
-  {
-    category: 'Mind-Body & Movement Therapies',
-    items: [
-      'Meditation Teachers',
-      'Yoga Instructors',
-      'Pilates',
-      'Tai Chi & Qigong Instructors',
-      'Breathwork Facilitators',
-      'Somatic Therapists',
-    ],
-  },
-  {
-    category: 'Energy Healing & Spiritual Therapies',
-    items: [
-      'Reiki Practitioners',
-      'Pranic Healing Practitioners',
-      'Crystal Healers',
-      'Sound Healers',
-      'Polarity Therapists',
-      'Reflexologists',
-    ],
-  },
-  {
-    category: 'Massage & Bodywork Therapies',
-    items: [
-      'Massage Therapists',
-      'Swedish Massage Therapists',
-      'Deep Tissue Massage Therapists',
-      'Sports Massage Therapists',
-      'Thai Massage Therapists',
-      'Cupping Therapists',
-      'Acupressure Therapists',
-      'Craniosacral Therapists',
-      'Rolfing Practitioners',
-      'Bowen Therapists',
-      'Myofascial Release Therapists',
-      'Trigger Point Release Therapists',
-    ],
-  },
-  {
-    category: 'Chiropractic & Osteopathy',
-    items: [
-      'Chiropractors',
-      'Osteopaths',
-      'Physical Therapists',
-      'Alexander Technique Teachers',
-      'Feldenkrais Practitioners',
-    ],
-  },
-  {
-    category: 'Nutrition & Herbal Therapies',
-    items: [
-      'Aromatherapists',
-      'Flower Essence Therapists',
-      'Nutritionists',
-      'Functional Nutritionists',
-      'Ayurvedic Nutritionists',
-      'Dietitians',
-      'Weight Loss Coaches',
-      'Allergy Specialists',
-    ],
-  },
-   {
-    category: 'Counseling & Mental Health',
-    items: [
-      'Counselors',
-      'Psychologists',
-      'Psychotherapists',
-      'Hypnotherapists',
-    ],
-  },
-  {
-    category: 'Holistic Coaching & Wellness',
-    items: [
-      'Life Coaches',
-      'Health Coaches',
-      'Wellness Coaches',
-      'Relationship Coaches',
-      'NLP Coaches',
-      'Spiritual Coaches',
-    ],
-  },
-  {
-    category: 'Pregnancy & Child Wellness Services',
-    items: [
-      'Prenatal Educators',
-      'Doulas',
-      'Prenatal Yoga Instructors',
-      'Infant Massage Therapists',
-    ],
-  },
 ];
