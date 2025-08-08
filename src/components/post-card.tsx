@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -27,6 +27,14 @@ type PostCardProps = {
 export default function PostCard({ post, compact = false }: PostCardProps) {
   const [showComments, setShowComments] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(post.likes);
+
+  const handleLike = () => {
+    setIsLiked(!isLiked);
+    setLikeCount(isLiked ? likeCount - 1 : likeCount + 1);
+  };
+
 
   const AuthorLink = ({ children, className }: { children: React.ReactNode, className?: string }) => {
     const href = post.author.role === 'practitioner' 
@@ -89,12 +97,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       </CardContent>
       <CardFooter className="flex justify-around border-t pt-4">
         <div className="flex flex-col items-center gap-1 text-center">
-          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent">
+          <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={handleLike}>
             <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center hover:bg-primary text-foreground hover:text-primary-foreground">
-              <Heart className="h-5 w-5" />
+              <Heart className={cn("h-5 w-5", isLiked && "fill-red-500 text-red-500")} />
             </div>
           </Button>
-            <span className="text-sm font-semibold text-muted-foreground">{formatCount(post.likes)}</span>
+            <span className="text-sm font-semibold text-muted-foreground">{formatCount(likeCount)}</span>
         </div>
         <div className="flex flex-col items-center gap-1 text-center">
           <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-transparent" onClick={() => !compact && setShowComments(!showComments)}>

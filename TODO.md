@@ -10,10 +10,10 @@ This file tracks our progress against the project vision and roadmap.
     - [x] Implemented homepage search with auto-suggestions.
     - [x] Added loading skeletons for a smoother user experience.
     - [x] Refined the color palette for a cohesive light and dark theme.
+- [x] Make the "Like" button on posts functional.
 
 ## 🚧 Up Next: Deepen Social Engagement
 
-- [ ] Make the "Like" button on posts functional.
 - [ ] Make the "Comment" section on posts functional (persist new comments).
 - [ ] Make the "Bookmark" button on posts functional.
 - [ ] Implement friend request/follow functionality on user/practitioner profiles.
