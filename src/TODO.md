@@ -16,16 +16,15 @@ This file tracks our progress against the project vision and roadmap.
 - [x] Make the "Bookmark" button on posts functional.
 - [x] Integrate the AI Moderation tool directly into the content creation and reporting flow.
 - [x] Implement friend request/follow functionality on user/practitioner profiles.
+- [x] Implement a functional "Courses" tab on practitioner profiles.
 
 ## 🚧 Up Next: Deepen Social Engagement
 
-- [ ] Implement friend request/follow functionality on user/practitioner profiles.
+- [ ] Implement a functional "Events" tab on practitioner profiles.
 
 ## 🚀 Future Milestones
 
 ### Practitioner Offerings & Monetization
-- [ ] Implement a functional "Courses" tab on practitioner profiles.
-- [ ] Implement a functional "Events" tab on practitioner profiles.
 - [ ] Enable the "Book a Session" widget with full functionality.
 - [ ] Develop subscription tiers and monetization features.
 
@@ -37,3 +36,4 @@ This file tracks our progress against the project vision and roadmap.
 - [ ] Build out real-time notifications.
 - [ ] Implement direct messaging between users.
 - [ ] Add interactive features to groups (polls, Q&A).
+

@@ -12,7 +12,7 @@ import PostCard from '@/components/post-card';
 import CourseCard from '@/components/course-card';
 import EventCard from '@/components/event-card';
 import BookingWidget from '@/components/booking-widget';
-import type { Practitioner } from '@/lib/mock-data';
+import type { Practitioner, Course } from '@/lib/mock-data';
 import SimilarPractitioners from '@/components/find/similar-practitioners';
 import {
   Carousel,
@@ -26,12 +26,14 @@ import WriteReviewDialog from '@/components/find/write-review-dialog';
 import { useFollow } from '@/contexts/FollowContext';
 import { Card, CardContent } from '@/components/ui/card';
 import Head from 'next/head';
+import EnrollmentDialog from '@/components/enrollment-dialog';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
   const username = params.username as string;
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isReviewDialogOpen, setIsReviewDialogOpen] = useState(false);
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const { isFollowing, toggleFollow } = useFollow();
   
   const practitioner = users.find(
@@ -45,6 +47,10 @@ export default function PractitionerProfilePage() {
   const practitionerPosts = posts.filter(
     (post) => post.author.username === practitioner.username
   );
+
+  const handleEnrollClick = (course: Course) => {
+    setSelectedCourse(course);
+  };
 
   const generateStructuredData = () => {
     const structuredData = {
@@ -165,7 +171,9 @@ export default function PractitionerProfilePage() {
               <TabsContent value="courses" className="mt-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {courses.length > 0 ? (
-                    courses.map((course) => <CourseCard key={course.id} course={course} />)
+                    courses.map((course) => (
+                      <CourseCard key={course.id} course={course} onEnroll={() => handleEnrollClick(course)} />
+                    ))
                   ) : (
                     <p className="text-center text-muted-foreground py-8 col-span-full">No courses available.</p>
                   )}
@@ -219,6 +227,17 @@ export default function PractitionerProfilePage() {
           isOpen={isReviewDialogOpen}
           onOpenChange={setIsReviewDialogOpen}
         />
+        {selectedCourse && (
+          <EnrollmentDialog
+            course={selectedCourse}
+            isOpen={!!selectedCourse}
+            onOpenChange={(isOpen) => {
+              if (!isOpen) {
+                setSelectedCourse(null);
+              }
+            }}
+          />
+        )}
       </div>
     </>
   );

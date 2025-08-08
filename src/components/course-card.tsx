@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -5,9 +6,10 @@ import type { Course } from '@/lib/mock-data';
 
 type CourseCardProps = {
   course: Course;
+  onEnroll: () => void;
 };
 
-export default function CourseCard({ course }: CourseCardProps) {
+export default function CourseCard({ course, onEnroll }: CourseCardProps) {
   return (
     <Card className="flex flex-col">
       <CardHeader>
@@ -27,7 +29,7 @@ export default function CourseCard({ course }: CourseCardProps) {
       </CardContent>
       <CardFooter className="flex justify-between items-center">
         <p className="text-lg font-bold text-primary">${course.price.toFixed(2)}</p>
-        <Button>Enroll Now</Button>
+        <Button onClick={onEnroll}>Enroll Now</Button>
       </CardFooter>
     </Card>
   );
