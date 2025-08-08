@@ -4,9 +4,12 @@ import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { practitioners, countries, popularModalities, Country, State } from '@/lib/mock-data';
+import { practitioners, popularModalities, type Country, type State } from '@/lib/mock-data';
 import { Star, ChevronRight } from 'lucide-react';
 import { useParams, notFound } from 'next/navigation';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { useEffect, useState } from 'react';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -21,7 +24,7 @@ const toTitleCase = (str: string) => {
 };
 
 const findStateBySlug = (country: Country, stateSlug: string): State | undefined => {
-    return country.states.find(s => createSlug(s.name) === stateSlug || s.code === stateSlug);
+    return country.states.find(s => createSlug(s.name) === stateSlug || s.code.toLowerCase() === stateSlug);
 }
 
 // Component for displaying a list of practitioners
@@ -158,14 +161,41 @@ function StateBrowsePage({ country, state }: { country: Country, state: State })
 
 export default function CatchAllFindPage() {
   const params = useParams();
-  if (!params) {
-    return notFound();
-  }
+  const [country, setCountry] = useState<Country | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const slug = (params.slug as string[]) || [];
   const countryCode = params.country_code as string || 'us';
 
-  const country = countries.find(c => c.code === countryCode);
+  useEffect(() => {
+    if (!countryCode) return;
+
+    const fetchCountryData = async () => {
+      setLoading(true);
+      try {
+        const countryDocRef = doc(db, 'countries', countryCode);
+        const countryDoc = await getDoc(countryDocRef);
+
+        if (countryDoc.exists()) {
+          setCountry(countryDoc.data() as Country);
+        } else {
+          setCountry(null);
+        }
+      } catch (error) {
+        console.error("Error fetching country data:", error);
+        setCountry(null);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchCountryData();
+  }, [countryCode]);
+
+  if (loading) {
+    return <div className="container mx-auto p-6 md:p-8">Loading...</div>;
+  }
+  
   if (!country) {
     return notFound();
   }
@@ -173,7 +203,7 @@ export default function CatchAllFindPage() {
   // Scenario 1: /us/find/ca  (Just a state code)
   // Length of slug is 1, and it's a valid state code for the country.
   if (slug.length === 1) {
-    const state = country.states.find(s => s.code === slug[0]);
+    const state = findStateBySlug(country, slug[0]);
     if (state) {
       return (
         <div className="container mx-auto p-6 md:p-8">

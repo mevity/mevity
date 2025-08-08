@@ -1,5 +1,6 @@
 
 
+
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -109,125 +110,41 @@ export type State = {
 };
 
 export type Country = {
+  id?: string; // Document ID from Firestore
   name: string;
   code: string;
   flagUrl: string;
   states: State[];
 };
 
-export const us_locations: Country = {
+export const countries: Omit<Country, 'states'>[] = [
+  {
     name: 'United States',
     code: 'us',
     flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=US',
-    states: [
-      { name: 'Alabama', code: 'al', cities: [{ name: 'Birmingham' }, { name: 'Montgomery' }] },
-      { name: 'Alaska', code: 'ak', cities: [{ name: 'Anchorage' }] },
-      { name: 'Arizona', code: 'az', cities: [{ name: 'Phoenix' }, { name: 'Tucson' }] },
-      { name: 'Arkansas', code: 'ar', cities: [{ name: 'Little Rock' }] },
-      { name: 'California', code: 'ca', cities: [{ name: 'Los Angeles' }, { name: 'San Francisco' }, { name: 'San Diego' }] },
-      { name: 'Colorado', code: 'co', cities: [{ name: 'Denver' }, { name: 'Colorado Springs' }] },
-      { name: 'Connecticut', code: 'ct', cities: [{ name: 'Bridgeport' }, { name: 'New Haven' }] },
-      { name: 'Delaware', code: 'de', cities: [{ name: 'Wilmington' }] },
-      { name: 'Florida', code: 'fl', cities: [{ name: 'Miami' }, { name: 'Orlando' }, { name: 'Tampa' }] },
-      { name: 'Georgia', code: 'ga', cities: [{ name: 'Atlanta' }] },
-      { name: 'Hawaii', code: 'hi', cities: [{ name: 'Honolulu' }] },
-      { name: 'Idaho', code: 'id', cities: [{ name: 'Boise' }] },
-      { name: 'Illinois', code: 'il', cities: [{ name: 'Chicago' }] },
-      { name: 'Indiana', code: 'in', cities: [{ name: 'Indianapolis' }] },
-      { name: 'Iowa', code: 'ia', cities: [{ name: 'Des Moines' }] },
-      { name: 'Kansas', code: 'ks', cities: [{ name: 'Wichita' }] },
-      { name: 'Kentucky', code: 'ky', cities: [{ name: 'Louisville' }] },
-      { name: 'Louisiana', code: 'la', cities: [{ name: 'New Orleans' }] },
-      { name: 'Maine', code: 'me', cities: [{ name: 'Portland' }] },
-      { name: 'Maryland', code: 'md', cities: [{ name: 'Baltimore' }] },
-      { name: 'Massachusetts', code: 'ma', cities: [{ name: 'Boston' }] },
-      { name: 'Michigan', code: 'mi', cities: [{ name: 'Detroit' }] },
-      { name: 'Minnesota', code: 'mn', cities: [{ name: 'Minneapolis' }] },
-      { name: 'Mississippi', code: 'ms', cities: [{ name: 'Jackson' }] },
-      { name: 'Missouri', code: 'mo', cities: [{ name: 'Kansas City' }, { name: 'St. Louis' }] },
-      { name: 'Montana', code: 'mt', cities: [{ name: 'Billings' }] },
-      { name: 'Nebraska', code: 'ne', cities: [{ name: 'Omaha' }] },
-      { name: 'Nevada', code: 'nv', cities: [{ name: 'Las Vegas' }, { name: 'Reno' }] },
-      { name: 'New Hampshire', code: 'nh', cities: [{ name: 'Manchester' }] },
-      { name: 'New Jersey', code: 'nj', cities: [{ name: 'Newark' }] },
-      { name: 'New Mexico', code: 'nm', cities: [{ name: 'Albuquerque' }] },
-      { name: 'New York', code: 'ny', cities: [{ name: 'New York City' }, { name: 'Buffalo' }] },
-      { name: 'North Carolina', code: 'nc', cities: [{ name: 'Charlotte' }, { name: 'Raleigh' }] },
-      { name: 'North Dakota', code: 'nd', cities: [{ name: 'Fargo' }] },
-      { name: 'Ohio', code: 'oh', cities: [{ name: 'Columbus' }, { name: 'Cleveland' }] },
-      { name: 'Oklahoma', code: 'ok', cities: [{ name: 'Oklahoma City' }] },
-      { name: 'Oregon', code: 'or', cities: [{ name: 'Portland' }] },
-      { name: 'Pennsylvania', code: 'pa', cities: [{ name: 'Philadelphia' }, { name: 'Pittsburgh' }] },
-      { name: 'Rhode Island', code: 'ri', cities: [{ name: 'Providence' }] },
-      { name: 'South Carolina', code: 'sc', cities: [{ name: 'Charleston' }] },
-      { name: 'South Dakota', code: 'sd', cities: [{ name: 'Sioux Falls' }] },
-      { name: 'Tennessee', code: 'tn', cities: [{ name: 'Nashville' }, { name: 'Memphis' }] },
-      { name: 'Texas', code: 'tx', cities: [{ name: 'Houston' }, { name: 'Austin' }, { name: 'Dallas' }] },
-      { name: 'Utah', code: 'ut', cities: [{ name: 'Salt Lake City' }] },
-      { name: 'Vermont', code: 'vt', cities: [{ name: 'Burlington' }] },
-      { name: 'Virginia', code: 'va', cities: [{ name: 'Virginia Beach' }] },
-      { name: 'Washington', code: 'wa', cities: [{ name: 'Seattle' }] },
-      { name: 'West Virginia', code: 'wv', cities: [{ name: 'Charleston' }] },
-      { name: 'Wisconsin', code: 'wi', cities: [{ name: 'Milwaukee' }] },
-      { name: 'Wyoming', code: 'wy', cities: [{ name: 'Cheyenne' }] },
-    ],
-  };
-
-export const au_locations: Country = {
+  },
+  {
     name: 'Australia',
     code: 'au',
     flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=AU',
-    states: [
-      { name: 'Australian Capital Territory', code: 'act', cities: [{ name: 'Canberra' }] },
-      { name: 'New South Wales', code: 'nsw', cities: [{ name: 'Sydney' }, { name: 'Newcastle' }, { name: 'Wollongong' }] },
-      { name: 'Northern Territory', code: 'nt', cities: [{ name: 'Darwin' }, { name: 'Alice Springs' }] },
-      { name: 'Queensland', code: 'qld', cities: [{ name: 'Brisbane' }, { name: 'Gold Coast' }, { name: 'Cairns' }] },
-      { name: 'South Australia', code: 'sa', cities: [{ name: 'Adelaide' }, { name: 'Mount Gambier' }] },
-      { name: 'Tasmania', code: 'tas', cities: [{ name: 'Hobart' }, { name: 'Launceston' }] },
-      { name: 'Victoria', code: 'vic', cities: [{ name: 'Melbourne' }, { name: 'Geelong' }, { name: 'Ballarat' }] },
-      { name: 'Western Australia', code: 'wa', cities: [{ name: 'Perth' }, { name: 'Fremantle' }, { name: 'Mandurah' }] },
-    ],
-  };
-
-export const nz_locations: Country = {
+  },
+  {
     name: 'New Zealand',
     code: 'nz',
     flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=NZ',
-    states: [
-        { name: 'Auckland Region', code: 'auk', cities: [{ name: 'Auckland' }] },
-        { name: 'Wellington Region', code: 'wtg', cities: [{ name: 'Wellington' }] },
-    ]
-  };
-
-export const ca_locations: Country = {
+  },
+  {
     name: 'Canada',
     code: 'ca',
     flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=CA',
-    states: [
-        { name: 'Ontario', code: 'on', cities: [{ name: 'Toronto' }] },
-        { name: 'British Columbia', code: 'bc', cities: [{ name: 'Vancouver' }] },
-        { name: 'Quebec', code: 'qc', cities: [{ name: 'Montreal' }] },
-    ],
-  };
-
-export const gb_locations: Country = {
+  },
+  {
     name: 'United Kingdom',
     code: 'gb',
     flagUrl: 'https://placehold.co/32x20/000000/FFFFFF/png?text=GB',
-    states: [
-        { name: 'England', code: 'eng', cities: [{ name: 'London' }, { name: 'Manchester' }] },
-        { name: 'Scotland', code: 'sct', cities: [{ name: 'Glasgow' }, { name: 'Edinburgh' }] },
-    ],
-  };
-
-
-export const countries: Country[] = [
-  us_locations,
-  au_locations,
-  nz_locations,
-  ca_locations,
-  gb_locations
+  },
 ];
+
 
 export const popularModalities = [
     "Yoga",
