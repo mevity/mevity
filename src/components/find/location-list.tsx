@@ -3,9 +3,7 @@
 
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
-import { MapPin, ChevronRight } from 'lucide-react';
 import type { Country } from '@/lib/mock-data';
-import { useParams } from 'next/navigation';
 import { Skeleton } from '../ui/skeleton';
 import React from 'react';
 
@@ -20,8 +18,6 @@ interface LocationListProps {
 }
 
 export default function LocationList({ country, modality }: LocationListProps) {
-  const params = useParams();
-  const countryCode = params.country_code as string;
 
   if (!country) {
     return (
@@ -47,7 +43,7 @@ export default function LocationList({ country, modality }: LocationListProps) {
   }
 
   return (
-    <div>
+    <>
         <div className="mb-6">
             <h1 className="text-3xl font-bold font-headline mt-2">
                 Find {modality.name} in {country.name}
@@ -61,20 +57,18 @@ export default function LocationList({ country, modality }: LocationListProps) {
                 <CardTitle>Browse by State/Region</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-2">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-0">
                 {country.states.map((state) => (
-                    <div key={state.name}>
-                    <Link href={`/${country.code}/find/${modality.slug}/${createSlug(state.name)}`}>
-                        <p className="flex items-center justify-between text-muted-foreground hover:text-primary font-medium transition-colors py-2">
-                            <span>{state.name}</span>
-                            <ChevronRight className="h-4 w-4" />
-                        </p>
+                    <li key={state.name} className="border-b">
+                    <Link href={`/${country.code}/find/${modality.slug}/${createSlug(state.name)}`} 
+                        className="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                            {state.name}
                     </Link>
-                    </div>
+                    </li>
                 ))}
-                </div>
+                </ul>
             </CardContent>
         </Card>
-    </div>
+    </>
   );
 }
