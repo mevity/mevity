@@ -70,7 +70,7 @@ export default function ActivityPanel({ isPanelOpen, closePanel }: ActivityPanel
 
   return (
     <SideSheet open={isPanelOpen} onOpenChange={(open) => !open && closePanel()}>
-        <SideSheetContent side="right">
+        <SideSheetContent side="left">
             <SideSheetHeader>
                 <SideSheetTitle>Notifications</SideSheetTitle>
             </SideSheetHeader>
