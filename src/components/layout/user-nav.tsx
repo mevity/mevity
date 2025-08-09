@@ -35,7 +35,7 @@ export function UserNav() {
   if (!user) {
     return (
       <Link href="/login" passHref>
-        <Button variant="ghost" className="w-full justify-start gap-2 p-2 text-left">
+        <Button variant="ghost" className="w-full justify-start gap-2 p-2 text-left rounded-md">
           <LogIn className="h-4 w-4" />
           <span>Login</span>
         </Button>
@@ -48,7 +48,7 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="relative h-auto w-full justify-start gap-2 p-2 text-left"
+          className="relative h-auto w-full justify-start gap-2 p-2 text-left rounded-md"
         >
           <Avatar className="h-8 w-8">
             <AvatarImage src={user.photoURL || "https://placehold.co/100x100.png"} alt={user.displayName || "User"} />
