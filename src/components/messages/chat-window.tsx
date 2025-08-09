@@ -31,7 +31,7 @@ export default function ChatWindow({ conversation }: ChatWindowProps) {
 
   return (
     <div className="flex-1 flex flex-col h-full">
-      <header className="p-4 border-b flex items-center gap-4">
+      <header className="p-4 border-b flex items-center gap-4 h-[73px]">
         <Avatar>
           <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
           <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>

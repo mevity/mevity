@@ -20,9 +20,6 @@ export default function MessagesPage() {
 
   return (
     <div className="h-screen flex flex-col">
-       <header className="p-4 border-b">
-        <h1 className="text-2xl font-bold font-headline">Messages</h1>
-      </header>
       <div className="flex-1 flex overflow-hidden">
         <ConversationList onSelectConversation={setSelectedConversation} />
         <Separator orientation="vertical" />
