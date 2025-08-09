@@ -5,7 +5,7 @@ import { useEffect, useState, useMemo, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import type { HealthTopicCategory } from '@/lib/mock-data';
+import type { HealthTopicCategory, HealthTopic } from '@/lib/mock-data';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -40,7 +40,7 @@ export default function HealthTopicsPage() {
     const sections = useMemo(() => {
         return healthTopics.map(category => ({
             heading: category.category,
-            items: category.topics.map(topic => ({ name: topic, slug: createSlug(topic) }))
+            items: category.topics.map((topic: HealthTopic) => ({ name: topic.name, slug: createSlug(topic.name) }))
         }));
     }, [healthTopics]);
 
