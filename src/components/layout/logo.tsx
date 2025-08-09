@@ -9,8 +9,7 @@ export default function Logo({ className }: { className?: string }) {
 
   const lightLogo = "https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity%20Logo%20Light.svg?alt=media&token=803ef080-29ef-4411-bfbe-bc52a71f34b4";
   
-  // Use the light logo on dark backgrounds, and the dark logo on light backgrounds
-  const logoSrc = theme === 'dark' ? lightLogo : lightLogo;
+  const logoSrc = lightLogo;
 
   return (
     <Link href="/" className={cn("relative flex items-center h-10 w-28", className)}>
