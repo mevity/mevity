@@ -3,7 +3,7 @@
 
 import { useActivity, type Activity as ActivityItem, type ActivityType } from '@/contexts/ActivityContext';
 import { cn } from '@/lib/utils';
-import { Bell, ChevronRight, X } from 'lucide-react';
+import { Bell, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
@@ -73,9 +73,6 @@ export default function ActivityPanel({ isPanelOpen, closePanel }: ActivityPanel
         <SideSheetContent>
             <SideSheetHeader>
                 <SideSheetTitle>Notifications</SideSheetTitle>
-                 <Button variant="ghost" size="icon" onClick={closePanel} className="absolute top-3 right-3">
-                    <X className="h-5 w-5" />
-                </Button>
             </SideSheetHeader>
              <div className="p-4 border-b">
                 <div className="flex flex-wrap gap-2">
