@@ -227,20 +227,14 @@ export default function HealthTopicPage() {
             
              {/* Related Topics Section */}
             <div className="mt-16">
-                <Card>
-                    <CardHeader>
-                        <CardTitle>Related Topics</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex flex-wrap gap-2">
-                            {relatedTopics.map(topic => (
-                                <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
-                                    <Button variant="outline">{topic}</Button>
-                                </Link>
-                            ))}
-                        </div>
-                    </CardContent>
-                </Card>
+                <h2 className="text-2xl font-bold font-headline mb-4">Related Topics</h2>
+                <div className="flex flex-wrap gap-2">
+                    {relatedTopics.map(topic => (
+                        <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
+                            <Button variant="outline">{topic}</Button>
+                        </Link>
+                    ))}
+                </div>
             </div>
 
             {/* CTA Footer */}
