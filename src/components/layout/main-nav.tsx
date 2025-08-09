@@ -47,6 +47,7 @@ import Logo from './logo';
 import React from 'react';
 
 const discoverNavItems = [
+    { href: '/health-topics', icon: Library, label: 'Health Topics' },
     { href: '/us/find', icon: Heart, label: 'Practitioners' },
     { href: '/groups', icon: Users, label: 'Groups' },
     { href: '/events', icon: Calendar, label: 'Events' },
@@ -166,13 +167,6 @@ export default function MainNav({ isActivityPanelOpen, setActivityPanelOpen }: M
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" tooltip={{children: "Activity",}} onClick={handleActivityClick}>
-              <Bell className="h-5 w-5" />
-              <span>Activity</span>
-              {activityUnreadCount > 0 && <SidebarMenuBadge>{activityUnreadCount.toString()}</SidebarMenuBadge>}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <Link href="/messages">
               <SidebarMenuButton size="lg" isActive={isFindActive('/messages')} tooltip={{children: "Messages"}}>
                 <MessageSquare className="h-5 w-5" />
@@ -180,6 +174,13 @@ export default function MainNav({ isActivityPanelOpen, setActivityPanelOpen }: M
                 {totalUnreadCount > 0 && <SidebarMenuBadge>{totalUnreadCount.toString()}</SidebarMenuBadge>}
               </SidebarMenuButton>
             </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" tooltip={{children: "Activity",}} onClick={handleActivityClick}>
+              <Bell className="h-5 w-5" />
+              <span>Activity</span>
+              {activityUnreadCount > 0 && <SidebarMenuBadge>{activityUnreadCount.toString()}</SidebarMenuBadge>}
+            </SidebarMenuButton>
           </SidebarMenuItem>
            <SidebarMenuItem>
             <NavGroup label="Discover" items={discoverNavItems} icon={Compass}/>
