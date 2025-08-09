@@ -23,7 +23,7 @@ export function ThemeToggle() {
         const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         setTheme(systemTheme);
     }
-  }, [theme, setTheme]);
+  }, [setTheme]);
   
   return (
     <div className="flex items-center space-x-2" style={{ transform: 'scale(0.6)'}}>
