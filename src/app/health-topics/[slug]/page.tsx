@@ -118,13 +118,12 @@ export default function HealthTopicPage() {
 
             {/* Main Content with Tabs */}
             <Tabs defaultValue="practitioners" className="mt-8">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6 h-auto flex-wrap">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-5 h-auto flex-wrap">
                     <TabsTrigger value="practitioners">Practitioners</TabsTrigger>
                     <TabsTrigger value="groups">Groups</TabsTrigger>
                     <TabsTrigger value="events">Events</TabsTrigger>
                     <TabsTrigger value="courses">Courses</TabsTrigger>
                     <TabsTrigger value="articles">Articles</TabsTrigger>
-                    <TabsTrigger value="related">Related Topics</TabsTrigger>
                 </TabsList>
                 
                 {/* Practitioners Section */}
@@ -224,27 +223,26 @@ export default function HealthTopicPage() {
                         {relevantArticles.map(post => <PostCard key={post.id} post={post} />)}
                     </div>
                 </TabsContent>
-                
-                {/* Related Topics Section */}
-                <TabsContent value="related" className="mt-6">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Related Topics</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="flex flex-wrap gap-2">
-                                {relatedTopics.map(topic => (
-                                    <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
-                                        <Button variant="outline">{topic}</Button>
-                                    </Link>
-                                ))}
-                            </div>
-                        </CardContent>
-                    </Card>
-                </TabsContent>
-
             </Tabs>
             
+             {/* Related Topics Section */}
+            <div className="mt-16">
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Related Topics</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="flex flex-wrap gap-2">
+                            {relatedTopics.map(topic => (
+                                <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
+                                    <Button variant="outline">{topic}</Button>
+                                </Link>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+
             {/* CTA Footer */}
             <div className="mt-16 py-12 bg-muted/30 rounded-lg text-center">
                 <h2 className="text-2xl font-bold font-headline">Ready to take the next step?</h2>
