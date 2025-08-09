@@ -79,7 +79,7 @@ export default function ChatWindow({ conversation, messages, onSendMessage }: Ch
               >
                 <p>{msg.text}</p>
                  <p className={cn(
-                    "text-xs mt-1",
+                    "text-[10px] mt-1",
                      msg.senderId === 'me' ? 'text-primary-foreground/70' : 'text-muted-foreground'
                  )}>
                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
