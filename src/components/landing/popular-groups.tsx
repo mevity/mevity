@@ -29,7 +29,7 @@ export default function PopularGroups() {
                         </CardHeader>
                         <CardContent className="flex-grow">
                              <div className="flex items-center">
-                                <div className="flex -space-x-4 overflow-hidden">
+                                <div className="flex -space-x-3 overflow-hidden">
                                     {groupMembers.map((user) => (
                                         <Avatar key={user.id} className="inline-block h-8 w-8 rounded-full ring-2 ring-background">
                                             <AvatarImage src={user.avatarUrl} alt={user.name} />
