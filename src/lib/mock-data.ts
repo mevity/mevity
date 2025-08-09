@@ -1,5 +1,6 @@
 
 
+import type { Message, Conversation } from "@/app/messages/page";
 
 
 
@@ -547,3 +548,52 @@ export const allModalities: Modality[] = [
     { name: "Kinesiologists", category: 'Chiropractic & Osteopathy', seo: { adjective: "certified", goals: ["movement analysis", "injury prevention", "performance enhancement"] }},
     { name: "Sports Therapists", category: 'Chiropractic & Osteopathy', seo: { adjective: "certified", goals: ["injury rehabilitation", "sports performance", "pain management"] }}
 ].map(m => ({ ...m, id: createSlug(m.name) }));
+
+
+export const conversations: Conversation[] = [
+  {
+    id: '1',
+    name: 'Dr. Evelyn Reed',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    lastMessage: 'Sounds great, thank you!',
+    date: 'Aug 7',
+    unreadCount: 0,
+  },
+  {
+    id: '2',
+    name: 'Samir Joshi',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    lastMessage: 'Yes, the session is still on for tomorrow.',
+    date: 'Jul 31',
+    unreadCount: 2,
+  },
+  {
+    id: '3',
+    name: 'Jane Doe',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    lastMessage: 'Haha, that\'s hilarious!',
+    date: 'Jul 28',
+    unreadCount: 0,
+  },
+];
+
+export const messages: Record<string, Message[]> = {
+  '1': [
+    { id: 'm1-1', senderId: '1', text: 'Hi Jane, just confirming our session for Friday at 10 AM.', timestamp: '2023-08-07T10:00:00Z' },
+    { id: 'm1-2', senderId: 'me', text: 'Hi Dr. Reed! Yes, I have it in my calendar. Looking forward to it.', timestamp: '2023-08-07T10:01:00Z' },
+    { id: 'm1-3', senderId: '1', text: 'Sounds great, thank you!', timestamp: '2023-08-07T10:02:00Z' },
+  ],
+  '2': [
+    { id: 'm2-1', senderId: '2', text: 'The yoga workshop was great! Do you have the recording?', timestamp: '2023-07-31T15:00:00Z' },
+    { id: 'm2-2', senderId: 'me', text: 'So glad you enjoyed it! Yes, I\'ll be sending out the link to all attendees this evening.', timestamp: '2023-07-31T15:01:00Z' },
+    { id: 'm2-3', senderId: '2', text: 'Perfect, thanks Samir!', timestamp: '2023-07-31T15:02:00Z' },
+     { id: 'm2-4', senderId: '2', text: 'By the way, I had a question about one of the poses.', timestamp: '2023-07-31T18:00:00Z' },
+    { id: 'm2-5', senderId: '2', text: 'Yes, the session is still on for tomorrow.', timestamp: '2023-07-31T18:01:00Z' },
+  ],
+  '3': [
+     { id: 'm3-1', senderId: 'me', text: 'Hey, did you see that new documentary about gut health?', timestamp: '2023-07-28T11:00:00Z' },
+    { id: 'm3-2', senderId: '3', text: 'No, which one?', timestamp: '2023-07-28T11:01:00Z' },
+    { id: 'm3-3', senderId: 'me', text: 'It\'s called "The Gut Feeling". It was fascinating!', timestamp: '2023-07-28T11:02:00Z' },
+    { id: 'm3-4', senderId: '3', text: 'Haha, that\'s hilarious!', timestamp: '2023-07-28T11:03:00Z' },
+  ]
+};

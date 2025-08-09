@@ -1,29 +1,51 @@
 
 'use client';
 
+import { useState, useRef, useEffect } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { SendHorizonal, Smile, Paperclip } from 'lucide-react';
-import type { Conversation } from '@/app/messages/page';
-import { Card } from '../ui/card';
+import type { Conversation, Message } from '@/app/messages/page';
 
 type ChatWindowProps = {
   conversation: Conversation | null;
+  messages: Message[];
+  onSendMessage: (conversationId: string, messageText: string) => void;
 };
 
-const messages = [
-  { id: 1, sender: 'other', text: 'Hey, how are you?' },
-  { id: 2, sender: 'me', text: 'I\'m good, thanks! How about you?' },
-  { id: 3, sender: 'other', text: 'Doing well. I wanted to ask about the upcoming workshop.' },
-];
+export default function ChatWindow({ conversation, messages, onSendMessage }: ChatWindowProps) {
+  const [newMessage, setNewMessage] = useState('');
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
 
-export default function ChatWindow({ conversation }: ChatWindowProps) {
+  useEffect(() => {
+    // Scroll to bottom when new messages are added or conversation changes
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [messages, conversation]);
+
+  const handleSend = () => {
+    if (newMessage.trim() && conversation) {
+      onSendMessage(conversation.id, newMessage.trim());
+      setNewMessage('');
+    }
+  };
+  
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') {
+      handleSend();
+    }
+  };
+
   if (!conversation) {
     return (
-      <div className="flex-1 flex items-center justify-center text-muted-foreground">
+      <div className="flex-1 flex items-center justify-center text-muted-foreground bg-muted/20">
         <p>Select a conversation to start chatting</p>
       </div>
     );
@@ -39,14 +61,20 @@ export default function ChatWindow({ conversation }: ChatWindowProps) {
         <h2 className="text-lg font-semibold">{conversation.name}</h2>
       </header>
 
-      <ScrollArea className="flex-1 p-4 bg-muted/20">
+      <ScrollArea className="flex-1 p-4 bg-muted/20" ref={scrollAreaRef}>
         <div className="space-y-4">
           {messages.map((msg) => (
-            <div key={msg.id} className={cn('flex', msg.sender === 'me' ? 'justify-end' : 'justify-start')}>
+            <div key={msg.id} className={cn('flex', msg.senderId === 'me' ? 'justify-end' : 'justify-start')}>
+               {msg.senderId !== 'me' && (
+                <Avatar className="h-8 w-8 mr-2">
+                    <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
+                    <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+              )}
               <div
                 className={cn(
                   'p-3 rounded-lg max-w-xs lg:max-w-md',
-                  msg.sender === 'me' ? 'bg-primary text-primary-foreground' : 'bg-card'
+                  msg.senderId === 'me' ? 'bg-primary text-primary-foreground' : 'bg-card'
                 )}
               >
                 <p>{msg.text}</p>
@@ -58,11 +86,17 @@ export default function ChatWindow({ conversation }: ChatWindowProps) {
 
       <footer className="p-4 border-t">
         <div className="relative">
-          <Input placeholder="Type a message..." className="pr-24" />
+          <Input
+            placeholder="Type a message..."
+            className="pr-24"
+            value={newMessage}
+            onChange={(e) => setNewMessage(e.target.value)}
+            onKeyDown={handleKeyPress}
+          />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
             <Button variant="ghost" size="icon"><Smile className="h-5 w-5 text-muted-foreground" /></Button>
             <Button variant="ghost" size="icon"><Paperclip className="h-5 w-5 text-muted-foreground" /></Button>
-            <Button size="icon"><SendHorizonal className="h-5 w-5" /></Button>
+            <Button size="icon" onClick={handleSend} disabled={!newMessage.trim()}><SendHorizonal className="h-5 w-5" /></Button>
           </div>
         </div>
       </footer>

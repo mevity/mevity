@@ -9,38 +9,14 @@ import { cn } from '@/lib/utils';
 import { Search } from 'lucide-react';
 import type { Conversation } from '@/app/messages/page';
 
-const conversations: Conversation[] = [
-  {
-    id: '1',
-    name: 'Dr. Evelyn Reed',
-    avatarUrl: 'https://placehold.co/100x100.png',
-    lastMessage: 'Sounds great, thank you!',
-    date: 'Aug 7',
-    unreadCount: 0,
-  },
-  {
-    id: '2',
-    name: 'Samir Joshi',
-    avatarUrl: 'https://placehold.co/100x100.png',
-    lastMessage: 'Yes, the session is still on for tomorrow.',
-    date: 'Jul 31',
-    unreadCount: 2,
-  },
-    {
-    id: '3',
-    name: 'Jane Doe',
-    avatarUrl: 'https://placehold.co/100x100.png',
-    lastMessage: 'Haha, that\'s hilarious!',
-    date: 'Jul 28',
-    unreadCount: 0,
-  },
-];
 
 type ConversationListProps = {
+  conversations: Conversation[];
   onSelectConversation: (conversation: Conversation) => void;
+  selectedConversationId?: string | null;
 };
 
-export default function ConversationList({ onSelectConversation }: ConversationListProps) {
+export default function ConversationList({ conversations, onSelectConversation, selectedConversationId }: ConversationListProps) {
   return (
     <Card className="h-full flex flex-col border-none rounded-none">
       <div className="p-4 border-b flex items-center h-[73px]">
@@ -51,14 +27,14 @@ export default function ConversationList({ onSelectConversation }: ConversationL
       </div>
       <ScrollArea className="flex-1">
         <CardContent className="p-0">
-          {conversations.map((convo, index) => (
+          {conversations.map((convo) => (
             <div
               key={convo.id}
               onClick={() => onSelectConversation(convo)}
               className={cn(
-                'flex items-start gap-4 p-4 cursor-pointer hover:bg-muted/50',
-                index !== 0 && 'border-t',
-                convo.unreadCount > 0 && 'bg-muted/20'
+                'flex items-start gap-4 p-4 cursor-pointer hover:bg-muted/50 border-t',
+                 convo.id === selectedConversationId ? 'bg-muted/80' : 
+                 (convo.unreadCount > 0 ? 'bg-muted/20' : '')
               )}
             >
               <Avatar className="h-12 w-12 flex-shrink-0">
