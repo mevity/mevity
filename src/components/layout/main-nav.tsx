@@ -47,16 +47,16 @@ const mainNavItems = [
 ];
 
 const communityNavItems = [
-  { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/us/find', icon: Heart, label: 'Practitioners' },
-  { href: '/events', icon: Calendar, label: 'Events' },
-  { href: '/courses', icon: BookOpen, label: 'Courses' },
 ];
 
-const libraryNavItems = [
+const myNetworkNavItems = [
     { href: '/following', icon: UserCheck, label: 'Following' },
     { href: '/friends', icon: BookUser, label: 'Friends' },
     { href: '/bookmarks', icon: Bookmark, label: 'Bookmarks' },
+    { href: '/groups', icon: Users, label: 'Groups' },
+    { href: '/events', icon: Calendar, label: 'Events' },
+    { href: '/courses', icon: BookOpen, label: 'Courses' },
 ]
 
 const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: string, label: string, icon: React.ElementType}[], icon: React.ElementType }) => {
@@ -151,10 +151,21 @@ export default function MainNav() {
             </SidebarMenuItem>
           ))}
           <SidebarMenuItem>
-            <NavGroup label="Community" items={communityNavItems} icon={Compass}/>
+             <Link href="/us/find">
+                <SidebarMenuButton
+                    size="lg"
+                    isActive={isFindActive('/us/find')}
+                    tooltip={{
+                        children: "Practitioners",
+                    }}
+                >
+                    <Heart className="h-5 w-5" />
+                    <span>Practitioners</span>
+                </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <NavGroup label="My Network" items={libraryNavItems} icon={Library}/>
+            <NavGroup label="My Network" items={myNetworkNavItems} icon={Library}/>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
