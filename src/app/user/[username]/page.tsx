@@ -66,8 +66,10 @@ export default function MemberProfilePage() {
     const renderFriendMenuBar = () => (
     <Menubar className="mt-6 border-none bg-transparent justify-center md:justify-start">
       <MenubarMenu>
-        <Button variant="default" className="mr-2">
-          <MessageSquare className="mr-2 h-4 w-4" /> Message
+        <Button asChild variant="default" className="mr-2">
+          <Link href="/messages">
+            <MessageSquare className="mr-2 h-4 w-4" /> Message
+          </Link>
         </Button>
         <Button variant="outline" className="mr-2">
           <Share2 className="mr-2 h-4 w-4" /> Share Profile

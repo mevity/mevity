@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { users, posts, courses, events, reviews } from '@/lib/mock-data';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
@@ -134,9 +135,11 @@ export default function PractitionerProfilePage() {
                       </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 w-full md:w-auto">
-                      <Button variant="outline" className="rounded-full flex-1 md:flex-none">
-                        <MessageCircle className="h-4 w-4 mr-2" />
-                        Message
+                      <Button asChild variant="outline" className="rounded-full flex-1 md:flex-none">
+                        <Link href="/messages">
+                          <MessageCircle className="h-4 w-4 mr-2" />
+                          Message
+                        </Link>
                       </Button>
                       <Button onClick={() => setIsBookingOpen(true)} className="rounded-full flex-1 md:flex-none bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
                   </div>

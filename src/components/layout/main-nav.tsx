@@ -22,6 +22,7 @@ import {
   Heart,
   Bookmark,
   LayoutDashboard,
+  MessageSquare,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -29,6 +30,7 @@ import { ThemeToggle } from './theme-toggle';
 const navItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/feed', icon: Home, label: 'Feed' },
+  { href: '/messages', icon: MessageSquare, label: 'Messages' },
   { href: '/following', icon: UserCheck, label: 'Following' },
   { href: '/friends', icon: Users, label: 'Friends' },
   { href: '/bookmarks', icon: Bookmark, label: 'Bookmarks' },
