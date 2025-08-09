@@ -12,6 +12,62 @@ interface ModalityListProps {
     modalities: Modality[];
 }
 
+const healthTopicsData = [
+  {
+    category: 'Mental & Emotional Wellbeing',
+    topics: [
+      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
+      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
+    ]
+  },
+  {
+    category: 'Physical Health & Chronic Conditions',
+    topics: [
+      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
+      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
+    ]
+  },
+  {
+    category: 'Nutrition & Digestive Health',
+    topics: [
+      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
+      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
+    ]
+  },
+  {
+    category: 'Hormonal & Reproductive Health',
+    topics: [
+      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
+      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
+    ]
+  },
+  {
+    category: 'Sleep & Recovery',
+    topics: [
+      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
+    ]
+  },
+  {
+    category: 'Immune & Preventive Health',
+    topics: [
+      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
+    ]
+  },
+  {
+    category: 'Fitness & Movement',
+    topics: [
+      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
+    ]
+  },
+  {
+    category: 'Lifestyle & Personal Growth',
+    topics: [
+      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
+      'Digital Detox', 'Life Transitions & Change Management'
+    ]
+  }
+];
+
 const createSlug = (text: string) => {
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
@@ -21,19 +77,14 @@ export default function ModalityList({ modalities }: ModalityListProps) {
     const countryCode = params.country_code as string || 'us';
 
     const sections = useMemo(() => {
-        if (!modalities) return [];
-        const grouped: Record<string, Modality[]> = {};
-        modalities.forEach(m => {
-            if (!grouped[m.category]) {
-                grouped[m.category] = [];
-            }
-            grouped[m.category].push(m);
-        });
-        return Object.entries(grouped).map(([category, items]) => ({
-            heading: category,
-            items: items.map(item => ({ name: item.name, slug: item.id, seo: item.seo }))
+        return healthTopicsData.map(section => ({
+            heading: section.category,
+            items: section.topics.map(topic => ({
+                name: topic,
+                slug: createSlug(topic)
+            }))
         }));
-    }, [modalities]);
+    }, []);
 
     const balanceModalities = useCallback(async (sections, {
         maxShortfallLines = 3,
