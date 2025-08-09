@@ -150,6 +150,7 @@ export default function LandingPage() {
                     <Image
                         src="https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity%20Banner.jpg?alt=media&token=ded88333-aff0-4d8e-b625-8725147733d9"
                         alt="Woman smiling"
+                        title="Woman smiling"
                         fill
                         className="object-cover"
                         data-ai-hint="woman smiling"
@@ -175,7 +176,7 @@ export default function LandingPage() {
                                     <div className="flex -space-x-3">
                                         {heroUsers.map((user) => (
                                             <Avatar key={user.id} className="inline-block h-9 w-9 rounded-full ring-2 ring-background">
-                                                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                                                <AvatarImage src={user.avatarUrl} alt={user.name} title={user.name} />
                                                 <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
                                             </Avatar>
                                         ))}

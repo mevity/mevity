@@ -97,7 +97,8 @@ export default function PractitionerProfilePage() {
                   <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
                     <Image 
                         src={practitioner.avatarUrl} 
-                        alt={practitioner.name} 
+                        alt={practitioner.name}
+                        title={practitioner.name}
                         fill
                         className="object-cover"
                       />

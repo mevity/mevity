@@ -23,6 +23,7 @@ export default function GroupsPage() {
                 <Image
                   src={group.coverImageUrl}
                   alt={`${group.name} cover`}
+                  title={`${group.name} cover`}
                   fill
                   className="object-cover rounded-t-lg"
                   data-ai-hint={group.imageHint}

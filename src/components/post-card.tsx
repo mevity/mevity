@@ -67,7 +67,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         <div className="flex items-center gap-3">
           <AuthorLink>
             <Avatar>
-              <AvatarImage src={post.author.avatarUrl} alt={post.author.name} />
+              <AvatarImage src={post.author.avatarUrl} alt={post.author.name} title={post.author.name} />
               <AvatarFallback>
                 {post.author.name.charAt(0)}
               </AvatarFallback>
@@ -98,6 +98,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
                 <Image
                     src={post.imageUrl}
                     alt="Post image"
+                    title="Post image"
                     fill
                     className="object-cover"
                     data-ai-hint={post.imageHint}

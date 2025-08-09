@@ -101,7 +101,7 @@ export default function MemberProfilePage() {
       <div className="bg-card rounded-lg shadow-sm p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
           <Avatar className="h-36 w-36">
-            <AvatarImage src={member.avatarUrl} alt={member.name} />
+            <AvatarImage src={member.avatarUrl} alt={member.name} title={member.name} />
             <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="text-center md:text-left">
@@ -155,7 +155,7 @@ export default function MemberProfilePage() {
                   <Card key={m.id} className="flex flex-col p-4">
                   <CardHeader className="items-center text-center">
                     <Avatar className="h-24 w-24 mb-4">
-                      <AvatarImage src={m.avatarUrl} alt={m.name} />
+                      <AvatarImage src={m.avatarUrl} alt={m.name} title={m.name} />
                       <AvatarFallback>{m.name.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <CardTitle>{m.name}</CardTitle>

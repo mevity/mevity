@@ -17,6 +17,7 @@ export default function CourseCard({ course, onEnroll }: CourseCardProps) {
           <Image
             src={course.imageUrl}
             alt={course.title}
+            title={course.title}
             fill
             className="object-cover"
             data-ai-hint={course.imageHint}

@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,7 @@ export default function EventCard({ event }: EventCardProps) {
           <Image
             src={event.imageUrl}
             alt={event.title}
+            title={event.title}
             fill
             className="object-cover"
             data-ai-hint={event.imageHint}

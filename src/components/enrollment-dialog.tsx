@@ -53,6 +53,7 @@ export default function EnrollmentDialog({
               <Image
                 src={course.imageUrl}
                 alt={course.title}
+                title={course.title}
                 fill
                 className="rounded-md object-cover"
               />
