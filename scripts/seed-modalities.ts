@@ -183,9 +183,11 @@ async function seedDatabase() {
   }
 
   console.log('\nDatabase seeding complete!');
-  if (modalityCount === 0 || countryCount === 0) {
+  if (modalityCount === 0 || countryCount === 0 || healthTopicCount === 0) {
       console.log('Please ensure your Firestore security rules allow writes or that you are authenticated with sufficient permissions.');
   }
 }
 
 seedDatabase();
+
+    
