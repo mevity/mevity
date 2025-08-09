@@ -10,6 +10,7 @@ export default function Logo({ className }: { className?: string }) {
   const lightLogo = "https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity%20Logo%20Light.svg?alt=media&token=803ef080-29ef-4411-bfbe-bc52a71f34b4";
   const darkLogo = "https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity%20Logo%20Dark.svg?alt=media&token=8e2494e3-0916-465f-8e91-202c1322e4d0";
   
+  // Use the light logo on dark backgrounds, and the dark logo on light backgrounds
   const logoSrc = theme === 'dark' ? lightLogo : darkLogo;
 
   return (
