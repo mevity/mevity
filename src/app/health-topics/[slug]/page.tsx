@@ -5,7 +5,7 @@ import { useParams, notFound, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { practitioners, groups, events, courses, posts, allModalities } from '@/lib/mock-data';
+import { practitioners, groups, events, courses, posts, allModalities, healthTopicsData } from '@/lib/mock-data';
 import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star, Users, ArrowRight } from 'lucide-react';
@@ -18,62 +18,6 @@ import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
 import { useState } from 'react';
-
-const healthTopicsData = [
-  {
-    category: 'Mental & Emotional Wellbeing',
-    topics: [
-      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
-      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
-    ]
-  },
-  {
-    category: 'Physical Health & Chronic Conditions',
-    topics: [
-      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
-      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
-    ]
-  },
-  {
-    category: 'Nutrition & Digestive Health',
-    topics: [
-      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
-      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
-    ]
-  },
-  {
-    category: 'Hormonal & Reproductive Health',
-    topics: [
-      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
-      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
-    ]
-  },
-  {
-    category: 'Sleep & Recovery',
-    topics: [
-      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
-    ]
-  },
-  {
-    category: 'Immune & Preventive Health',
-    topics: [
-      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
-    ]
-  },
-  {
-    category: 'Fitness & Movement',
-    topics: [
-      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
-    ]
-  },
-  {
-    category: 'Lifestyle & Personal Growth',
-    topics: [
-      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
-      'Digital Detox', 'Life Transitions & Change Management'
-    ]
-  }
-];
 
 const createSlug = (text: string) => text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 const toTitleCase = (str: string) => str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
@@ -264,4 +208,3 @@ export default function HealthTopicPage() {
         </div>
     );
 }
-

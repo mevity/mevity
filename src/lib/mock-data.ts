@@ -1,11 +1,6 @@
 
 import type { Message, Conversation } from "@/contexts/MessageContext";
 
-
-
-
-
-
 export type UserRole = 'practitioner' | 'member';
 
 export type BaseUser = {
@@ -132,6 +127,11 @@ export type Modality = {
     goals: string[];
   };
 };
+
+export type HealthTopicCategory = {
+  category: string;
+  topics: string[];
+}
 
 export const users: User[] = [
   {
@@ -452,6 +452,62 @@ export const reviews: Review[] = [
     author: 'Samantha Lee',
     rating: 5,
     content: "I was skeptical about online sessions, but Dr. Reed creates a warm and supportive environment. I've learned so much and highly recommend her.",
+  }
+];
+
+export const healthTopicsData: HealthTopicCategory[] = [
+  {
+    category: 'Mental & Emotional Wellbeing',
+    topics: [
+      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
+      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
+    ]
+  },
+  {
+    category: 'Physical Health & Chronic Conditions',
+    topics: [
+      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
+      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
+    ]
+  },
+  {
+    category: 'Nutrition & Digestive Health',
+    topics: [
+      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
+      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
+    ]
+  },
+  {
+    category: 'Hormonal & Reproductive Health',
+    topics: [
+      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
+      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
+    ]
+  },
+  {
+    category: 'Sleep & Recovery',
+    topics: [
+      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
+    ]
+  },
+  {
+    category: 'Immune & Preventive Health',
+    topics: [
+      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
+    ]
+  },
+  {
+    category: 'Fitness & Movement',
+    topics: [
+      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
+    ]
+  },
+  {
+    category: 'Lifestyle & Personal Growth',
+    topics: [
+      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
+      'Digital Detox', 'Life Transitions & Change Management'
+    ]
   }
 ];
 
