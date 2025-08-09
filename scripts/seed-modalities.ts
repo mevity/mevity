@@ -42,6 +42,12 @@ const countries: Omit<Country, 'id'>[] = [
     states: [
       { name: 'New South Wales', code: 'NSW', cities: [{ name: 'Sydney' }, { name: 'Newcastle' }] },
       { name: 'Victoria', code: 'VIC', cities: [{ name: 'Melbourne' }, { name: 'Geelong' }] },
+      { name: 'Queensland', code: 'QLD', cities: [{ name: 'Brisbane' }, { name: 'Gold Coast' }] },
+      { name: 'Western Australia', code: 'WA', cities: [{ name: 'Perth' }, { name: 'Fremantle' }] },
+      { name: 'South Australia', code: 'SA', cities: [{ name: 'Adelaide' }, { name: 'Mount Gambier' }] },
+      { name: 'Tasmania', code: 'TAS', cities: [{ name: 'Hobart' }, { name: 'Launceston' }] },
+      { name: 'Australian Capital Territory', code: 'ACT', cities: [{ name: 'Canberra' }] },
+      { name: 'Northern Territory', code: 'NT', cities: [{ name: 'Darwin' }, { name: 'Alice Springs' }] },
     ],
   },
   {
