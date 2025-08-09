@@ -32,6 +32,7 @@ import {
   Library,
   Calendar,
   BookOpen,
+  Bell,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -39,6 +40,7 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../ui/colla
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMessage } from '@/contexts/MessageContext';
+import { useActivity } from '@/contexts/ActivityContext';
 import Logo from './logo';
 
 const discoverNavItems = [
@@ -95,11 +97,13 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
 export default function MainNav() {
   const pathname = usePathname();
   const { totalUnreadCount } = useMessage();
+  const { unreadCount: activityUnreadCount } = useActivity();
 
   const mainNavItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { href: '/feed', icon: Home, label: 'Feed' },
     { href: '/messages', icon: MessageSquare, label: 'Messages', badge: totalUnreadCount > 0 ? totalUnreadCount.toString() : null },
+    { href: '/activity', icon: Bell, label: 'Activity', badge: activityUnreadCount > 0 ? activityUnreadCount.toString() : null },
   ];
 
   const isFindActive = (href: string) => {

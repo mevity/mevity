@@ -11,6 +11,7 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { FriendProvider } from '@/contexts/FriendContext';
 import { BookmarkProvider } from '@/contexts/BookmarkContext';
 import { MessageProvider } from '@/contexts/MessageContext';
+import { ActivityProvider } from '@/contexts/ActivityContext';
 
 export const metadata: Metadata = {
   title: 'Mevity - Global Community for Alternative & Holistic Wellness',
@@ -45,13 +46,15 @@ export default function RootLayout({
                 <GroupProvider>
                   <BookmarkProvider>
                     <MessageProvider>
-                      <SidebarProvider>
-                          <Toaster />
-                          <Sidebar>
-                              <MainNav />
-                          </Sidebar>
-                          <SidebarInset>{children}</SidebarInset>
-                      </SidebarProvider>
+                      <ActivityProvider>
+                        <SidebarProvider>
+                            <Toaster />
+                            <Sidebar>
+                                <MainNav />
+                            </Sidebar>
+                            <SidebarInset>{children}</SidebarInset>
+                        </SidebarProvider>
+                      </ActivityProvider>
                     </MessageProvider>
                   </BookmarkProvider>
                 </GroupProvider>
