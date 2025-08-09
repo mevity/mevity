@@ -44,8 +44,7 @@ import { cn } from '@/lib/utils';
 import { useMessage } from '@/contexts/MessageContext';
 import { useActivity } from '@/contexts/ActivityContext';
 import Logo from './logo';
-import React, { useState } from 'react';
-import { useActivityPanel } from '@/contexts/ActivityPanelContext';
+import React from 'react';
 
 const discoverNavItems = [
     { href: '/us/find', icon: Heart, label: 'Practitioners' },
@@ -97,11 +96,16 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
     )
 }
 
-export default function MainNav() {
+type MainNavProps = {
+  isActivityPanelOpen: boolean;
+  setActivityPanelOpen: (open: boolean) => void;
+};
+
+
+export default function MainNav({ isActivityPanelOpen, setActivityPanelOpen }: MainNavProps) {
   const pathname = usePathname();
   const { totalUnreadCount } = useMessage();
   const { unreadCount: activityUnreadCount, markAllAsRead } = useActivity();
-  const { togglePanel } = useActivityPanel();
 
   const mainNavItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
@@ -118,7 +122,7 @@ export default function MainNav() {
   
   const handleActivityClick = () => {
     markAllAsRead();
-    togglePanel();
+    setActivityPanelOpen(!isActivityPanelOpen);
   }
 
   return (

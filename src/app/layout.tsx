@@ -1,8 +1,7 @@
 
 import type { Metadata } from 'next';
 import './globals.css';
-import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
-import MainNav from '@/components/layout/main-nav';
+import { SidebarProvider } from '@/components/ui/sidebar';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { FollowProvider } from '@/contexts/FollowContext';
@@ -12,8 +11,7 @@ import { FriendProvider } from '@/contexts/FriendContext';
 import { BookmarkProvider } from '@/contexts/BookmarkContext';
 import { MessageProvider } from '@/contexts/MessageContext';
 import { ActivityProvider } from '@/contexts/ActivityContext';
-import { ActivityPanelProvider } from '@/contexts/ActivityPanelContext';
-import ActivityPanel from '@/components/layout/activity-panel';
+import AppBodyLayout from '@/components/layout/app-body';
 
 export const metadata: Metadata = {
   title: 'Mevity - Global Community for Alternative & Holistic Wellness',
@@ -49,16 +47,10 @@ export default function RootLayout({
                   <BookmarkProvider>
                     <MessageProvider>
                       <ActivityProvider>
-                        <ActivityPanelProvider>
                           <SidebarProvider>
                             <Toaster />
-                            <Sidebar>
-                              <MainNav />
-                            </Sidebar>
-                            <ActivityPanel />
-                            <SidebarInset>{children}</SidebarInset>
+                            <AppBodyLayout>{children}</AppBodyLayout>
                           </SidebarProvider>
-                        </ActivityPanelProvider>
                       </ActivityProvider>
                     </MessageProvider>
                   </BookmarkProvider>

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { createContext, useContext, useState, ReactNode, useCallback, useEffect } from 'react';
+import { createContext, useContext, useState, ReactNode, useCallback, useEffect, useMemo } from 'react';
 import { users } from '@/lib/mock-data';
 
 export type ActivityType = 'follow' | 'like' | 'comment' | 'mention' | 'system';
@@ -31,12 +31,7 @@ const initialActivities: Activity[] = [
     {
         id: '2',
         type: 'follow',
-        user: {
-            id: '9',
-            name: "It's.life",
-            username: 'johnwellness',
-            avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FJane.jpg?alt=media&token=15afa75b-5f66-406c-84ec-b8d661d06852'
-        },
+        user: users.find(u => u.username === 'johnwellness'),
         content: "started following you.",
         date: '2024-08-24',
         read: false,
@@ -71,15 +66,10 @@ const ActivityContext = createContext<ActivityContextType | undefined>(undefined
 
 export function ActivityProvider({ children }: { children: ReactNode }) {
   const [activities, setActivities] = useState<Activity[]>(initialActivities);
-  const [unreadCount, setUnreadCount] = useState(0);
 
-  const calculateUnreadCount = useCallback(() => {
+  const unreadCount = useMemo(() => {
     return activities.filter(a => !a.read).length;
   }, [activities]);
-
-  useEffect(() => {
-    setUnreadCount(calculateUnreadCount());
-  }, [activities, calculateUnreadCount]);
 
   const markAsRead = (activityId: string) => {
     setActivities(prev =>

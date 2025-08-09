@@ -2,14 +2,13 @@
 'use client';
 
 import { useActivity, type Activity as ActivityItem, type ActivityType } from '@/contexts/ActivityContext';
-import { useActivityPanel } from '@/contexts/ActivityPanelContext';
 import { cn } from '@/lib/utils';
 import { Bell, ChevronRight, X } from 'lucide-react';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
 import { Button } from '../ui/button';
-import { useSidebar } from '../ui/sidebar';
+import { SideSheet, SideSheetContent, SideSheetHeader, SideSheetTitle } from '../ui/side-sheet';
 
 const filterButtons: { label: string; type: ActivityType | 'all' }[] = [
   { label: 'All', type: 'all' },
@@ -50,61 +49,58 @@ function ActivityRow({ activity }: { activity: ActivityItem }) {
   )
 }
 
+type ActivityPanelProps = {
+  isPanelOpen: boolean;
+  closePanel: () => void;
+};
 
-export default function ActivityPanel() {
-  const { isPanelOpen, closePanel } = useActivityPanel();
+
+export default function ActivityPanel({ isPanelOpen, closePanel }: ActivityPanelProps) {
   const { activities } = useActivity();
   const [activeFilter, setActiveFilter] = useState<ActivityType | 'all'>('all');
-  const { state: sidebarState } = useSidebar();
 
-  const filteredActivities = activities.filter(activity => {
+  const filteredActivities = useMemo(() => {
+    return activities.filter(activity => {
       if (activeFilter === 'all') return true;
       if (activeFilter === 'mention') return activity.type === 'mention';
       return activity.type === activeFilter;
-  });
+    });
+  }, [activities, activeFilter]);
   
-  const sidebarWidth = sidebarState === 'expanded' ? '16rem' : '3rem';
 
   return (
-    <div
-      className={cn(
-        "fixed top-0 left-0 h-full bg-background border-r z-40 transition-transform duration-300 ease-in-out",
-        "w-[24rem] sm:w-[24rem] flex flex-col",
-        isPanelOpen ? 'translate-x-[--sidebar-offset]' : '-translate-x-full'
-      )}
-      style={{
-          '--sidebar-offset': sidebarWidth,
-      } as React.CSSProperties}
-    >
-        <header className="p-4 border-b text-left flex items-center justify-between">
-            <h2 className="text-2xl font-bold font-headline">Notifications</h2>
-            <Button variant="ghost" size="icon" onClick={closePanel}>
-                <X className="h-5 w-5" />
-            </Button>
-        </header>
-        <div className="p-4 border-b">
-            <div className="flex flex-wrap gap-2">
-                {filterButtons.map(({label, type}) => (
-                    <Button 
-                        key={type}
-                        variant={activeFilter === type ? 'default' : 'secondary'}
-                        onClick={() => setActiveFilter(type)}
-                        className="rounded-full"
-                        size="sm"
-                    >
-                        {label}
-                    </Button>
-                ))}
+    <SideSheet open={isPanelOpen} onOpenChange={(open) => !open && closePanel()}>
+        <SideSheetContent>
+            <SideSheetHeader>
+                <SideSheetTitle>Notifications</SideSheetTitle>
+                 <Button variant="ghost" size="icon" onClick={closePanel} className="absolute top-3 right-3">
+                    <X className="h-5 w-5" />
+                </Button>
+            </SideSheetHeader>
+             <div className="p-4 border-b">
+                <div className="flex flex-wrap gap-2">
+                    {filterButtons.map(({label, type}) => (
+                        <Button 
+                            key={type}
+                            variant={activeFilter === type ? 'default' : 'secondary'}
+                            onClick={() => setActiveFilter(type)}
+                            className="rounded-full"
+                            size="sm"
+                        >
+                            {label}
+                        </Button>
+                    ))}
+                </div>
             </div>
-        </div>
-        <main className="p-4 flex-1 overflow-y-auto">
-             <h2 className="text-sm font-semibold text-muted-foreground mb-2">Previous</h2>
-            <div className="space-y-1">
-                {filteredActivities.map(activity => (
-                    <ActivityRow key={activity.id} activity={activity} />
-                ))}
-            </div>
-        </main>
-    </div>
+            <main className="p-4 flex-1 overflow-y-auto">
+                <h2 className="text-sm font-semibold text-muted-foreground mb-2">Previous</h2>
+                <div className="space-y-1">
+                    {filteredActivities.map(activity => (
+                        <ActivityRow key={activity.id} activity={activity} />
+                    ))}
+                </div>
+            </main>
+        </SideSheetContent>
+    </SideSheet>
   )
 }
