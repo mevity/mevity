@@ -154,7 +154,7 @@ export default function MainNav() {
             <NavGroup label="Community" items={communityNavItems} icon={Compass}/>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <NavGroup label="My Library" items={libraryNavItems} icon={Library}/>
+            <NavGroup label="My Network" items={libraryNavItems} icon={Library}/>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
