@@ -20,7 +20,7 @@ export default function Logo({ className }: { className?: string }) {
 
   return (
     <Link href="/" className={cn("relative flex items-center h-10 w-28", className)}>
-        {/* This is the dark logo, which should be visible when the theme is NOT dark. */}
+        {/* This is the dark logo, which should be visible when the theme is light. */}
         <Image 
             src={darkThemeLogo}
             alt="Mevity Logo for Light Theme"
