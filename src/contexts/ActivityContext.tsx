@@ -47,7 +47,7 @@ const initialActivities: Activity[] = [
         user: users.find(u => u.username === 'samirjoshi'),
         content: "liked your post: 'Just published a new guide...'",
         date: '2024-08-23',
-        read: true,
+        read: false,
     },
     {
         id: '4',

@@ -19,6 +19,13 @@ import {
   SidebarMenuBadge,
 } from '@/components/ui/sidebar';
 import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
+import {
   Home,
   Users,
   Search,
@@ -42,6 +49,7 @@ import { cn } from '@/lib/utils';
 import { useMessage } from '@/contexts/MessageContext';
 import { useActivity } from '@/contexts/ActivityContext';
 import Logo from './logo';
+import ActivityPage from '@/app/activity/page';
 
 const discoverNavItems = [
     { href: '/us/find', icon: Heart, label: 'Practitioners' },
@@ -97,13 +105,12 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
 export default function MainNav() {
   const pathname = usePathname();
   const { totalUnreadCount } = useMessage();
-  const { unreadCount: activityUnreadCount } = useActivity();
+  const { unreadCount: activityUnreadCount, markAllAsRead } = useActivity();
 
   const mainNavItems = [
     { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { href: '/feed', icon: Home, label: 'Feed' },
     { href: '/messages', icon: MessageSquare, label: 'Messages', badge: totalUnreadCount > 0 ? totalUnreadCount.toString() : null },
-    { href: '/activity', icon: Bell, label: 'Activity', badge: activityUnreadCount > 0 ? activityUnreadCount.toString() : null },
   ];
 
   const isFindActive = (href: string) => {
@@ -154,6 +161,25 @@ export default function MainNav() {
                 </Link>
             </SidebarMenuItem>
           ))}
+          <SidebarMenuItem>
+            <Sheet onOpenChange={(open) => { if (open) markAllAsRead() }}>
+                <SheetTrigger asChild>
+                    <SidebarMenuButton
+                        size="lg"
+                        tooltip={{
+                            children: "Activity",
+                        }}
+                    >
+                        <Bell className="h-5 w-5" />
+                        <span>Activity</span>
+                        {activityUnreadCount > 0 && <SidebarMenuBadge>{activityUnreadCount.toString()}</SidebarMenuBadge>}
+                    </SidebarMenuButton>
+                </SheetTrigger>
+                <SheetContent className="w-[18rem] p-0 border-none" side="left">
+                    <ActivityPage />
+                </SheetContent>
+            </Sheet>
+          </SidebarMenuItem>
            <SidebarMenuItem>
             <NavGroup label="Discover" items={discoverNavItems} icon={Compass}/>
           </SidebarMenuItem>
