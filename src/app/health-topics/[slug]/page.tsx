@@ -7,7 +7,7 @@ import { useParams, notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { practitioners, groups, events, courses, posts, allModalities, type HealthTopic, type HealthTopicCategory, healthTopicsData } from '@/lib/mock-data';
+import { practitioners, groups, events, courses, posts, allModalities, type HealthTopic, type HealthTopicCategory } from '@/lib/mock-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star, Users } from 'lucide-react';
 import Link from 'next/link';
@@ -18,7 +18,7 @@ import EventCard from '@/components/event-card';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
-import { collection, getDocs, query } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -36,31 +36,50 @@ export default function HealthTopicPage() {
     const { isMember, toggleJoin } = useGroup();
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
     const [loading, setLoading] = useState(true);
-    const [topic, setTopic] = useState<HealthTopic | null>(null);
+    const [topic, setTopic] = useState<(HealthTopic & { slug: string }) | null>(null);
     const [category, setCategory] = useState<EnrichedHealthTopicCategory | null>(null);
 
     useEffect(() => {
         const fetchTopicData = async () => {
+            if (!slug) return;
             setLoading(true);
             try {
                 const topicsCollection = collection(db, 'health_topics');
-                const q = query(topicsCollection);
+                const q = query(topicsCollection, where("topics", "array-contains", { name: toTitleCase(slug.replace(/-/g, ' ')), slug: slug, description: '' }));
                 const querySnapshot = await getDocs(q);
 
-                let foundTopic: HealthTopic | null = null;
+                let foundTopic: (HealthTopic & { slug: string }) | null = null;
                 let foundCategory: EnrichedHealthTopicCategory | null = null;
 
-                for (const doc of querySnapshot.docs) {
-                    const catData = doc.data() as EnrichedHealthTopicCategory;
-                    catData.id = doc.id;
-                    const topic = catData.topics.find((t: any) => t.slug === slug);
-                    if (topic) {
-                        foundTopic = topic;
-                        foundCategory = catData;
-                        break;
+                if (!querySnapshot.empty) {
+                    const doc = querySnapshot.docs[0];
+                    const catData = doc.data() as Omit<HealthTopicCategory, 'topics'> & { topics: (HealthTopic & { slug: string })[] };
+                    
+                    foundCategory = {
+                        ...catData,
+                        id: doc.id,
+                    };
+                    // We need to find the specific topic again because array-contains is limited
+                    const fullTopic = foundCategory.topics.find(t => t.slug === slug);
+                    if (fullTopic) {
+                        foundTopic = fullTopic;
                     }
                 }
                 
+                // Fallback query if the first one fails due to description mismatch
+                if (!foundTopic) {
+                    const allDocsSnapshot = await getDocs(collection(db, 'health_topics'));
+                    for (const doc of allDocsSnapshot.docs) {
+                         const catData = doc.data() as Omit<HealthTopicCategory, 'topics'> & { topics: (HealthTopic & { slug: string })[] };
+                         const topicFromCategory = catData.topics.find(t => t.slug === slug);
+                         if(topicFromCategory) {
+                             foundTopic = topicFromCategory;
+                             foundCategory = { ...catData, id: doc.id };
+                             break;
+                         }
+                    }
+                }
+
                 setTopic(foundTopic);
                 setCategory(foundCategory);
 
@@ -73,9 +92,7 @@ export default function HealthTopicPage() {
             }
         };
 
-        if (slug) {
-            fetchTopicData();
-        }
+        fetchTopicData();
     }, [slug]);
     
     // For demonstration, we'll use a subset of the mock data
@@ -274,4 +291,3 @@ export default function HealthTopicPage() {
         </div>
     );
 }
-
