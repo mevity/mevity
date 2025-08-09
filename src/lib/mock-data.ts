@@ -138,7 +138,7 @@ export const users: User[] = [
     id: '1',
     name: 'Dr. Evelyn Reed',
     username: 'drevelynreed',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FEva.jpg?alt=media&token=bbf224b6-a703-4fc4-8b69-2b7d13fdbd94',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Mindfulness & Meditation',
@@ -150,7 +150,7 @@ export const users: User[] = [
     id: '2',
     name: 'Aromatherapy HQ',
     username: 'aromatherapyhq',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FLaura.jpg?alt=media&token=71034207-8fa5-4d3c-8317-4ec09d47f683',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Essential Oils & Aromatherapy',
@@ -162,7 +162,7 @@ export const users: User[] = [
     id: '3',
     name: 'Samir Joshi',
     username: 'samirjoshi',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FAdam.jpg?alt=media&token=2ff98f9a-c7de-4088-81c9-c9452e4913d4',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Yoga & Flexibility',
@@ -174,7 +174,7 @@ export const users: User[] = [
     id: '4',
     name: 'Maria Flores',
     username: 'mariaflores',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FJane.jpg?alt=media&token=15afa75b-5f66-406c-84ec-b8d661d06852',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Gut Health',
@@ -186,7 +186,7 @@ export const users: User[] = [
     id: '5',
     name: 'Kathleen Smith',
     username: 'kathleensmith',
-    avatarUrl: 'https://placehold.co/100x100.png',
+    avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FCharles.jpg?alt=media&token=8dc57599-4db5-4bb4-bed7-08aa124dc08c',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Weight Loss',
@@ -622,3 +622,5 @@ export const messages: Record<string, Message[]> = {
     { id: 'm3-4', senderId: '3', text: 'Haha, that\'s hilarious!', timestamp: '2023-07-28T11:03:00Z' },
   ]
 };
+
+    
