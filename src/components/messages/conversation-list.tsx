@@ -15,7 +15,7 @@ const conversations: Conversation[] = [
     name: 'Dr. Evelyn Reed',
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Sounds great, thank you!',
-    lastMessageTime: '10m',
+    date: 'Aug 7',
     unreadCount: 0,
   },
   {
@@ -23,7 +23,7 @@ const conversations: Conversation[] = [
     name: 'Samir Joshi',
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Yes, the session is still on for tomorrow.',
-    lastMessageTime: '1h',
+    date: 'Jul 31',
     unreadCount: 2,
   },
     {
@@ -31,7 +31,7 @@ const conversations: Conversation[] = [
     name: 'Jane Doe',
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Haha, that\'s hilarious!',
-    lastMessageTime: '3h',
+    date: 'Jul 28',
     unreadCount: 0,
   },
 ];
@@ -56,7 +56,7 @@ export default function ConversationList({ onSelectConversation }: ConversationL
               key={convo.id}
               onClick={() => onSelectConversation(convo)}
               className={cn(
-                'flex items-center gap-4 p-4 cursor-pointer hover:bg-muted/50',
+                'flex items-start gap-4 p-4 cursor-pointer hover:bg-muted/50',
                 index !== 0 && 'border-t'
               )}
             >
@@ -65,14 +65,14 @@ export default function ConversationList({ onSelectConversation }: ConversationL
                 <AvatarFallback>{convo.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-between items-baseline">
                   <p className="font-semibold truncate">{convo.name}</p>
-                  <p className="text-xs text-muted-foreground">{convo.lastMessageTime}</p>
+                  <p className="text-xs text-muted-foreground flex-shrink-0">{convo.date}</p>
                 </div>
-                <div className="flex justify-between items-start">
-                  <p className="text-sm text-muted-foreground truncate">{convo.lastMessage}</p>
+                <div className="flex justify-between items-start mt-1">
+                  <p className="text-sm text-muted-foreground truncate pr-2">{convo.lastMessage}</p>
                   {convo.unreadCount > 0 && (
-                    <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                    <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center flex-shrink-0">
                       {convo.unreadCount}
                     </span>
                   )}

@@ -11,7 +11,7 @@ export type Conversation = {
   name: string;
   avatarUrl: string;
   lastMessage: string;
-  lastMessageTime: string;
+  date: string;
   unreadCount: number;
 };
 
