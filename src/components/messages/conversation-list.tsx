@@ -42,7 +42,7 @@ type ConversationListProps = {
 
 export default function ConversationList({ onSelectConversation }: ConversationListProps) {
   return (
-    <Card className="w-full md:w-1/3 lg:w-1/4 h-full flex flex-col border-none rounded-none">
+    <Card className="h-full flex flex-col border-none rounded-none">
       <div className="p-4 border-b flex items-center h-[73px]">
         <div className="relative w-full">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />

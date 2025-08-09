@@ -21,7 +21,9 @@ export default function MessagesPage() {
   return (
     <div className="h-screen flex flex-col">
       <div className="flex-1 flex overflow-hidden">
-        <ConversationList onSelectConversation={setSelectedConversation} />
+        <div className="w-full md:w-1/3 lg:w-1/4 h-full flex flex-col">
+          <ConversationList onSelectConversation={setSelectedConversation} />
+        </div>
         <Separator orientation="vertical" />
         <ChatWindow conversation={selectedConversation} />
       </div>
