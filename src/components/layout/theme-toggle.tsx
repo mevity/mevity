@@ -16,14 +16,6 @@ export function ThemeToggle() {
   const toggleTheme = () => {
     setTheme(isDark ? "light" : "dark")
   }
-
-  // Set initial theme to system if not already set
-  React.useEffect(() => {
-    if (theme === 'system') {
-        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        setTheme(systemTheme);
-    }
-  }, [setTheme]);
   
   return (
     <div className="flex items-center space-x-2" style={{ transform: 'scale(0.6)'}}>
