@@ -7,7 +7,7 @@ import { useParams, notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { practitioners, groups, events, courses, posts, allModalities, type HealthTopic, type HealthTopicCategory } from '@/lib/mock-data';
+import { practitioners, groups, events, courses, posts, type HealthTopic, type HealthTopicCategory } from '@/lib/mock-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Star, Users } from 'lucide-react';
 import Link from 'next/link';
@@ -18,9 +18,18 @@ import EventCard from '@/components/event-card';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, query, where, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import Head from 'next/head';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
 
 const createSlug = (text: string) => {
   if (!text) return '';
@@ -125,19 +134,91 @@ export default function HealthTopicPage() {
         )
     }
 
-    if (!topic) {
+    if (!topic || !category) {
         notFound();
     }
     
     const topicName = topic.name;
     const relatedTopics = category?.topics.filter(t => t.slug !== slug).slice(0, 4) || [];
 
+    const breadcrumbJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mevity.com/"
+            },
+            {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Health Topics",
+            "item": "https://mevity.com/health-topics"
+            },
+            {
+            "@type": "ListItem",
+            "position": 3,
+            "name": category.category,
+            "item": `https://mevity.com/health-topics#${category.id}` // Link to anchor on topics page
+            },
+            {
+            "@type": "ListItem",
+            "position": 4,
+            "name": topic.name
+            }
+        ]
+    };
+     const webpageJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": `${topic.name} – Guidance, Support & Resources | Mevity`,
+        "description": topic.description,
+        "url": `https://mevity.com/health-topics/${topic.slug}`,
+        "breadcrumb": {
+            "@id": "#breadcrumb"
+        }
+    };
+
     return (
+        <>
+        <Head>
+            <script type="application/ld+json" id="breadcrumb">
+                {JSON.stringify(breadcrumbJsonLd)}
+            </script>
+            <script type="application/ld+json">
+                {JSON.stringify(webpageJsonLd)}
+            </script>
+        </Head>
         <div className="container mx-auto p-5 md:p-8 lg:p-10">
+             <div className="pb-8">
+                <Breadcrumb>
+                    <BreadcrumbList>
+                        <BreadcrumbItem>
+                            <BreadcrumbLink href="/">Home</BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                        <BreadcrumbItem>
+                            <BreadcrumbLink href="/health-topics">Health Topics</BreadcrumbLink>
+                        </BreadcrumbItem>
+                         <BreadcrumbSeparator />
+                        <BreadcrumbItem>
+                             {/* In a real app, this would link to a category page */}
+                            <BreadcrumbLink href="/health-topics">{category.category}</BreadcrumbLink>
+                        </BreadcrumbItem>
+                        <BreadcrumbSeparator />
+                        <BreadcrumbItem>
+                            <BreadcrumbPage>{topic.name}</BreadcrumbPage>
+                        </BreadcrumbItem>
+                    </BreadcrumbList>
+                </Breadcrumb>
+            </div>
             {/* Hero Section */}
             <div className="text-center py-12 bg-muted/30 rounded-lg">
-                <h1 className="text-4xl font-bold font-headline">{topicName}</h1>
-                <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
+                <p className="text-primary font-semibold">{category.category}</p>
+                <h1 className="text-4xl font-bold font-headline mt-2">{topicName}: Guidance, Support & Resources</h1>
+                <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                     {topic.description}
                 </p>
                 <Button className="mt-6">Follow Topic</Button>
@@ -288,5 +369,6 @@ export default function HealthTopicPage() {
                 />
             )}
         </div>
+        </>
     );
 }

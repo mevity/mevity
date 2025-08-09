@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState, useMemo, useCallback } from 'react';
@@ -8,6 +9,7 @@ import { db } from '@/lib/firebase';
 import type { HealthTopicCategory, HealthTopic } from '@/lib/mock-data';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
+import Head from 'next/head';
 
 const createSlug = (text: string) => {
   if (!text) return '';
@@ -25,7 +27,10 @@ export default function HealthTopicsPage() {
                 const topicsCollection = collection(db, 'health_topics');
                 const q = query(topicsCollection, orderBy('category'));
                 const querySnapshot = await getDocs(q);
-                const topicsData = querySnapshot.docs.map(doc => doc.data() as HealthTopicCategory);
+                const topicsData = querySnapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...(doc.data() as HealthTopicCategory)
+                }));
                 setHealthTopics(topicsData);
             } catch (error) {
                 console.error("Error fetching health topics:", error);
@@ -40,6 +45,7 @@ export default function HealthTopicsPage() {
     const sections = useMemo(() => {
         return healthTopics.map(category => ({
             heading: category.category,
+            id: createSlug(category.category),
             items: category.topics.map((topic: HealthTopic) => ({ name: topic.name, slug: createSlug(topic.name) }))
         }));
     }, [healthTopics]);
@@ -70,8 +76,8 @@ export default function HealthTopicsPage() {
         };
         const cols = getColumnCount();
 
-        const sectionHTML = (s: { heading: string, items: {name: string, slug: string}[]}) => `
-            <div class="section mb-6 break-inside-avoid">
+        const sectionHTML = (s: { id: string, heading: string, items: {name: string, slug: string}[]}) => `
+            <div class="section mb-6 break-inside-avoid" id="${s.id}">
                 <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
                 <ul class="space-y-0">
                     ${(s.items || []).map(i => `
@@ -189,7 +195,47 @@ export default function HealthTopicsPage() {
         };
     }, [loading, sections, balanceColumns]);
 
+    const breadcrumbJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://mevity.com/"
+            },
+            {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Health Topics",
+            }
+        ]
+    };
+     const webpageJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Explore All Health & Wellness Topics | Mevity",
+        "description": "Browse our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.",
+        "url": "https://mevity.com/health-topics",
+        "breadcrumb": {
+            "@id": "#breadcrumb"
+        }
+    };
+
+
     return (
+    <>
+    <Head>
+        <title>Explore All Health & Wellness Topics | Mevity</title>
+        <meta name="description" content="Browse our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you." />
+        <script type="application/ld+json" id="breadcrumb">
+            {JSON.stringify(breadcrumbJsonLd)}
+        </script>
+        <script type="application/ld+json">
+            {JSON.stringify(webpageJsonLd)}
+        </script>
+    </Head>
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
         <Card>
             <CardHeader className="bg-muted/30 p-8">
@@ -224,5 +270,6 @@ export default function HealthTopicsPage() {
             </CardContent>
         </Card>
     </div>
+    </>
     );
 }
