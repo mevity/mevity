@@ -13,6 +13,7 @@ export type BaseUser = {
   name: string;
   username: string;
   avatarUrl: string;
+  bannerUrl: string;
   role: UserRole;
 };
 
@@ -138,6 +139,7 @@ export const users: User[] = [
     name: 'Dr. Evelyn Reed',
     username: 'drevelynreed',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Mindfulness & Meditation',
     bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
@@ -149,6 +151,7 @@ export const users: User[] = [
     name: 'Aromatherapy HQ',
     username: 'aromatherapyhq',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Essential Oils & Aromatherapy',
     bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
@@ -160,6 +163,7 @@ export const users: User[] = [
     name: 'Samir Joshi',
     username: 'samirjoshi',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Yoga & Flexibility',
     bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
@@ -171,6 +175,7 @@ export const users: User[] = [
     name: 'Maria Flores',
     username: 'mariaflores',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Gut Health',
     bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
@@ -182,6 +187,7 @@ export const users: User[] = [
     name: 'Kathleen Smith',
     username: 'kathleensmith',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Weight Loss',
     bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
@@ -193,6 +199,7 @@ export const users: User[] = [
     name: 'Emily Chen',
     username: 'emilychen',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Weight Loss',
     bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
@@ -204,6 +211,7 @@ export const users: User[] = [
     name: 'Ashley Green',
     username: 'ashleygreen',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
     specialty: 'Metabolic Health',
     bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
@@ -215,6 +223,7 @@ export const users: User[] = [
     name: 'Jane Doe',
     username: 'janedoe',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'member',
     bio: 'On a journey to find balance and wellness. Learning every day!',
   },
@@ -223,6 +232,7 @@ export const users: User[] = [
     name: 'John Wellness',
     username: 'johnwellness',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'member',
     bio: 'Exploring herbal remedies and natural living.',
   },
@@ -231,6 +241,7 @@ export const users: User[] = [
     name: 'Sara Johnson',
     username: 'sarajohnson',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'member',
     bio: 'Yoga enthusiast and tea lover.',
   },
@@ -239,6 +250,7 @@ export const users: User[] = [
     name: 'Mike Davis',
     username: 'mikedavis',
     avatarUrl: 'https://placehold.co/100x100.png',
+    bannerUrl: 'https://placehold.co/600x200.png',
     role: 'member',
     bio: 'Discovering the power of meditation.',
   }
