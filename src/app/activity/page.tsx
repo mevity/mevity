@@ -66,6 +66,9 @@ export default function ActivityPage() {
 
   return (
     <div className="bg-background h-full flex flex-col">
+       <SheetHeader className="p-4 border-b text-left">
+            <SheetTitle className="text-2xl font-bold font-headline">Notifications</SheetTitle>
+        </SheetHeader>
         <div className="p-4 border-b">
             <div className="flex flex-wrap gap-2">
                 {filterButtons.map(({label, type}) => (
