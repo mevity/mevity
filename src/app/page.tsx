@@ -161,10 +161,10 @@ export default function LandingPage() {
                     <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                                Discover trusted practitioners & thriving wellness communities
+                                Global Community for Alternative & Holistic Wellness
                             </h1>
                             <p className="mt-4 text-md md:text-lg">
-                                Personalised feed, interest-based groups, live events and courses — all in one calm, welcoming space.
+                                Discover trusted practitioners and wellness communities. Personalised feed, groups, events, and courses — all in one welcoming space.
                             </p>
                             <div className="mt-8 flex flex-col items-center md:items-start gap-4">
                                 <Link href="/login">
@@ -194,16 +194,14 @@ export default function LandingPage() {
                                         </CardHeader>
                                         <CardContent>
                                             <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }}>
-                                                <div className="flex flex-col sm:flex-row gap-2">
-                                                    <div className="relative flex-grow">
-                                                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                                                        <Input
-                                                            placeholder="Search by practitioner, health topic, or modality..."
-                                                            className="pl-10 h-12 text-base bg-white dark:bg-input"
-                                                            value={searchQuery}
-                                                            onChange={(e) => setSearchQuery(e.target.value)}
-                                                        />
-                                                    </div>
+                                                <div className="relative flex-grow">
+                                                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                                                    <Input
+                                                        placeholder="Search by practitioner, modality, or health topic"
+                                                        className="pl-12 h-12 text-base bg-white dark:bg-input"
+                                                        value={searchQuery}
+                                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                                    />
                                                 </div>
                                                 <div className="mt-4 flex items-center justify-between">
                                                     <Button type="submit" variant="default" className="w-full">
