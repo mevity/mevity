@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -148,7 +149,7 @@ export default function LandingPage() {
              <div className="relative">
                 <div className="absolute inset-0">
                     <Image
-                        src="https://storage.googleapis.com/mevity-connect.appspot.com/Platform/Mevity.jpg"
+                        src="https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity.jpg?alt=media&token=0b36c0e9-f31f-4ca0-b254-ac66dcedc685"
                         alt="Woman smiling"
                         fill
                         className="object-cover"
