@@ -7,13 +7,21 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { HealthTopicCategory, HealthTopic } from '@/lib/mock-data';
-import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import Head from 'next/head';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
 
-const createSlug = (text: string) => {
+const createSlug = (text: string | { name: string, slug: string }) => {
   if (!text) return '';
-  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+  const name = typeof text === 'object' ? text.name : text;
+  return name.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
 export default function HealthTopicsPage() {
@@ -161,7 +169,7 @@ export default function HealthTopicsPage() {
                 .join('');
         } else {
              grid.innerHTML = columns
-                .map(col => `<div class="health-topic-col">${col.blocks.map(b=>b.html).join('')}</div>`)
+                .map(col => `<div class="health-topic-col">${col.map(b=>b.html).join('')}</div>`)
                 .join('');
         }
 
@@ -237,16 +245,25 @@ export default function HealthTopicsPage() {
         </script>
     </Head>
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
+        <div className="flex justify-between items-center pb-8">
+            <CardTitle className="text-3xl font-bold font-headline">Explore Health Topics</CardTitle>
+            <Breadcrumb>
+                <BreadcrumbList>
+                    <BreadcrumbItem>
+                    <BreadcrumbLink href="/">Home</BreadcrumbLink>
+                    </BreadcrumbItem>
+                    <BreadcrumbSeparator />
+                    <BreadcrumbItem>
+                    <BreadcrumbPage>Health Topics</BreadcrumbPage>
+                    </BreadcrumbItem>
+                </BreadcrumbList>
+            </Breadcrumb>
+        </div>
         <Card>
             <CardHeader className="bg-muted/30 p-8">
-                <div className="flex items-center justify-between">
-                    <div>
-                        <CardTitle className="text-3xl font-bold font-headline">Explore Health Topics</CardTitle>
-                        <CardDescription className="max-w-2xl mt-2 text-base">
-                            Browse through our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.
-                        </CardDescription>
-                    </div>
-                </div>
+                <CardDescription className="max-w-2xl text-base">
+                    Browse through our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.
+                </CardDescription>
             </CardHeader>
             <CardContent className="p-8">
                  {loading ? (

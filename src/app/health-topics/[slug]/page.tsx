@@ -3,7 +3,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, notFound, useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -18,7 +18,7 @@ import EventCard from '@/components/event-card';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
-import { collection, getDocs, query, where, limit } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import Head from 'next/head';
@@ -30,6 +30,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import React from 'react';
 
 const createSlug = (text: string) => {
   if (!text) return '';
@@ -43,6 +44,7 @@ type EnrichedHealthTopicCategory = HealthTopicCategory & {
 
 export default function HealthTopicPage() {
     const params = useParams();
+    const router = useRouter();
     const slug = params.slug as string;
     const { isMember, toggleJoin } = useGroup();
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
@@ -74,8 +76,12 @@ export default function HealthTopicPage() {
                     }
                 }
 
-                setTopic(foundTopic);
-                setCategory(foundCategory);
+                if (foundTopic) {
+                    setTopic(foundTopic);
+                    setCategory(foundCategory);
+                } else {
+                    router.push('/404');
+                }
 
             } catch (error) {
                 console.error("Error fetching health topic:", error);
@@ -87,7 +93,7 @@ export default function HealthTopicPage() {
         };
 
         fetchTopicData();
-    }, [slug]);
+    }, [slug, router]);
 
     useEffect(() => {
         if (topic) {
@@ -135,7 +141,7 @@ export default function HealthTopicPage() {
     }
 
     if (!topic || !category) {
-        notFound();
+        return null;
     }
     
     const topicName = topic.name;
@@ -161,7 +167,7 @@ export default function HealthTopicPage() {
             "@type": "ListItem",
             "position": 3,
             "name": category.category,
-            "item": `https://mevity.com/health-topics#${category.id}` // Link to anchor on topics page
+            "item": `https://mevity.com/health-topics#${category.id}`
             },
             {
             "@type": "ListItem",
@@ -192,7 +198,8 @@ export default function HealthTopicPage() {
             </script>
         </Head>
         <div className="container mx-auto p-5 md:p-8 lg:p-10">
-             <div className="pb-8">
+             <div className="flex justify-between items-center pb-8">
+                <div />
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>
@@ -204,8 +211,7 @@ export default function HealthTopicPage() {
                         </BreadcrumbItem>
                          <BreadcrumbSeparator />
                         <BreadcrumbItem>
-                             {/* In a real app, this would link to a category page */}
-                            <BreadcrumbLink href="/health-topics">{category.category}</BreadcrumbLink>
+                            <BreadcrumbLink href={`/health-topics#${category.id}`}>{category.category}</BreadcrumbLink>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />
                         <BreadcrumbItem>
