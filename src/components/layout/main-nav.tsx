@@ -54,7 +54,7 @@ const discoverNavItems = [
 
 const myNetworkNavItems = [
     { href: '/following', icon: UserCheck, label: 'Following' },
-    { href: '/friends', icon: BookUser, label: 'Friends' },
+    { href: '/friends', icon: Users, label: 'Friends' },
     { href: '/bookmarks', icon: Bookmark, label: 'Saved Items' },
 ]
 
@@ -153,7 +153,7 @@ export default function MainNav() {
             <NavGroup label="Discover" items={discoverNavItems} icon={Compass}/>
           </SidebarMenuItem>
            <SidebarMenuItem>
-            <NavGroup label="My Network" items={myNetworkNavItems} icon={Library}/>
+            <NavGroup label="My Network" items={myNetworkNavItems} icon={BookUser}/>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarContent>
