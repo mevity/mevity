@@ -7,6 +7,7 @@
 
 
 
+
 "use client"
 
 import * as React from "react"
@@ -91,6 +92,7 @@ const SidebarProvider = React.forwardRef<
     ref
   ) => {
     const isMobile = useIsMobile()
+    const pathname = usePathname()
     const [openMobile, setOpenMobile] = React.useState(false)
     const [isMounted, setIsMounted] = React.useState(false)
 
@@ -153,27 +155,35 @@ const SidebarProvider = React.forwardRef<
     if (!isMounted) {
       return null
     }
+    
+    const isLandingPage = pathname === '/';
 
     return (
       <SidebarContext.Provider value={contextValue}>
         <TooltipProvider delayDuration={0}>
-          <div
-            style={
-              {
-                "--sidebar-width": SIDEBAR_WIDTH,
-                "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
-                ...style,
-              } as React.CSSProperties
-            }
-            className={cn(
-              "group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar",
-              className
-            )}
-            ref={ref}
-            {...props}
-          >
-            {children}
-          </div>
+         {isLandingPage ? (
+            <div ref={ref} {...props}>
+                {children}
+            </div>
+          ) : (
+            <div
+                style={
+                {
+                    "--sidebar-width": SIDEBAR_WIDTH,
+                    "--sidebar-width-icon": SIDEBAR_WIDTH_ICON,
+                    ...style,
+                } as React.CSSProperties
+                }
+                className={cn(
+                "group/sidebar-wrapper flex w-full has-[[data-variant=inset]]:bg-sidebar",
+                className
+                )}
+                ref={ref}
+                {...props}
+            >
+                {children}
+            </div>
+          )}
         </TooltipProvider>
       </SidebarContext.Provider>
     )
