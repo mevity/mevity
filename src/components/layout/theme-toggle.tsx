@@ -9,11 +9,6 @@ import { Switch } from "@/components/ui/switch"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [isDark, setIsDark] = React.useState(theme === "dark")
-
-  React.useEffect(() => {
-    setIsDark(theme === "dark")
-  }, [theme])
 
   const toggleTheme = (checked: boolean) => {
     setTheme(checked ? "dark" : "light")
@@ -24,7 +19,7 @@ export function ThemeToggle() {
        <Sun className="h-5 w-5 cursor-pointer" onClick={() => toggleTheme(false)} />
       <Switch 
         id="theme-toggle"
-        checked={isDark}
+        checked={theme === 'dark'}
         onCheckedChange={toggleTheme}
         aria-label="Toggle theme"
       />
