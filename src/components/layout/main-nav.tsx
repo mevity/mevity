@@ -149,35 +149,37 @@ export default function MainNav({ isActivityPanelOpen, setActivityPanelOpen }: M
       </div>
       <SidebarContent>
         <SidebarMenu>
-          {mainNavItems.map((item) => (
-            <SidebarMenuItem key={item.href}>
-                <Link href={item.href}>
-                    <SidebarMenuButton
-                        size="lg"
-                        isActive={isFindActive(item.href)}
-                        tooltip={{
-                            children: item.label,
-                        }}
-                    >
-                        <item.icon className="h-5 w-5" />
-                        <span>{item.label}</span>
-                        {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
-                    </SidebarMenuButton>
-                </Link>
-            </SidebarMenuItem>
-          ))}
           <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              tooltip={{
-                children: "Activity",
-              }}
-              onClick={handleActivityClick}
-            >
+            <Link href="/dashboard">
+              <SidebarMenuButton size="lg" isActive={isFindActive('/dashboard')} tooltip={{children: "Dashboard"}}>
+                <LayoutDashboard className="h-5 w-5" />
+                <span>Dashboard</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Link href="/feed">
+              <SidebarMenuButton size="lg" isActive={isFindActive('/feed')} tooltip={{children: "Feed"}}>
+                <Home className="h-5 w-5" />
+                <span>Feed</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" tooltip={{children: "Activity",}} onClick={handleActivityClick}>
               <Bell className="h-5 w-5" />
               <span>Activity</span>
               {activityUnreadCount > 0 && <SidebarMenuBadge>{activityUnreadCount.toString()}</SidebarMenuBadge>}
             </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Link href="/messages">
+              <SidebarMenuButton size="lg" isActive={isFindActive('/messages')} tooltip={{children: "Messages"}}>
+                <MessageSquare className="h-5 w-5" />
+                <span>Messages</span>
+                {totalUnreadCount > 0 && <SidebarMenuBadge>{totalUnreadCount.toString()}</SidebarMenuBadge>}
+              </SidebarMenuButton>
+            </Link>
           </SidebarMenuItem>
            <SidebarMenuItem>
             <NavGroup label="Discover" items={discoverNavItems} icon={Compass}/>
