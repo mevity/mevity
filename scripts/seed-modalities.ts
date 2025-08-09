@@ -3,7 +3,7 @@
 
 import { collection, doc, setDoc } from 'firebase/firestore';
 import { db } from '../src/lib/firebase';
-import { allModalities, type Country } from '../src/lib/mock-data';
+import { allModalities, type Country, healthTopicsData } from '../src/lib/mock-data';
 
 const countries: Omit<Country, 'id'>[] = [
   {
@@ -130,6 +130,10 @@ const countries: Omit<Country, 'id'>[] = [
   }
 ];
 
+const createSlug = (text: string) => {
+  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+};
+
 async function seedDatabase() {
   console.log('Starting to seed database...');
   
@@ -163,6 +167,21 @@ async function seedDatabase() {
     console.error('Error seeding countries:', error);
   }
   
+  // Seed Health Topics
+  const healthTopicsCollection = collection(db, 'health_topics');
+  let healthTopicCount = 0;
+  try {
+    for (const category of healthTopicsData) {
+      const categoryId = createSlug(category.category);
+      const categoryRef = doc(healthTopicsCollection, categoryId);
+      await setDoc(categoryRef, category);
+      healthTopicCount++;
+    }
+    console.log(`[${healthTopicCount}/${healthTopicsData.length}] Successfully seeded ${healthTopicCount} health topic categories.`);
+  } catch (error) {
+    console.error('Error seeding health topics:', error);
+  }
+
   console.log('\nDatabase seeding complete!');
   if (modalityCount === 0 || countryCount === 0) {
       console.log('Please ensure your Firestore security rules allow writes or that you are authenticated with sufficient permissions.');

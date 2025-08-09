@@ -1,12 +1,14 @@
 
 'use client';
 
-import { useEffect, useMemo, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useParams } from 'next/navigation';
-import type { Modality } from '@/lib/mock-data';
+import { collection, getDocs, orderBy } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import type { HealthTopicCategory } from '@/lib/mock-data';
 import Link from 'next/link';
-import { healthTopicsData } from '@/lib/mock-data';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const createSlug = (text: string) => {
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
@@ -14,17 +16,34 @@ const createSlug = (text: string) => {
 
 export default function HealthTopicsPage() {
     const params = useParams();
-    const countryCode = params.country_code as string || 'us';
+    const [healthTopics, setHealthTopics] = useState<HealthTopicCategory[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    const sections = useMemo(() => {
-        return healthTopicsData.map(section => ({
-            heading: section.category,
-            items: section.topics.map(topic => ({
-                name: topic,
-                slug: createSlug(topic)
-            }))
-        }));
+    useEffect(() => {
+        const fetchHealthTopics = async () => {
+            setLoading(true);
+            try {
+                const topicsCollection = collection(db, 'health_topics');
+                const q = query(topicsCollection, orderBy('category'));
+                const querySnapshot = await getDocs(q);
+                const topicsData = querySnapshot.docs.map(doc => doc.data() as HealthTopicCategory);
+                setHealthTopics(topicsData);
+            } catch (error) {
+                console.error("Error fetching health topics:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchHealthTopics();
     }, []);
+    
+    const sections = healthTopics.map(section => ({
+        heading: section.category,
+        items: section.topics.map(topic => ({
+            name: topic,
+            slug: createSlug(topic)
+        }))
+    }));
 
     const balanceColumns = useCallback(async (
         sections: any[], 
@@ -110,9 +129,11 @@ export default function HealthTopicsPage() {
             .map(col => `<div class="health-topic-col">${col.blocks.map(b => b.html).join('')}</div>`)
             .join('');
 
-    }, [countryCode]);
+    }, []);
 
     useEffect(() => {
+        if (loading) return;
+
         const debounce = (func: Function, delay: number) => {
             let timeout: NodeJS.Timeout;
             return (...args: any[]) => {
@@ -136,7 +157,7 @@ export default function HealthTopicsPage() {
                 document.body.removeChild(bin);
             }
         };
-    }, [sections, balanceColumns]);
+    }, [sections, balanceColumns, loading]);
 
     return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
@@ -152,9 +173,26 @@ export default function HealthTopicsPage() {
                 </div>
             </CardHeader>
             <CardContent className="p-8">
-                <div id="healthTopicsGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
-                    {/* Content is injected by JS */}
-                </div>
+                 {loading ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                             <div key={i} className="space-y-6">
+                                {Array.from({ length: 3 }).map((_, j) => (
+                                    <div key={j} className="space-y-3">
+                                        <Skeleton className="h-6 w-3/4" />
+                                        <Skeleton className="h-5 w-full" />
+                                        <Skeleton className="h-5 w-full" />
+                                        <Skeleton className="h-5 w-full" />
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                ) : (
+                    <div id="healthTopicsGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
+                        {/* Content is injected by JS */}
+                    </div>
+                )}
             </CardContent>
         </Card>
     </div>
