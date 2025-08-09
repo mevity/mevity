@@ -113,7 +113,7 @@ export default function MainNav() {
     <>
       <SidebarHeader>
         <div className="flex items-center justify-between px-2 py-1">
-            <Logo />
+            <Logo className="w-24" />
           <div className="flex items-center gap-1">
             <ThemeToggle />
             <div className="md:hidden">

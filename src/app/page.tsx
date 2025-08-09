@@ -29,7 +29,7 @@ function LandingHeader() {
             <div className="container mx-auto p-4">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-6">
-                        <Logo />
+                        <Logo className="w-24" />
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
                         <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>

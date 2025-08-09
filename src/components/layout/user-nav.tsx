@@ -24,7 +24,7 @@ export function UserNav() {
     return (
        <div className="flex items-center gap-2 p-2">
          <Skeleton className="h-8 w-8 rounded-full" />
-         <div className="space-y-1">
+         <div className="space-y-1 group-data-[collapsible=icon]:hidden">
             <Skeleton className="h-4 w-24" />
             <Skeleton className="h-3 w-32" />
          </div>
@@ -37,7 +37,7 @@ export function UserNav() {
       <Link href="/login" passHref>
         <Button variant="ghost" className="w-full justify-start gap-2 p-2 text-left rounded-md">
           <LogIn className="h-4 w-4" />
-          <span>Login</span>
+          <span className="group-data-[collapsible=icon]:hidden">Login</span>
         </Button>
       </Link>
     )
