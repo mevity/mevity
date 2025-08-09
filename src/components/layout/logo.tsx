@@ -20,6 +20,7 @@ export default function Logo({ className }: { className?: string }) {
 
   return (
     <Link href="/" className={cn("relative flex items-center h-10 w-28", className)}>
+        {/* Dark logo for light theme */}
         <Image 
             src={darkThemeLogo}
             alt="Mevity Logo for Light Theme"
@@ -27,6 +28,7 @@ export default function Logo({ className }: { className?: string }) {
             priority
             className={cn("object-contain transition-opacity duration-300", mounted && resolvedTheme === 'dark' ? 'opacity-0' : 'opacity-100')}
         />
+        {/* Light logo for dark theme */}
         <Image 
             src={lightThemeLogo}
             alt="Mevity Logo for Dark Theme"
