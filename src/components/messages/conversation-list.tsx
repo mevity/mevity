@@ -57,7 +57,8 @@ export default function ConversationList({ onSelectConversation }: ConversationL
               onClick={() => onSelectConversation(convo)}
               className={cn(
                 'flex items-start gap-4 p-4 cursor-pointer hover:bg-muted/50',
-                index !== 0 && 'border-t'
+                index !== 0 && 'border-t',
+                convo.unreadCount > 0 && 'bg-muted/20'
               )}
             >
               <Avatar className="h-12 w-12">
@@ -66,11 +67,17 @@ export default function ConversationList({ onSelectConversation }: ConversationL
               </Avatar>
               <div className="flex-1 overflow-hidden">
                 <div className="flex justify-between items-baseline">
-                  <p className="font-semibold truncate">{convo.name}</p>
+                  <p className={cn("truncate", convo.unreadCount > 0 ? "font-bold" : "font-semibold")}>{convo.name}</p>
                   <p className="text-xs text-muted-foreground flex-shrink-0">{convo.date}</p>
                 </div>
                 <div className="flex justify-between items-start mt-1">
-                  <p className="text-sm text-muted-foreground truncate pr-2">{convo.lastMessage}</p>
+                  <p className={cn(
+                      "text-sm truncate pr-2",
+                      convo.unreadCount > 0 ? "text-foreground" : "text-muted-foreground"
+                    )}
+                  >
+                      {convo.lastMessage}
+                  </p>
                   {convo.unreadCount > 0 && (
                     <span className="bg-primary text-primary-foreground text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center flex-shrink-0">
                       {convo.unreadCount}
