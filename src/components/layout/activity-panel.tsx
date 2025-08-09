@@ -20,7 +20,7 @@ const filterButtons: { label: string; type: ActivityType | 'all' }[] = [
 
 function ActivityRow({ activity }: { activity: ActivityItem }) {
   const isSystem = activity.type === 'system';
-  const profileLink = activity.user ? `/user/${activity.user.username}` : '#';
+  const profileLink = activity.user ? (activity.user.role === 'practitioner' ? `/p/${activity.user.username}` : `/user/${activity.user.username}`) : '#';
 
   return (
     <Link href={profileLink} className={cn("flex items-center gap-4 py-3 px-4 hover:bg-muted/50 rounded-lg", !activity.read && 'font-semibold')}>
