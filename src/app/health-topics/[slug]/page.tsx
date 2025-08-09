@@ -18,7 +18,7 @@ import EventCard from '@/components/event-card';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
-import { collection, getDocs, query, where } from 'firebase/firestore';
+import { collection, getDocs } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -82,7 +82,7 @@ export default function HealthTopicPage() {
 
     useEffect(() => {
         if (topic) {
-            const pageTitle = `${topic.name} – Mevity`;
+            const pageTitle = `${topic.name} – Guidance, Support & Resources | Mevity`;
             document.title = pageTitle;
             
             let metaDesc = document.querySelector('meta[name="description"]');
