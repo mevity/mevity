@@ -64,9 +64,9 @@ export default function ChatWindow({ conversation, messages, onSendMessage }: Ch
       <ScrollArea className="flex-1 p-4 bg-muted/20" ref={scrollAreaRef}>
         <div className="space-y-4">
           {messages.map((msg) => (
-            <div key={msg.id} className={cn('flex', msg.senderId === 'me' ? 'justify-end' : 'justify-start')}>
+            <div key={msg.id} className={cn('flex items-start gap-3', msg.senderId === 'me' ? 'justify-end' : 'justify-start')}>
                {msg.senderId !== 'me' && (
-                <Avatar className="h-8 w-8 mr-2">
+                <Avatar className="h-8 w-8">
                     <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
                     <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
                 </Avatar>
@@ -78,6 +78,12 @@ export default function ChatWindow({ conversation, messages, onSendMessage }: Ch
                 )}
               >
                 <p>{msg.text}</p>
+                 <p className={cn(
+                    "text-xs mt-1",
+                     msg.senderId === 'me' ? 'text-primary-foreground/70' : 'text-muted-foreground'
+                 )}>
+                    {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                </p>
               </div>
             </div>
           ))}
