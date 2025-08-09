@@ -13,7 +13,6 @@ import {
   SidebarInput,
   SidebarTrigger,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
@@ -46,17 +45,17 @@ const mainNavItems = [
   { href: '/messages', icon: MessageSquare, label: 'Messages', badge: '0' },
 ];
 
-const communityNavItems = [
-  { href: '/us/find', icon: Heart, label: 'Practitioners' },
-];
+const discoverNavItems = [
+    { href: '/us/find', icon: Heart, label: 'Practitioners' },
+    { href: '/groups', icon: Users, label: 'Groups' },
+    { href: '/events', icon: Calendar, label: 'Events' },
+    { href: '/courses', icon: BookOpen, label: 'Courses' },
+]
 
 const myNetworkNavItems = [
     { href: '/following', icon: UserCheck, label: 'Following' },
     { href: '/friends', icon: BookUser, label: 'Friends' },
     { href: '/bookmarks', icon: Bookmark, label: 'Bookmarks' },
-    { href: '/groups', icon: Users, label: 'Groups' },
-    { href: '/events', icon: Calendar, label: 'Events' },
-    { href: '/courses', icon: BookOpen, label: 'Courses' },
 ]
 
 const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: string, label: string, icon: React.ElementType}[], icon: React.ElementType }) => {
@@ -150,19 +149,8 @@ export default function MainNav() {
                 </Link>
             </SidebarMenuItem>
           ))}
-          <SidebarMenuItem>
-             <Link href="/us/find">
-                <SidebarMenuButton
-                    size="lg"
-                    isActive={isFindActive('/us/find')}
-                    tooltip={{
-                        children: "Practitioners",
-                    }}
-                >
-                    <Heart className="h-5 w-5" />
-                    <span>Practitioners</span>
-                </SidebarMenuButton>
-            </Link>
+           <SidebarMenuItem>
+            <NavGroup label="Discover" items={discoverNavItems} icon={Compass}/>
           </SidebarMenuItem>
            <SidebarMenuItem>
             <NavGroup label="My Network" items={myNetworkNavItems} icon={Library}/>
