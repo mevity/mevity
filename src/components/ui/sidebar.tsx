@@ -5,6 +5,7 @@
 
 
 
+
 "use client"
 
 import * as React from "react"
@@ -688,7 +689,7 @@ const SidebarMenuBadge = React.forwardRef<
     ref={ref}
     data-sidebar="menu-badge"
     className={cn(
-      "ml-auto h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground",
+      "ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-medium text-primary-foreground",
       "group-data-[collapsible=icon]:hidden",
       className
     )}
