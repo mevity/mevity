@@ -20,7 +20,7 @@ export default function ExploreByCategory() {
         <div className="flex justify-between items-center mb-6">
             <h2 className="text-2xl font-bold font-headline">Explore by Category</h2>
             <Link href="/us/find" passHref>
-                <Button variant="ghost" className="group">See all <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></Button>
+                <Button variant="ghost" className="group">Open full feed <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" /></Button>
             </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
