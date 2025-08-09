@@ -43,7 +43,7 @@ const sheetVariants = cva(
       },
     },
     defaultVariants: {
-      side: "left",
+      side: "right",
     },
   }
 )
@@ -55,7 +55,7 @@ interface SideSheetContentProps
 const SideSheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   SideSheetContentProps
->(({ side = "left", className, children, ...props }, ref) => (
+>(({ side = "right", className, children, ...props }, ref) => (
   <SideSheetPortal>
     <SideSheetOverlay />
     <DialogPrimitive.Content
