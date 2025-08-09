@@ -92,7 +92,7 @@ export default function PractitionerProfilePage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <div className="bg-card rounded-lg shadow-sm p-6 md:p-8 flex flex-col">
-              <div className="grid grid-cols-1 md:grid-cols-[120px_1fr] lg:grid-cols-[150px_1fr] items-start gap-6 md:gap-8 flex-grow">
+              <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] lg:grid-cols-[200px_1fr] items-start gap-6 md:gap-8 flex-grow">
                 <div className="flex flex-col items-center gap-4 w-full">
                   <div className="relative w-full aspect-[3/4] rounded-lg overflow-hidden">
                     <Image 
