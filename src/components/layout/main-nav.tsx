@@ -55,7 +55,7 @@ const discoverNavItems = [
 const myNetworkNavItems = [
     { href: '/following', icon: UserCheck, label: 'Following' },
     { href: '/friends', icon: BookUser, label: 'Friends' },
-    { href: '/bookmarks', icon: Bookmark, label: 'Bookmarks' },
+    { href: '/bookmarks', icon: Bookmark, label: 'Saved Items' },
 ]
 
 const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: string, label: string, icon: React.ElementType}[], icon: React.ElementType }) => {
