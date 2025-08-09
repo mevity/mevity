@@ -61,19 +61,19 @@ export default function ConversationList({ onSelectConversation }: ConversationL
                 convo.unreadCount > 0 && 'bg-muted/20'
               )}
             >
-              <Avatar className="h-12 w-12">
+              <Avatar className="h-12 w-12 flex-shrink-0">
                 <AvatarImage src={convo.avatarUrl} alt={convo.name} />
                 <AvatarFallback>{convo.name.charAt(0)}</AvatarFallback>
               </Avatar>
               <div className="flex-1 overflow-hidden">
                 <div className="flex justify-between items-baseline">
-                  <p className={cn("truncate", convo.unreadCount > 0 ? "font-bold" : "font-semibold")}>{convo.name}</p>
+                  <p className={cn("truncate font-semibold", convo.unreadCount > 0 && "font-bold text-foreground")}>{convo.name}</p>
                   <p className="text-xs text-muted-foreground flex-shrink-0">{convo.date}</p>
                 </div>
                 <div className="flex justify-between items-start mt-1">
                   <p className={cn(
-                      "text-sm truncate pr-2",
-                      convo.unreadCount > 0 ? "text-foreground" : "text-muted-foreground"
+                      "text-sm text-muted-foreground truncate pr-2",
+                       convo.unreadCount > 0 && "text-foreground"
                     )}
                   >
                       {convo.lastMessage}
