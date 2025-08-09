@@ -77,7 +77,7 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
                 <SidebarMenuSub>
                     {items.map(item => (
                         <SidebarMenuSubItem key={item.href}>
-                             <Link href={item.href} passHref legacyBehavior>
+                             <Link href={item.href}>
                                 <SidebarMenuSubButton isActive={isFindActive(item.href)} className="gap-4">
                                      <item.icon className="h-5 w-5" />
                                      <span>{item.label}</span>
