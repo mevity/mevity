@@ -167,7 +167,7 @@ export default function HealthTopicsPage() {
                 .join('');
         } else {
              grid.innerHTML = columns
-                .map(col => `<div class="health-topic-col">${col.map(b=>b.html).join('')}</div>`)
+                .map(col => `<div class="health-topic-col">${col.blocks.map(b=>b.html).join('')}</div>`)
                 .join('');
         }
 
