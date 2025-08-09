@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
@@ -163,11 +163,11 @@ export default function HealthTopicsPage() {
                 shortest.arr.unshift(smallestInTallest);
             }
              grid.innerHTML = [c1, c2, c3]
-                .map(col => `<div class="health-topic-col">${col.map(b=>b.html).join('')}</div>`)
+                .map(col => `<div class="health-topic-col">${col.map(b => b.html).join('')}</div>`)
                 .join('');
         } else {
              grid.innerHTML = columns
-                .map(col => `<div class="health-topic-col">${col.blocks.map(b=>b.html).join('')}</div>`)
+                .map(col => `<div class="health-topic-col">${col.blocks.map(b => b.html).join('')}</div>`)
                 .join('');
         }
 
@@ -222,8 +222,8 @@ export default function HealthTopicsPage() {
      const webpageJsonLd = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
-        "name": "Explore All Health & Wellness Topics | Mevity",
-        "description": "Browse our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.",
+        "name": "Health & Wellness Topics – Explore Conditions, Support & Resources | Mevity",
+        "description": "Browse health and wellness topics on Mevity. Find expert guidance, resources, and practitioners for the areas that matter most to you.",
         "url": "https://mevity.com/health-topics",
         "breadcrumb": {
             "@id": "#breadcrumb"
@@ -234,8 +234,8 @@ export default function HealthTopicsPage() {
     return (
     <>
     <Head>
-        <title>Explore All Health & Wellness Topics | Mevity</title>
-        <meta name="description" content="Browse our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you." />
+        <title>Health & Wellness Topics – Explore Conditions, Support & Resources | Mevity</title>
+        <meta name="description" content="Browse health and wellness topics on Mevity. Find expert guidance, resources, and practitioners for the areas that matter most to you." />
         <script type="application/ld+json" id="breadcrumb">
             {JSON.stringify(breadcrumbJsonLd)}
         </script>
@@ -261,7 +261,7 @@ export default function HealthTopicsPage() {
         <Card>
             <CardHeader className="bg-muted/30 p-8">
                 <CardDescription className="max-w-2xl text-base">
-                    Browse through our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.
+                    Browse our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.
                 </CardDescription>
             </CardHeader>
             <CardContent className="p-8">
