@@ -94,7 +94,6 @@ export default function ActivityPanel({ isPanelOpen, closePanel }: ActivityPanel
                 </div>
             </div>
             <main className="p-4 flex-1 overflow-y-auto">
-                <h2 className="text-sm font-semibold text-muted-foreground mb-2">Previous</h2>
                 <div className="space-y-1">
                     {filteredActivities.map(activity => (
                         <ActivityRow key={activity.id} activity={activity} />
