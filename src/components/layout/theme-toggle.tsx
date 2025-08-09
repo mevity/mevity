@@ -9,20 +9,11 @@ import { Switch } from "@/components/ui/switch"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [isMounted, setIsMounted] = React.useState(false)
   const [isChecked, setIsChecked] = React.useState(theme === 'dark');
-
-  React.useEffect(() => {
-    setIsMounted(true)
-  }, [])
 
   React.useEffect(() => {
     setIsChecked(theme === 'dark')
   }, [theme])
-
-  if (!isMounted) {
-    return null
-  }
 
   const toggleTheme = (checked: boolean) => {
     setIsChecked(checked);
