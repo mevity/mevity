@@ -114,7 +114,7 @@ export default function HealthTopicsPage() {
                 <ul class="space-y-0">
                     ${(s.items || []).map(i => `
                         <li class="border-b border-border">
-                             <a href="/${countryCode}/find/${i.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                             <a href="/health-topics/${i.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
                                 ${i.name}
                             </a>
                         </li>`).join('')}
