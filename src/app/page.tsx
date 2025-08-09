@@ -21,6 +21,7 @@ import UpcomingEvents from '@/components/landing/upcoming-events';
 import TrendingPractitioners from '@/components/landing/trending-practitioners';
 import LandingFooter from '@/components/landing/landing-footer';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import Logo from '@/components/layout/logo';
 
 function LandingHeader() {
     return (
@@ -28,9 +29,7 @@ function LandingHeader() {
             <div className="container mx-auto p-4">
                 <div className="flex justify-between items-center">
                     <div className="flex items-center gap-6">
-                        <Link href="/" className="text-3xl font-bold font-logo text-foreground">
-                            Mevity
-                        </Link>
+                        <Logo />
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
                         <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>

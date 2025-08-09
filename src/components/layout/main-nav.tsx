@@ -39,6 +39,7 @@ import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../ui/colla
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useMessage } from '@/contexts/MessageContext';
+import Logo from './logo';
 
 const discoverNavItems = [
     { href: '/us/find', icon: Heart, label: 'Practitioners' },
@@ -112,9 +113,7 @@ export default function MainNav() {
     <>
       <SidebarHeader>
         <div className="flex items-center justify-between px-2 py-1">
-            <Link href="/" className="flex items-center gap-2">
-              <span className="text-3xl font-bold font-logo">Mevity</span>
-            </Link>
+            <Logo />
           <div className="flex items-center gap-1">
             <ThemeToggle />
             <div className="md:hidden">
