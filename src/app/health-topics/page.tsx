@@ -3,47 +3,20 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { useParams } from 'next/navigation';
-import { collection, getDocs, orderBy } from 'firebase/firestore';
+import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import type { HealthTopicCategory } from '@/lib/mock-data';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const createSlug = (text: string) => {
+  if (!text) return '';
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
 export default function HealthTopicsPage() {
-    const params = useParams();
     const [healthTopics, setHealthTopics] = useState<HealthTopicCategory[]>([]);
     const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchHealthTopics = async () => {
-            setLoading(true);
-            try {
-                const topicsCollection = collection(db, 'health_topics');
-                const q = query(topicsCollection, orderBy('category'));
-                const querySnapshot = await getDocs(q);
-                const topicsData = querySnapshot.docs.map(doc => doc.data() as HealthTopicCategory);
-                setHealthTopics(topicsData);
-            } catch (error) {
-                console.error("Error fetching health topics:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchHealthTopics();
-    }, []);
-    
-    const sections = healthTopics.map(section => ({
-        heading: section.category,
-        items: section.topics.map(topic => ({
-            name: topic,
-            slug: createSlug(topic)
-        }))
-    }));
 
     const balanceColumns = useCallback(async (
         sections: any[], 
@@ -132,32 +105,57 @@ export default function HealthTopicsPage() {
     }, []);
 
     useEffect(() => {
-        if (loading) return;
+        const fetchAndRenderTopics = async () => {
+            setLoading(true);
+            try {
+                const topicsCollection = collection(db, 'health_topics');
+                const q = query(topicsCollection, orderBy('category'));
+                const querySnapshot = await getDocs(q);
+                const topicsData = querySnapshot.docs.map(doc => doc.data() as HealthTopicCategory);
+                setHealthTopics(topicsData);
+                
+                const sections = topicsData.map(section => ({
+                    heading: section.category,
+                    items: section.topics.map(topic => ({
+                        name: topic,
+                        slug: createSlug(topic)
+                    }))
+                }));
 
-        const debounce = (func: Function, delay: number) => {
-            let timeout: NodeJS.Timeout;
-            return (...args: any[]) => {
-                clearTimeout(timeout);
-                timeout = setTimeout(() => func(...args), delay);
-            };
-        };
+                await balanceColumns(sections);
 
-        const handleResize = debounce(() => balanceColumns(sections), 150);
+                const debounce = (func: Function, delay: number) => {
+                    let timeout: NodeJS.Timeout;
+                    return (...args: any[]) => {
+                        clearTimeout(timeout);
+                        timeout = setTimeout(() => func(...args), delay);
+                    };
+                };
 
-        balanceColumns(sections);
-        window.addEventListener('resize', handleResize);
-        if (document.fonts) {
-            document.fonts.ready.then(() => balanceColumns(sections));
-        }
+                const handleResize = debounce(() => balanceColumns(sections), 150);
+                window.addEventListener('resize', handleResize);
+                
+                if (document.fonts) {
+                    document.fonts.ready.then(() => balanceColumns(sections));
+                }
 
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            const bin = document.getElementById('measureBin');
-            if (bin && bin.parentElement === document.body) {
-                document.body.removeChild(bin);
+                return () => {
+                    window.removeEventListener('resize', handleResize);
+                    const bin = document.getElementById('measureBin');
+                    if (bin && bin.parentElement === document.body) {
+                        document.body.removeChild(bin);
+                    }
+                };
+            } catch (error) {
+                console.error("Error fetching or rendering health topics:", error);
+            } finally {
+                setLoading(false);
             }
         };
-    }, [sections, balanceColumns, loading]);
+
+        fetchAndRenderTopics();
+    }, [balanceColumns]);
+
 
     return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
