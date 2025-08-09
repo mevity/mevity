@@ -79,6 +79,21 @@ export default function HealthTopicPage() {
 
         fetchTopicData();
     }, [slug]);
+
+    useEffect(() => {
+        if (topic) {
+            const pageTitle = `${topic.name} – Mevity`;
+            document.title = pageTitle;
+            
+            let metaDesc = document.querySelector('meta[name="description"]');
+            if (!metaDesc) {
+                metaDesc = document.createElement('meta');
+                metaDesc.setAttribute('name', 'description');
+                document.head.appendChild(metaDesc);
+            }
+            metaDesc.setAttribute('content', topic.description);
+        }
+    }, [topic]);
     
     // For demonstration, we'll use a subset of the mock data
     const featuredPractitioners = practitioners.slice(0, 4);
