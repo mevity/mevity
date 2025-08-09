@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { SendHorizonal, Smile, Paperclip } from 'lucide-react';
 import type { Conversation, Message } from '@/contexts/MessageContext';
 import { useMessage } from '@/contexts/MessageContext';
+import Link from 'next/link';
 
 type ChatWindowProps = {
   conversation: Conversation | null;
@@ -59,14 +60,20 @@ export default function ChatWindow({ conversation, messages, onSendMessage }: Ch
     );
   }
 
+  const profileHref = conversation.role === 'practitioner' ? `/p/${conversation.username}` : `/user/${conversation.username}`;
+
   return (
     <div className="flex-1 flex flex-col h-full">
       <header className="p-4 border-b flex items-center gap-4 h-[73px]">
-        <Avatar>
-          <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
-          <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
-        </Avatar>
-        <h2 className="text-lg font-semibold">{conversation.name}</h2>
+        <Link href={profileHref}>
+            <Avatar>
+            <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
+            <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+        </Link>
+        <Link href={profileHref} className="hover:underline">
+            <h2 className="text-lg font-semibold">{conversation.name}</h2>
+        </Link>
       </header>
 
       <ScrollArea className="flex-1 p-4 bg-muted/20" ref={scrollAreaRef}>
@@ -74,10 +81,12 @@ export default function ChatWindow({ conversation, messages, onSendMessage }: Ch
           {messages.map((msg) => (
             <div key={msg.id} className={cn('flex items-start gap-3', msg.senderId === 'me' ? 'justify-end' : 'justify-start')}>
                {msg.senderId !== 'me' && (
-                <Avatar className="h-8 w-8">
-                    <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
-                    <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
-                </Avatar>
+                <Link href={profileHref}>
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={conversation.avatarUrl} alt={conversation.name} />
+                        <AvatarFallback>{conversation.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                </Link>
               )}
               <div
                 className={cn(

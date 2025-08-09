@@ -8,6 +8,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Search } from 'lucide-react';
 import type { Conversation } from '@/contexts/MessageContext';
+import Link from 'next/link';
 
 
 type ConversationListProps = {
@@ -17,6 +18,10 @@ type ConversationListProps = {
 };
 
 export default function ConversationList({ conversations, onSelectConversation, selectedConversationId }: ConversationListProps) {
+  const getProfileHref = (convo: Conversation) => {
+    return convo.role === 'practitioner' ? `/p/${convo.username}` : `/user/${convo.username}`;
+  };
+  
   return (
     <Card className="h-full flex flex-col border-none rounded-none">
       <div className="p-4 border-b flex items-center h-[73px]">
@@ -37,17 +42,21 @@ export default function ConversationList({ conversations, onSelectConversation, 
                  (convo.unreadCount > 0 ? 'bg-muted/20' : '')
               )}
             >
-              <Avatar className="h-12 w-12 flex-shrink-0">
-                <AvatarImage src={convo.avatarUrl} alt={convo.name} />
-                <AvatarFallback>{convo.name.charAt(0)}</AvatarFallback>
-              </Avatar>
+              <Link href={getProfileHref(convo)} onClick={(e) => e.stopPropagation()}>
+                <Avatar className="h-12 w-12 flex-shrink-0">
+                  <AvatarImage src={convo.avatarUrl} alt={convo.name} />
+                  <AvatarFallback>{convo.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+              </Link>
               <div className="grid grid-cols-[1fr_auto] grid-rows-2 w-full flex-1 gap-x-2">
-                <p className={cn(
-                    "font-semibold truncate col-start-1", 
-                    convo.unreadCount > 0 && "font-bold text-foreground"
-                )}>
-                  {convo.name}
-                </p>
+                <Link href={getProfileHref(convo)} onClick={(e) => e.stopPropagation()} className="hover:underline col-start-1">
+                  <p className={cn(
+                      "font-semibold truncate", 
+                      convo.unreadCount > 0 && "font-bold text-foreground"
+                  )}>
+                    {convo.name}
+                  </p>
+                </Link>
                 <p className="text-xs text-muted-foreground text-right col-start-2 row-start-1">
                   {convo.date}
                 </p>

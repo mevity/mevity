@@ -1,6 +1,5 @@
 
-
-import type { Message, Conversation } from "@/app/messages/page";
+import type { Message, Conversation } from "@/contexts/MessageContext";
 
 
 
@@ -550,10 +549,12 @@ export const allModalities: Modality[] = [
 ].map(m => ({ ...m, id: createSlug(m.name) }));
 
 
-export const conversations: Conversation[] = [
+const initialConversationsData = [
   {
     id: '1',
     name: 'Dr. Evelyn Reed',
+    username: 'drevelynreed',
+    role: 'practitioner' as UserRole,
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Sounds great, thank you!',
     date: 'Aug 7',
@@ -562,6 +563,8 @@ export const conversations: Conversation[] = [
   {
     id: '2',
     name: 'Samir Joshi',
+    username: 'samirjoshi',
+    role: 'practitioner' as UserRole,
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Yes, the session is still on for tomorrow.',
     date: 'Jul 31',
@@ -570,12 +573,22 @@ export const conversations: Conversation[] = [
   {
     id: '3',
     name: 'Jane Doe',
+    username: 'janedoe',
+    role: 'member' as UserRole,
     avatarUrl: 'https://placehold.co/100x100.png',
     lastMessage: 'Haha, that\'s hilarious!',
     date: 'Jul 28',
     unreadCount: 0,
   },
 ];
+
+export const conversations: Conversation[] = initialConversationsData.map(c => {
+    const user = users.find(u => u.username === c.username);
+    return {
+        ...c,
+        role: user?.role || 'member',
+    }
+});
 
 export const messages: Record<string, Message[]> = {
   '1': [

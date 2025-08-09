@@ -1,7 +1,9 @@
+
 'use client';
 
 import { createContext, useContext, useState, ReactNode, useEffect, useCallback } from 'react';
 import { conversations as initialConversations, messages as initialMessages } from '@/lib/mock-data';
+import type { UserRole } from '@/lib/mock-data';
 
 export type Message = {
   id: string;
@@ -17,6 +19,8 @@ export type Conversation = {
   lastMessage: string;
   date: string;
   unreadCount: number;
+  username: string;
+  role: UserRole;
 };
 
 type MessageContextType = {
