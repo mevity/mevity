@@ -29,21 +29,28 @@ export default function HealthTopicPage() {
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
 
     const topicName = toTitleCase(slug);
-    const allTopics = healthTopicsData.flatMap(c => c.topics);
     
-    // Check if the topic exists
-    const topicExists = allTopics.some(t => createSlug(t) === slug);
+    // Find the current topic and its category
+    const currentCategory = healthTopicsData.find(c => 
+        c.topics.some(t => createSlug(t) === slug)
+    );
+    const topicExists = !!currentCategory;
+
     if (!topicExists) {
         notFound();
     }
     
+    // Dynamically find related topics from the same category
+    const relatedTopics = currentCategory.topics
+        .filter(t => createSlug(t) !== slug) // Exclude the current topic
+        .slice(0, 4); // Take up to 4 related topics
+
     // For demonstration, we'll use a subset of the mock data
     const featuredPractitioners = practitioners.slice(0, 4);
     const relevantGroups = groups.slice(0, 3);
     const relevantEvents = events.slice(0, 2);
     const relevantCourses = courses.slice(0, 2);
     const relevantArticles = posts.slice(0, 3);
-    const relatedTopics = ['Sleep Support', 'Mindfulness & Meditation', 'Hormone Balance', 'Emotional Resilience'];
 
     const handleEnrollClick = (course: Course) => {
         setSelectedCourse(course);
