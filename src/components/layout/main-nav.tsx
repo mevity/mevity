@@ -66,7 +66,7 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
 
     return (
         <Collapsible defaultOpen={isActive}>
-            <CollapsibleTrigger className="w-full">
+            <CollapsibleTrigger asChild className="w-full">
                 <SidebarMenuButton size="lg" className="w-full justify-start group" isActive={isActive}>
                     <Icon className="h-5 w-5" />
                     <span>{label}</span>
