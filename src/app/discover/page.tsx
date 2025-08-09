@@ -9,7 +9,7 @@ import TrendingPosts from '@/components/discover/trending-posts';
 
 export default function DiscoverPage() {
   return (
-    <div className="container mx-auto p-4 md:p-8">
+    <div className="container mx-auto p-5 md:p-8 lg:p-10">
       <div className="space-y-8 md:space-y-12">
         <DiscoverSearchBar />
         <TrendingPosts />

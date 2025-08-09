@@ -24,7 +24,7 @@ export default function GroupDetailPage() {
   const groupPosts = posts;
 
   return (
-    <div className="container mx-auto p-6 md:p-8">
+    <div className="container mx-auto p-5 md:p-8 lg:p-10">
       <div className="relative h-48 md:h-64 w-full bg-muted">
         <Image
           src={group.coverImageUrl}

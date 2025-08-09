@@ -271,7 +271,7 @@ export default function CatchAllFindPage() {
 
   if (loading && !country) {
     return (
-        <div className="container mx-auto px-6 md:px-8">
+        <div className="container mx-auto p-5 md:p-8 lg:p-10">
             <div className="py-8">
                 <LocationList country={null} modality={{name: 'practitioners', slug: ''}} />
             </div>
@@ -293,7 +293,7 @@ export default function CatchAllFindPage() {
   // Shows list of states/regions for that modality
   if (slug.length === 1) {
     return (
-        <div className="container mx-auto px-6 md:px-8">
+        <div className="container mx-auto p-5 md:p-8 lg:p-10">
              <div className="flex justify-between items-center py-8">
                 <Link href={`/${countryCode}/find`}>
                     <p className="text-sm text-muted-foreground hover:text-foreground">&larr; Back to all modalities</p>
@@ -337,7 +337,7 @@ export default function CatchAllFindPage() {
   if (slug.length === 2) {
     if (state) {
       return (
-        <div className="container mx-auto px-6 md:px-8">
+        <div className="container mx-auto p-5 md:p-8 lg:p-10">
             <div className="flex justify-between items-center py-8">
                  <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
                     {backLinkText}
@@ -365,7 +365,7 @@ export default function CatchAllFindPage() {
     const title = `${modalityName} in ${cityName}, ${stateName}`;
 
     return (
-        <div className="container mx-auto px-6 md:px-8">
+        <div className="container mx-auto p-5 md:p-8 lg:p-10">
              <div className="flex justify-between items-center py-8">
                 <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
                     {backLinkText}

@@ -158,10 +158,10 @@ export default function LandingPage() {
                     <div className="absolute inset-0 bg-black/30 z-0"></div>
                 </div>
                 <main className="relative z-10 py-16 md:py-24">
-                    <div className="container mx-auto p-4 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+                    <div className="container mx-auto p-5 md:p-8 lg:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                                Global Community for Alternative & Holistic Wellness
+                                Mevity — The Global Community for Alternative & Holistic Wellness
                             </h1>
                             <p className="mt-4 text-md md:text-lg">
                                 Discover trusted practitioners and wellness communities. Personalised feed, groups, events, and courses — all in one welcoming space.
@@ -255,7 +255,7 @@ export default function LandingPage() {
                 </main>
             </div>
             <div className="py-12 md:py-20 bg-background">
-                <div className="container mx-auto space-y-12 md:space-y-20">
+                <div className="container mx-auto p-5 md:p-8 lg:p-10 space-y-12 md:space-y-20">
                     <ExploreByCategory />
                     <FeedPreview />
                     <PopularGroups />

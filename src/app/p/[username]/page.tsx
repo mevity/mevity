@@ -87,7 +87,7 @@ export default function PractitionerProfilePage() {
           {generateStructuredData()}
         </script>
       </Head>
-      <div className="container mx-auto p-4 md:p-8">
+      <div className="container mx-auto p-5 md:p-8 lg:p-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <div className="bg-card rounded-lg shadow-sm p-6 md:p-8 flex flex-col">

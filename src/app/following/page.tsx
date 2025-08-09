@@ -15,7 +15,7 @@ export default function FollowingPage() {
   const followedPractitionerDetails = allPractitioners.filter(p => followedPractitioners.includes(p.id));
 
   return (
-    <div className="container mx-auto p-6 md:p-8">
+    <div className="container mx-auto p-5 md:p-8 lg:p-10">
       <h1 className="text-3xl font-bold mb-6 font-headline">Following</h1>
       
       {followedPractitioners.length === 0 ? (
