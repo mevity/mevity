@@ -175,7 +175,10 @@ export default function MainNav() {
                         {activityUnreadCount > 0 && <SidebarMenuBadge>{activityUnreadCount.toString()}</SidebarMenuBadge>}
                     </SidebarMenuButton>
                 </SheetTrigger>
-                <SheetContent className="w-[18rem] p-0 border-none" side="left">
+                <SheetContent className="w-[24rem] sm:w-[24rem] p-0 border-none" side="left">
+                    <SheetHeader className="p-4 border-b text-left">
+                        <SheetTitle className="text-2xl font-bold font-headline">Notifications</SheetTitle>
+                    </SheetHeader>
                     <ActivityPage />
                 </SheetContent>
             </Sheet>
