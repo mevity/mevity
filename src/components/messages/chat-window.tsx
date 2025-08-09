@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { SendHorizonal, Smile, Paperclip } from 'lucide-react';
-import type { Conversation, Message } from '@/app/messages/page';
+import type { Conversation, Message } from '@/contexts/MessageContext';
+import { useMessage } from '@/contexts/MessageContext';
 
 type ChatWindowProps = {
   conversation: Conversation | null;
@@ -19,6 +20,13 @@ type ChatWindowProps = {
 export default function ChatWindow({ conversation, messages, onSendMessage }: ChatWindowProps) {
   const [newMessage, setNewMessage] = useState('');
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const { markConversationAsRead } = useMessage();
+
+  useEffect(() => {
+    if (conversation) {
+        markConversationAsRead(conversation.id);
+    }
+  }, [conversation, markConversationAsRead]);
 
   useEffect(() => {
     // Scroll to bottom when new messages are added or conversation changes

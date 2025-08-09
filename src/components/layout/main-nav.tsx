@@ -38,12 +38,7 @@ import { ThemeToggle } from './theme-toggle';
 import { Collapsible, CollapsibleTrigger, CollapsibleContent } from '../ui/collapsible';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-const mainNavItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/feed', icon: Home, label: 'Feed' },
-  { href: '/messages', icon: MessageSquare, label: 'Messages', badge: '0' },
-];
+import { useMessage } from '@/contexts/MessageContext';
 
 const discoverNavItems = [
     { href: '/us/find', icon: Heart, label: 'Practitioners' },
@@ -98,6 +93,13 @@ const NavGroup = ({ label, items, icon: Icon }: { label: string, items: {href: s
 
 export default function MainNav() {
   const pathname = usePathname();
+  const { totalUnreadCount } = useMessage();
+
+  const mainNavItems = [
+    { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { href: '/feed', icon: Home, label: 'Feed' },
+    { href: '/messages', icon: MessageSquare, label: 'Messages', badge: totalUnreadCount > 0 ? totalUnreadCount.toString() : null },
+  ];
 
   const isFindActive = (href: string) => {
     if (href.endsWith('/find')) {
