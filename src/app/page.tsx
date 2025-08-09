@@ -149,7 +149,7 @@ export default function LandingPage() {
              <div className="relative">
                 <div className="absolute inset-0">
                     <Image
-                        src="https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity.jpg?alt=media&token=0b36c0e9-f31f-4ca0-b254-ac66dcedc685"
+                        src="https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FMevity%20Banner.jpg?alt=media&token=ded88333-aff0-4d8e-b625-8725147733d9"
                         alt="Woman smiling"
                         fill
                         className="object-cover"
