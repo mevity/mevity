@@ -12,7 +12,7 @@ import { FriendProvider } from '@/contexts/FriendContext';
 import { BookmarkProvider } from '@/contexts/BookmarkContext';
 
 export const metadata: Metadata = {
-  title: 'Mevity – Global Alternative & Holistic Wellness Community',
+  title: 'Mevity - Global Community for Alternative & Holistic Wellness',
   description: 'Join Mevity’s global community for alternative and holistic wellness. Connect with like-minded people, get personalised advice, join groups and events, and book trusted practitioners online or in person.',
 };
 
