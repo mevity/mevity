@@ -17,6 +17,7 @@ import {
   SidebarMenuSub,
   SidebarMenuSubItem,
   SidebarMenuSubButton,
+  SidebarMenuBadge,
 } from '@/components/ui/sidebar';
 import {
   Home,
@@ -42,7 +43,7 @@ import { cn } from '@/lib/utils';
 const mainNavItems = [
   { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
   { href: '/feed', icon: Home, label: 'Feed' },
-  { href: '/messages', icon: MessageSquare, label: 'Messages' },
+  { href: '/messages', icon: MessageSquare, label: 'Messages', badge: '0' },
 ];
 
 const communityNavItems = [
@@ -144,6 +145,7 @@ export default function MainNav() {
                     >
                         <item.icon className="h-5 w-5" />
                         <span>{item.label}</span>
+                        {item.badge && <SidebarMenuBadge>{item.badge}</SidebarMenuBadge>}
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
