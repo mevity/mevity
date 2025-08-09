@@ -93,8 +93,8 @@ export default {
         },
       },
       animation: {
-        'accordion-down': 'accordion-down 0.3s ease-out',
-        'accordion-up': 'accordion-up 0.3s ease-out',
+        'accordion-down': 'accordion-down 0.5s ease-out',
+        'accordion-up': 'accordion-up 0.5s ease-out',
       },
     },
   },
