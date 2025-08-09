@@ -48,7 +48,7 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          className="relative h-auto w-full justify-start gap-2 p-2 text-left rounded-md"
+          className="relative h-auto w-full justify-start gap-2 p-2 text-left rounded-md hover:bg-sidebar-accent hover:text-sidebar-foreground"
         >
           <Avatar className="h-8 w-8">
             <AvatarImage src={user.photoURL || "https://placehold.co/100x100.png"} alt={user.displayName || "User"} />
