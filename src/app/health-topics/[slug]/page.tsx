@@ -1,14 +1,15 @@
 
+
 'use client';
 
-import { useParams, notFound, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useParams, notFound } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { practitioners, groups, events, courses, posts, allModalities, healthTopicsData } from '@/lib/mock-data';
-import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
+import { practitioners, groups, events, courses, posts, allModalities, type HealthTopic, type HealthTopicCategory, healthTopicsData } from '@/lib/mock-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Star, Users, ArrowRight } from 'lucide-react';
+import { Star, Users } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import PostCard from '@/components/post-card';
@@ -17,34 +18,66 @@ import EventCard from '@/components/event-card';
 import CourseCard from '@/components/course-card';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import type { Course } from '@/lib/mock-data';
-import { useState } from 'react';
+import { collection, getDocs, query } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const createSlug = (text: string) => text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 const toTitleCase = (str: string) => str.replace(/-/g, ' ').replace(/\b\w/g, char => char.toUpperCase());
+
+type EnrichedHealthTopicCategory = Omit<HealthTopicCategory, 'topics'> & {
+    id: string;
+    topics: (HealthTopic & { slug: string })[];
+};
 
 export default function HealthTopicPage() {
     const params = useParams();
     const slug = params.slug as string;
     const { isMember, toggleJoin } = useGroup();
     const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [topic, setTopic] = useState<HealthTopic | null>(null);
+    const [category, setCategory] = useState<EnrichedHealthTopicCategory | null>(null);
 
-    const topicName = toTitleCase(slug);
+    useEffect(() => {
+        const fetchTopicData = async () => {
+            setLoading(true);
+            try {
+                const topicsCollection = collection(db, 'health_topics');
+                const q = query(topicsCollection);
+                const querySnapshot = await getDocs(q);
+
+                let foundTopic: HealthTopic | null = null;
+                let foundCategory: EnrichedHealthTopicCategory | null = null;
+
+                for (const doc of querySnapshot.docs) {
+                    const catData = doc.data() as EnrichedHealthTopicCategory;
+                    catData.id = doc.id;
+                    const topic = catData.topics.find((t: any) => t.slug === slug);
+                    if (topic) {
+                        foundTopic = topic;
+                        foundCategory = catData;
+                        break;
+                    }
+                }
+                
+                setTopic(foundTopic);
+                setCategory(foundCategory);
+
+            } catch (error) {
+                console.error("Error fetching health topic:", error);
+                setTopic(null);
+                setCategory(null);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        if (slug) {
+            fetchTopicData();
+        }
+    }, [slug]);
     
-    // Find the current topic and its category
-    const currentCategory = healthTopicsData.find(c => 
-        c.topics.some(t => createSlug(t) === slug)
-    );
-    const topicExists = !!currentCategory;
-
-    if (!topicExists) {
-        notFound();
-    }
-    
-    // Dynamically find related topics from the same category
-    const relatedTopics = currentCategory.topics
-        .filter(t => createSlug(t) !== slug) // Exclude the current topic
-        .slice(0, 4); // Take up to 4 related topics
-
     // For demonstration, we'll use a subset of the mock data
     const featuredPractitioners = practitioners.slice(0, 4);
     const relevantGroups = groups.slice(0, 3);
@@ -56,13 +89,39 @@ export default function HealthTopicPage() {
         setSelectedCourse(course);
     };
 
+    if (loading) {
+        return (
+            <div className="container mx-auto p-5 md:p-8 lg:p-10 space-y-8">
+                <div className="text-center py-12 bg-muted/30 rounded-lg">
+                    <Skeleton className="h-10 w-3/4 mx-auto" />
+                    <Skeleton className="h-5 w-1/2 mx-auto mt-4" />
+                    <Skeleton className="h-12 w-32 mx-auto mt-6" />
+                </div>
+                <Skeleton className="h-12 w-full" />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <Skeleton className="h-96 w-full" />
+                    <Skeleton className="h-96 w-full" />
+                    <Skeleton className="h-96 w-full" />
+                    <Skeleton className="h-96 w-full" />
+                </div>
+            </div>
+        )
+    }
+
+    if (!topic) {
+        notFound();
+    }
+    
+    const topicName = topic.name;
+    const relatedTopics = category?.topics.filter(t => t.slug !== slug).slice(0, 4) || [];
+
     return (
         <div className="container mx-auto p-5 md:p-8 lg:p-10">
             {/* Hero Section */}
             <div className="text-center py-12 bg-muted/30 rounded-lg">
                 <h1 className="text-4xl font-bold font-headline">{topicName}</h1>
                 <p className="mt-2 text-lg text-muted-foreground max-w-2xl mx-auto">
-                    Find trusted support, practical tools, and community spaces to help you manage {topicName.toLowerCase()} in your daily life.
+                    {topic.description}
                 </p>
                 <Button className="mt-6">Follow Topic</Button>
             </div>
@@ -181,8 +240,8 @@ export default function HealthTopicPage() {
                 <h2 className="text-2xl font-bold font-headline mb-4">Related Topics</h2>
                 <div className="flex flex-wrap gap-2">
                     {relatedTopics.map(topic => (
-                        <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
-                            <Button variant="outline">{topic}</Button>
+                        <Link key={topic.name} href={`/health-topics/${topic.slug}`}>
+                            <Button variant="outline">{topic.name}</Button>
                         </Link>
                     ))}
                 </div>
@@ -215,3 +274,4 @@ export default function HealthTopicPage() {
         </div>
     );
 }
+

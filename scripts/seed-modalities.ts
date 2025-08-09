@@ -1,4 +1,5 @@
 
+
 // To run this script, use: npm run db:seed
 
 import { collection, doc, setDoc } from 'firebase/firestore';
@@ -170,14 +171,20 @@ async function seedDatabase() {
   // Seed Health Topics
   const healthTopicsCollection = collection(db, 'health_topics');
   let healthTopicCount = 0;
+  let topicCount = 0;
   try {
     for (const category of healthTopicsData) {
       const categoryId = createSlug(category.category);
       const categoryRef = doc(healthTopicsCollection, categoryId);
-      await setDoc(categoryRef, category);
+      await setDoc(categoryRef, {
+        category: category.category,
+        description: category.description,
+        topics: category.topics.map(t => ({...t, slug: createSlug(t.name) }))
+      });
       healthTopicCount++;
+      topicCount += category.topics.length;
     }
-    console.log(`[${healthTopicCount}/${healthTopicsData.length}] Successfully seeded ${healthTopicCount} health topic categories.`);
+    console.log(`[${healthTopicCount}/${healthTopicsData.length}] Successfully seeded ${healthTopicCount} health topic categories with ${topicCount} topics.`);
   } catch (error) {
     console.error('Error seeding health topics:', error);
   }

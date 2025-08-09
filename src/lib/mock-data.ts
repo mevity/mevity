@@ -1,4 +1,5 @@
 
+
 import type { Message, Conversation } from "@/contexts/MessageContext";
 
 export type UserRole = 'practitioner' | 'member';
@@ -128,10 +129,17 @@ export type Modality = {
   };
 };
 
+export type HealthTopic = {
+  name: string;
+  description: string;
+};
+
 export type HealthTopicCategory = {
   category: string;
-  topics: string[];
-}
+  description: string;
+  topics: HealthTopic[];
+};
+
 
 export const users: User[] = [
   {
@@ -458,57 +466,93 @@ export const reviews: Review[] = [
 export const healthTopicsData: HealthTopicCategory[] = [
   {
     category: 'Mental & Emotional Wellbeing',
+    description: 'Explore practical guidance, expert support, and community resources on mental and emotional wellbeing. Discover trusted information, events, and courses to help you build resilience and live with balance.',
     topics: [
-      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
-      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
-    ]
+      { name: 'Stress & Anxiety', description: 'Explore practical guidance, expert support, and community resources on stress and anxiety. Discover trusted information, events, and courses to help you find calm and reduce daily pressures.' },
+      { name: 'Depression Support', description: 'Explore practical guidance, expert support, and community resources on depression support. Discover trusted information, events, and courses to help you find hope and improve emotional health.' },
+      { name: 'Mindfulness & Meditation', description: 'Explore practical guidance, expert support, and community resources on mindfulness and meditation. Discover trusted information, events, and courses to help you improve focus and reduce stress.' },
+      { name: 'Emotional Resilience', description: 'Explore practical guidance, expert support, and community resources on emotional resilience. Discover trusted information, events, and courses to help you adapt and thrive in challenging times.' },
+      { name: 'ADHD & Focus', description: 'Explore practical guidance, expert support, and community resources on ADHD and focus. Discover trusted information, events, and courses to help you improve attention and daily productivity.' },
+      { name: 'Trauma & PTSD Support', description: 'Explore practical guidance, expert support, and community resources on trauma and PTSD support. Discover trusted information, events, and courses to help you heal and build emotional safety.' },
+      { name: 'Grief & Loss Support', description: 'Explore practical guidance, expert support, and community resources on grief and loss support. Discover trusted information, events, and courses to help you cope and find comfort.' },
+    ],
   },
   {
     category: 'Physical Health & Chronic Conditions',
+    description: 'Explore practical guidance, expert support, and community resources on physical health and chronic conditions. Discover trusted information, events, and courses to help you manage and improve wellbeing.',
     topics: [
-      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
-      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
-    ]
+      { name: 'Chronic Pain', description: 'Explore practical guidance, expert support, and community resources on chronic pain. Discover trusted information, events, and courses to help you manage discomfort and stay active.' },
+      { name: 'Autoimmune Conditions', description: 'Explore practical guidance, expert support, and community resources on autoimmune conditions. Discover trusted information, events, and courses to help you support immune balance.' },
+      { name: 'Arthritis & Joint Health', description: 'Explore practical guidance, expert support, and community resources on arthritis and joint health. Discover trusted information, events, and courses to help you improve mobility and reduce discomfort.' },
+      { name: 'Cardiovascular Health', description: 'Explore practical guidance, expert support, and community resources on cardiovascular health. Discover trusted information, events, and courses to help you support heart health.' },
+      { name: 'Diabetes Support', description: 'Explore practical guidance, expert support, and community resources on diabetes support. Discover trusted information, events, and courses to help you manage blood sugar and overall health.' },
+      { name: 'Respiratory Health (Asthma, COPD)', description: 'Explore practical guidance, expert support, and community resources on respiratory health. Discover trusted information, events, and courses to help you improve breathing and lung function.' },
+      { name: 'Cancer Support & Recovery', description: 'Explore practical guidance, expert support, and community resources on cancer support and recovery. Discover trusted information, events, and courses to help you manage treatment and recovery.' },
+    ],
   },
   {
     category: 'Nutrition & Digestive Health',
+    description: 'Explore practical guidance, expert support, and community resources on nutrition and digestive health. Discover trusted information, events, and courses to help you improve gut function and energy.',
     topics: [
-      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
-      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
-    ]
+      { name: 'Gut Health', description: 'Explore practical guidance, expert support, and community resources on gut health. Discover trusted information, events, and courses to help you improve digestion and overall wellbeing.' },
+      { name: 'Healthy Eating & Meal Planning', description: 'Explore practical guidance, expert support, and community resources on healthy eating and meal planning. Discover trusted information, events, and courses to help you enjoy balanced nutrition.' },
+      { name: 'Food Allergies & Intolerances', description: 'Explore practical guidance, expert support, and community resources on food allergies and intolerances. Discover trusted information, events, and courses to help you eat safely and confidently.' },
+      { name: 'Weight Management', description: 'Explore practical guidance, expert support, and community resources on weight management. Discover trusted information, events, and courses to help you reach and maintain a healthy weight.' },
+      { name: 'Detox & Cleansing', description: 'Explore practical guidance, expert support, and community resources on detox and cleansing. Discover trusted information, events, and courses to help you support natural detox processes.' },
+      { name: 'Nutrition for Energy', description: 'Explore practical guidance, expert support, and community resources on nutrition for energy. Discover trusted information, events, and courses to help you feel more energised and focused.' },
+    ],
   },
   {
     category: 'Hormonal & Reproductive Health',
+    description: 'Explore practical guidance, expert support, and community resources on hormonal and reproductive health. Discover trusted information, events, and courses to help you maintain balance.',
     topics: [
-      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
-      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
-    ]
+      { name: 'Hormone Balance', description: 'Explore practical guidance, expert support, and community resources on hormone balance. Discover trusted information, events, and courses to help you improve energy, mood, and wellbeing.' },
+      { name: 'Thyroid Health', description: 'Explore practical guidance, expert support, and community resources on thyroid health. Discover trusted information, events, and courses to help you support metabolism and energy.' },
+      { name: 'Menopause & Perimenopause', description: 'Explore practical guidance, expert support, and community resources on menopause and perimenopause. Discover trusted information, events, and courses to help you navigate hormonal changes.' },
+      { name: 'PCOS Support', description: 'Explore practical guidance, expert support, and community resources on PCOS support. Discover trusted information, events, and courses to help you manage symptoms and improve health.' },
+      { name: 'Fertility & Reproductive Health', description: 'Explore practical guidance, expert support, and community resources on fertility and reproductive health. Discover trusted information, events, and courses to help you on your journey.' },
+      { name: 'Pregnancy & Postnatal Care', description: 'Explore practical guidance, expert support, and community resources on pregnancy and postnatal care. Discover trusted information, events, and courses to help you support maternal and infant wellbeing.' },
+    ],
   },
   {
     category: 'Sleep & Recovery',
+    description: 'Explore practical guidance, expert support, and community resources on sleep and recovery. Discover trusted information, events, and courses to help you restore energy and improve rest.',
     topics: [
-      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
-    ]
+      { name: 'Sleep Support', description: 'Explore practical guidance, expert support, and community resources on sleep support. Discover trusted information, events, and courses to help you sleep better and wake refreshed.' },
+      { name: 'Insomnia Solutions', description: 'Explore practical guidance, expert support, and community resources on insomnia solutions. Discover trusted information, events, and courses to help you improve sleep quality and duration.' },
+      { name: 'Rest & Recovery Strategies', description: 'Explore practical guidance, expert support, and community resources on rest and recovery strategies. Discover trusted information, events, and courses to help you recharge effectively.' },
+    ],
   },
   {
     category: 'Immune & Preventive Health',
+    description: 'Explore practical guidance, expert support, and community resources on immune and preventive health. Discover trusted information, events, and courses to help you strengthen your body’s defences.',
     topics: [
-      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
-    ]
+      { name: 'Immune Health', description: 'Explore practical guidance, expert support, and community resources on immune health. Discover trusted information, events, and courses to help you stay strong year-round.' },
+      { name: 'Preventive Wellness', description: 'Explore practical guidance, expert support, and community resources on preventive wellness. Discover trusted information, events, and courses to help you reduce risk and maintain health.' },
+      { name: 'Inflammation Reduction', description: 'Explore practical guidance, expert support, and community resources on inflammation reduction. Discover trusted information, events, and courses to help you lower inflammation and improve wellbeing.' },
+    ],
   },
   {
     category: 'Fitness & Movement',
+    description: 'Explore practical guidance, expert support, and community resources on fitness and movement. Discover trusted information, events, and courses to help you stay active and healthy.',
     topics: [
-      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
-    ]
+      { name: 'Strength & Conditioning', description: 'Explore practical guidance, expert support, and community resources on strength and conditioning. Discover trusted information, events, and courses to help you build power and endurance.' },
+      { name: 'Mobility & Flexibility', description: 'Explore practical guidance, expert support, and community resources on mobility and flexibility. Discover trusted information, events, and courses to help you move with ease.' },
+      { name: 'Sports Performance', description: 'Explore practical guidance, expert support, and community resources on sports performance. Discover trusted information, events, and courses to help you train smarter and compete better.' },
+      { name: 'Injury Prevention & Recovery', description: 'Explore practical guidance, expert support, and community resources on injury prevention and recovery. Discover trusted information, events, and courses to help you stay healthy and heal effectively.' },
+    ],
   },
   {
     category: 'Lifestyle & Personal Growth',
+    description: 'Explore practical guidance, expert support, and community resources on lifestyle and personal growth. Discover trusted information, events, and courses to help you create positive change.',
     topics: [
-      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
-      'Digital Detox', 'Life Transitions & Change Management'
-    ]
-  }
+      { name: 'Workplace Wellness', description: 'Explore practical guidance, expert support, and community resources on workplace wellness. Discover trusted information, events, and courses to help you improve health and productivity at work.' },
+      { name: 'Healthy Relationships', description: 'Explore practical guidance, expert support, and community resources on healthy relationships. Discover trusted information, events, and courses to help you strengthen connection and communication.' },
+      { name: 'Self-Care Practices', description: 'Explore practical guidance, expert support, and community resources on self-care practices. Discover trusted information, events, and courses to help you restore balance and wellbeing.' },
+      { name: 'Digital Detox', description: 'Explore practical guidance, expert support, and community resources on digital detox. Discover trusted information, events, and courses to help you reduce screen time and reconnect with life.' },
+      { name: 'Life Transitions & Change Management', description: 'Explore practical guidance, expert support, and community resources on life transitions and change management. Discover trusted information, events, and courses to help you adapt with confidence.' },
+    ],
+  },
 ];
 
 const createSlug = (text: string) => {
@@ -682,3 +726,4 @@ export const messages: Record<string, Message[]> = {
     
 
     
+
