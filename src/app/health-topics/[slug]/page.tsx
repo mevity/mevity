@@ -22,7 +22,10 @@ import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const createSlug = (text: string) => text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+const createSlug = (text: string) => {
+  if (!text) return '';
+  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+}
 
 type EnrichedHealthTopicCategory = HealthTopicCategory & {
     id: string;
