@@ -12,6 +12,8 @@ import { FriendProvider } from '@/contexts/FriendContext';
 import { BookmarkProvider } from '@/contexts/BookmarkContext';
 import { MessageProvider } from '@/contexts/MessageContext';
 import { ActivityProvider } from '@/contexts/ActivityContext';
+import { ActivityPanelProvider } from '@/contexts/ActivityPanelContext';
+import ActivityPanel from '@/components/layout/activity-panel';
 
 export const metadata: Metadata = {
   title: 'Mevity - Global Community for Alternative & Holistic Wellness',
@@ -47,13 +49,16 @@ export default function RootLayout({
                   <BookmarkProvider>
                     <MessageProvider>
                       <ActivityProvider>
-                        <SidebarProvider>
+                        <ActivityPanelProvider>
+                          <SidebarProvider>
                             <Toaster />
                             <Sidebar>
-                                <MainNav />
+                              <MainNav />
                             </Sidebar>
+                            <ActivityPanel />
                             <SidebarInset>{children}</SidebarInset>
-                        </SidebarProvider>
+                          </SidebarProvider>
+                        </ActivityPanelProvider>
                       </ActivityProvider>
                     </MessageProvider>
                   </BookmarkProvider>
