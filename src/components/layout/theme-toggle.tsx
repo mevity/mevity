@@ -9,8 +9,11 @@ import { Switch } from "@/components/ui/switch"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
+  const [isDark, setIsDark] = React.useState(theme === "dark")
 
-  const isDark = theme === "dark";
+  React.useEffect(() => {
+    setIsDark(theme === "dark")
+  }, [theme])
 
   const toggleTheme = (checked: boolean) => {
     setTheme(checked ? "dark" : "light")
