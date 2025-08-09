@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -161,7 +159,7 @@ export default function LandingPage() {
                     <div className="container mx-auto p-5 md:p-8 lg:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="text-center md:text-left text-white">
                             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-                                Mevity — The Global Community for Alternative & Holistic Wellness
+                                The Global Community for Alternative & Holistic Wellness
                             </h1>
                             <p className="mt-4 text-md md:text-lg">
                                 Discover trusted practitioners and wellness communities. Personalised feed, groups, events, and courses — all in one welcoming space.
@@ -266,4 +264,3 @@ export default function LandingPage() {
             <LandingFooter />
         </div>
     );
-}
