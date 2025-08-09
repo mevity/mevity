@@ -147,7 +147,7 @@ export default function LandingPage() {
              <div className="relative">
                 <div className="absolute inset-0">
                     <Image
-                        src="https://placehold.co/1920x1080.png"
+                        src="https://storage.googleapis.com/mevity-connect.appspot.com/Platform/Mevity.jpg"
                         alt="Woman smiling"
                         fill
                         className="object-cover"
