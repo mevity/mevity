@@ -77,14 +77,20 @@ export default function ModalityList({ modalities }: ModalityListProps) {
     const countryCode = params.country_code as string || 'us';
 
     const sections = useMemo(() => {
-        return healthTopicsData.map(section => ({
-            heading: section.category,
-            items: section.topics.map(topic => ({
-                name: topic,
-                slug: createSlug(topic)
-            }))
+        const grouped = modalities.reduce((acc, modality) => {
+            const { category } = modality;
+            if (!acc[category]) {
+                acc[category] = [];
+            }
+            acc[category].push(modality);
+            return acc;
+        }, {} as Record<string, Modality[]>);
+
+        return Object.entries(grouped).map(([category, items]) => ({
+            heading: category,
+            items: items.map(item => ({ name: item.name, slug: item.id }))
         }));
-    }, []);
+    }, [modalities]);
 
     const balanceModalities = useCallback(async (sections, {
         maxShortfallLines = 3,

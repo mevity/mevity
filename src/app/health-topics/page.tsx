@@ -1,17 +1,217 @@
 
 'use client';
 
-import ModalityList from '@/components/find/modality-list';
-import { allModalities } from '@/lib/mock-data';
+import { useEffect, useMemo, useCallback } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { useParams } from 'next/navigation';
+import type { Modality } from '@/lib/mock-data';
+import Link from 'next/link';
+
+const healthTopicsData = [
+  {
+    category: 'Mental & Emotional Wellbeing',
+    topics: [
+      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
+      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
+    ]
+  },
+  {
+    category: 'Physical Health & Chronic Conditions',
+    topics: [
+      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
+      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
+    ]
+  },
+  {
+    category: 'Nutrition & Digestive Health',
+    topics: [
+      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
+      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
+    ]
+  },
+  {
+    category: 'Hormonal & Reproductive Health',
+    topics: [
+      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
+      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
+    ]
+  },
+  {
+    category: 'Sleep & Recovery',
+    topics: [
+      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
+    ]
+  },
+  {
+    category: 'Immune & Preventive Health',
+    topics: [
+      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
+    ]
+  },
+  {
+    category: 'Fitness & Movement',
+    topics: [
+      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
+    ]
+  },
+  {
+    category: 'Lifestyle & Personal Growth',
+    topics: [
+      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
+      'Digital Detox', 'Life Transitions & Change Management'
+    ]
+  }
+];
+
+const createSlug = (text: string) => {
+  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+}
 
 export default function HealthTopicsPage() {
-  const modalities = allModalities;
+    const params = useParams();
+    const countryCode = params.country_code as string || 'us';
 
-  return (
+    const sections = useMemo(() => {
+        return healthTopicsData.map(section => ({
+            heading: section.category,
+            items: section.topics.map(topic => ({
+                name: topic,
+                slug: createSlug(topic)
+            }))
+        }));
+    }, []);
+
+    const balanceColumns = useCallback(async (
+        sections: any[], 
+        {
+            gridId = 'healthTopicsGrid',
+            measureId = 'measureBin'
+        } = {}
+    ) => {
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+
+        let bin = document.getElementById(measureId);
+        if (!bin) {
+            bin = document.createElement('div');
+            bin.id = measureId;
+            bin.className = "absolute -left-[9999px] top-0 invisible pointer-events-none";
+            bin.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(bin);
+        }
+
+        const getColumnCount = () => {
+            if (typeof window === 'undefined') return 3;
+            if (window.innerWidth <= 640) return 1;
+            if (window.innerWidth <= 1024) return 2;
+            return 3;
+        };
+        const cols = getColumnCount();
+
+        const sectionHTML = (s: { heading: string, items: {name: string, slug: string}[]}) => `
+            <div class="section mb-6 break-inside-avoid">
+                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
+                <ul class="space-y-0">
+                    ${(s.items || []).map(i => `
+                        <li class="border-b border-border">
+                             <a href="/${countryCode}/find/${i.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                ${i.name}
+                            </a>
+                        </li>`).join('')}
+                </ul>
+            </div>`;
+        
+        if (cols === 1) {
+            grid.className = 'grid grid-cols-1 gap-x-8 items-start';
+            grid.innerHTML = `<div class="health-topic-col">${sections.map(sectionHTML).join('')}</div>`;
+            return;
+        }
+        
+        const gridRect = grid.getBoundingClientRect();
+        const styles = getComputedStyle(grid);
+        const gap = parseFloat(styles.columnGap || styles.gap || '32') || 32;
+        const colWidth = (gridRect.width - gap * (cols - 1)) / cols;
+
+        grid.className = `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start`;
+        
+        bin.style.width = `${colWidth}px`;
+        if (styles.font) bin.style.font = styles.font;
+        bin.style.lineHeight = styles.lineHeight;
+
+        if (document.fonts && document.fonts.status !== 'loaded') {
+            try { await document.fonts.ready; } catch {}
+        }
+        
+        bin.innerHTML = sections.map(sectionHTML).join('');
+        const nodes = Array.from(bin.children) as HTMLElement[];
+        const blocks = nodes.map((el, i) => ({
+            idx: i,
+            height: el.getBoundingClientRect().height,
+            html: el.outerHTML
+        }));
+        bin.innerHTML = '';
+
+        if (!blocks.length) return;
+
+        const columns = Array.from({ length: cols }, () => ({ blocks: [] as any[], height: 0 }));
+
+        for (const block of blocks) {
+            const lightestColumn = columns.reduce((prev, curr) => (curr.height < prev.height ? curr : prev));
+            lightestColumn.blocks.push(block);
+            lightestColumn.height += block.height;
+        }
+
+        grid.innerHTML = columns
+            .map(col => `<div class="health-topic-col">${col.blocks.map(b => b.html).join('')}</div>`)
+            .join('');
+
+    }, [countryCode]);
+
+    useEffect(() => {
+        const debounce = (func: Function, delay: number) => {
+            let timeout: NodeJS.Timeout;
+            return (...args: any[]) => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => func(...args), delay);
+            };
+        };
+
+        const handleResize = debounce(() => balanceColumns(sections), 150);
+
+        balanceColumns(sections);
+        window.addEventListener('resize', handleResize);
+        if (document.fonts) {
+            document.fonts.ready.then(() => balanceColumns(sections));
+        }
+
+        return () => {
+            window.removeEventListener('resize', handleResize);
+            const bin = document.getElementById('measureBin');
+            if (bin && bin.parentElement === document.body) {
+                document.body.removeChild(bin);
+            }
+        };
+    }, [sections, balanceColumns]);
+
+    return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
-      <div className="pb-6 md:pb-8">
-        <ModalityList modalities={modalities} />
-      </div>
+        <Card>
+            <CardHeader className="bg-muted/30 p-8">
+                <div className="flex items-center justify-between">
+                    <div>
+                        <CardTitle className="text-3xl font-bold font-headline">Explore Health Topics</CardTitle>
+                        <CardDescription className="max-w-2xl mt-2 text-base">
+                            Browse through our comprehensive list of health and wellness topics to find practitioners who specialize in the areas that matter most to you.
+                        </CardDescription>
+                    </div>
+                </div>
+            </CardHeader>
+            <CardContent className="p-8">
+                <div id="healthTopicsGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
+                    {/* Content is injected by JS */}
+                </div>
+            </CardContent>
+        </Card>
     </div>
-  );
+    );
 }
