@@ -30,6 +30,8 @@ import {
   MessageSquare,
   BookUser,
   Library,
+  Calendar,
+  BookOpen,
 } from 'lucide-react';
 import { UserNav } from './user-nav';
 import { ThemeToggle } from './theme-toggle';
@@ -46,6 +48,8 @@ const mainNavItems = [
 const communityNavItems = [
   { href: '/groups', icon: Users, label: 'Groups' },
   { href: '/us/find', icon: Heart, label: 'Practitioners' },
+  { href: '/events', icon: Calendar, label: 'Events' },
+  { href: '/courses', icon: BookOpen, label: 'Courses' },
 ];
 
 const libraryNavItems = [
