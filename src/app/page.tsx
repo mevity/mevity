@@ -144,7 +144,7 @@ export default function LandingPage() {
         handleSearch(suggestion);
     }
     
-    const popularHealthTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Loss", "Gut Health", "Hormone Balance"];
+    const popularHealthTopics = ["Stress & Anxiety", "Chronic Pain", "Sleep Support", "Weight Management", "Gut Health", "Hormone Balance"];
 
     return (
         <div className="bg-background">
