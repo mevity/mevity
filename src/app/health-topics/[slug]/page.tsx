@@ -124,14 +124,14 @@ export default function HealthTopicPage() {
 
     if (loading) {
         return (
-            <PageContainer className="space-y-8">
-                <div className="text-center py-12 bg-muted/30 rounded-lg">
-                    <Skeleton className="h-10 w-3/4 mx-auto" />
-                    <Skeleton className="h-5 w-1/2 mx-auto mt-4" />
-                    <Skeleton className="h-12 w-32 mx-auto mt-6" />
+            <PageContainer>
+                <div className="flex justify-between items-center mb-8">
+                    <Skeleton className="h-10 w-3/4" />
+                    <Skeleton className="h-5 w-1/4" />
                 </div>
-                <Skeleton className="h-12 w-full" />
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Skeleton className="h-64 w-full" />
+                <Skeleton className="h-12 w-full mt-8" />
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
                     <Skeleton className="h-96 w-full" />
                     <Skeleton className="h-96 w-full" />
                     <Skeleton className="h-96 w-full" />
@@ -222,9 +222,9 @@ export default function HealthTopicPage() {
                 </Breadcrumb>
             </div>
             {/* Hero Section */}
-            <div className="text-center py-12 bg-muted/30 rounded-lg">
+            <div className="text-center p-8 bg-muted/30 rounded-lg">
                 <p className="text-primary font-semibold">{category.category}</p>
-                <h1 className="text-4xl font-bold font-headline mt-2">{topicName}: Guidance, Support & Resources</h1>
+                <h2 className="text-4xl font-bold font-headline mt-2">{topicName}: Guidance, Support & Resources</h2>
                 <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                     {topic.description}
                 </p>
@@ -352,7 +352,7 @@ export default function HealthTopicPage() {
             </div>
 
             {/* CTA Footer */}
-            <div className="mt-16 py-12 bg-muted/30 rounded-lg text-center">
+            <div className="mt-16 p-8 bg-muted/30 rounded-lg text-center">
                 <h2 className="text-2xl font-bold font-headline">Ready to take the next step?</h2>
                 <p className="mt-2 text-muted-foreground">Find more support by connecting with a wellness practitioner today.</p>
                 <div className="mt-6 flex justify-center gap-4">
