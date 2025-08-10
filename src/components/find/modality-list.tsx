@@ -2,74 +2,15 @@
 
 'use client';
 
-import { useEffect, useMemo, useCallback } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { useParams } from 'next/navigation';
 import type { Modality } from '@/lib/mock-data';
 import Link from 'next/link';
+import MasonryGrid from '../ui/masonry-grid';
 
 interface ModalityListProps {
     modalities: Modality[];
-}
-
-const healthTopicsData = [
-  {
-    category: 'Mental & Emotional Wellbeing',
-    topics: [
-      'Stress & Anxiety', 'Depression Support', 'Mindfulness & Meditation', 
-      'Emotional Resilience', 'ADHD & Focus', 'Trauma & PTSD Support', 'Grief & Loss Support'
-    ]
-  },
-  {
-    category: 'Physical Health & Chronic Conditions',
-    topics: [
-      'Chronic Pain', 'Autoimmune Conditions', 'Arthritis & Joint Health', 
-      'Cardiovascular Health', 'Diabetes Support', 'Respiratory Health (Asthma, COPD)', 'Cancer Support & Recovery'
-    ]
-  },
-  {
-    category: 'Nutrition & Digestive Health',
-    topics: [
-      'Gut Health', 'Healthy Eating & Meal Planning', 'Food Allergies & Intolerances', 
-      'Weight Management', 'Detox & Cleansing', 'Nutrition for Energy'
-    ]
-  },
-  {
-    category: 'Hormonal & Reproductive Health',
-    topics: [
-      'Hormone Balance', 'Thyroid Health', 'Menopause & Perimenopause', 
-      'PCOS Support', 'Fertility & Reproductive Health', 'Pregnancy & Postnatal Care'
-    ]
-  },
-  {
-    category: 'Sleep & Recovery',
-    topics: [
-      'Sleep Support', 'Insomnia Solutions', 'Rest & Recovery Strategies'
-    ]
-  },
-  {
-    category: 'Immune & Preventive Health',
-    topics: [
-      'Immune Health', 'Preventive Wellness', 'Inflammation Reduction'
-    ]
-  },
-  {
-    category: 'Fitness & Movement',
-    topics: [
-      'Strength & Conditioning', 'Mobility & Flexibility', 'Sports Performance', 'Injury Prevention & Recovery'
-    ]
-  },
-  {
-    category: 'Lifestyle & Personal Growth',
-    topics: [
-      'Workplace Wellness', 'Healthy Relationships', 'Self-Care Practices', 
-      'Digital Detox', 'Life Transitions & Change Management'
-    ]
-  }
-];
-
-const createSlug = (text: string) => {
-  return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
 export default function ModalityList({ modalities }: ModalityListProps) {
@@ -92,151 +33,14 @@ export default function ModalityList({ modalities }: ModalityListProps) {
         }));
     }, [modalities]);
 
-    const balanceModalities = useCallback(async (sections, {
-        maxShortfallLines = 3,
-        lineHeightPx = 24,
-        gridId = 'modalitiesGrid',
-        measureId = 'measureBin'
-    } = {}) => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-
-        let bin = document.getElementById(measureId);
-        if (!bin) {
-            bin = document.createElement('div');
-            bin.id = measureId;
-            bin.className = "absolute -left-[9999px] top-0 invisible pointer-events-none";
-            bin.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(bin);
-        }
-
-        const getColumnCount = () => {
-            if (typeof window === 'undefined') return 3;
-            if (window.innerWidth <= 640) return 1;
-            if (window.innerWidth <= 1024) return 2;
-            return 3;
-        };
-        const cols = getColumnCount();
-
-        const sectionHTML = (s: { heading: string, items: {name: string, slug: string}[]}) => `
-            <div class="section mb-6 break-inside-avoid">
-                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.heading}</h3>
-                <ul class="space-y-0">
-                    ${(s.items || []).map(i => `
-                        <li class="border-b border-border">
-                             <a href="/${countryCode}/find/${i.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                                ${i.name}
-                            </a>
-                        </li>`).join('')}
-                </ul>
-            </div>`;
-        
-        if (cols === 1) {
-            grid.className = 'grid grid-cols-1 gap-x-8 items-start';
-            grid.innerHTML = `<div class="modality-col">${sections.map(sectionHTML).join('')}</div>`;
-            return;
-        }
-
-        const gridRect = grid.getBoundingClientRect();
-        const styles = getComputedStyle(grid);
-        const gap = parseFloat(styles.columnGap || styles.gap || '32') || 32;
-        const colWidth = (gridRect.width - gap * (cols - 1)) / cols;
-        
-        grid.className = `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start`;
-
-        bin.style.width = `${colWidth}px`;
-        if (styles.font) bin.style.font = styles.font;
-        bin.style.lineHeight = styles.lineHeight;
-
-        if (document.fonts && document.fonts.status !== 'loaded') {
-            try { await document.fonts.ready; } catch {}
-        }
-
-        bin.innerHTML = sections.map(sectionHTML).join('');
-        const nodes = Array.from(bin.children) as HTMLElement[];
-        const blocks = nodes.map((el, i) => ({
-            idx: i,
-            height: el.getBoundingClientRect().height,
-            html: el.outerHTML
-        }));
-        bin.innerHTML = '';
-
-        if (!blocks.length) return;
-
-        const total = blocks.reduce((a, b) => a + b.height, 0);
-        
-        const columns = Array.from({ length: cols }, () => ({ blocks: [] as any[], height: 0 }));
-
-        blocks.sort((a, b) => b.height - a.height);
-        
-        for (const block of blocks) {
-            const lightestColumn = columns.reduce((prev, curr) => (curr.height < prev.height ? curr : prev));
-            lightestColumn.blocks.push(block);
-            lightestColumn.height += block.height;
-        }
-
-        if (cols === 3) {
-            const c = columns.map(col => col.blocks);
-            let [c1, c2, c3] = c;
-
-            const sum = (arr: any[]) => arr.reduce((a,b)=>a+b.height,0);
-            const maxShortfallPx = maxShortfallLines * lineHeightPx;
-            
-            let safety = 50;
-            while (safety-- > 0) {
-                let h1 = sum(c1); let h2 = sum(c2); let h3 = sum(c3);
-                const heights = [{arr:c1, h:h1}, {arr:c2, h:h2}, {arr:c3, h:h3}].sort((a,b) => a.h - b.h);
-                const shortest = heights[0];
-                const tallest = heights[2];
-
-                const shortfall = tallest.h - shortest.h;
-                if (shortfall <= maxShortfallPx) break;
-
-                if (!tallest.arr.length) break;
-                const smallestInTallest = [...tallest.arr].sort((a,b)=>a.height - b.height)[0];
-
-                if (!smallestInTallest || shortest.h + smallestInTallest.height >= tallest.h) break;
-
-                tallest.arr.splice(tallest.arr.indexOf(smallestInTallest), 1);
-                shortest.arr.unshift(smallestInTallest);
-            }
-             grid.innerHTML = [c1, c2, c3]
-                .map(col => `<div class="modality-col">${col.map(b=>b.html).join('')}</div>`)
-                .join('');
-        } else {
-             grid.innerHTML = columns
-                .map(col => `<div class="modality-col">${col.blocks.map(b=>b.html).join('')}</div>`)
-                .join('');
-        }
-
-    }, [countryCode]);
-
-    useEffect(() => {
-        const debounce = (func: Function, delay: number) => {
-            let timeout: NodeJS.Timeout;
-            return (...args: any[]) => {
-                clearTimeout(timeout);
-                timeout = setTimeout(() => func(...args), delay);
-            };
-        };
-
-        const handleResize = debounce(() => balanceModalities(sections), 150);
-
-        balanceModalities(sections);
-        window.addEventListener('resize', handleResize);
-        if (document.fonts) {
-            document.fonts.ready.then(() => balanceModalities(sections));
-        }
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            const bin = document.getElementById('measureBin');
-            if (bin && bin.parentElement === document.body) {
-                document.body.removeChild(bin);
-            }
-        };
-    }, [sections, balanceModalities]);
-
+    const renderModalityLink = (item: { name: string; slug: string }) => {
+        const href = `/${countryCode}/find/${item.slug}`;
+        return `
+            <a href="${href}" data-next-link="true" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                ${item.name}
+            </a>
+        `;
+    };
 
     return (
         <Card className="relative">
@@ -258,9 +62,11 @@ export default function ModalityList({ modalities }: ModalityListProps) {
                 </div>
             </CardHeader>
             <CardContent className="p-8">
-                <div id="modalitiesGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
-                    {/* Content is injected by JS */}
-                </div>
+                <MasonryGrid
+                    sections={sections}
+                    renderItem={renderModalityLink}
+                    gridId="modalitiesGrid"
+                />
             </CardContent>
         </Card>
     );
