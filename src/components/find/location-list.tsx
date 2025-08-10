@@ -3,7 +3,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '../ui/card';
 import type { Country } from '@/lib/mock-data';
 import { Skeleton } from '../ui/skeleton';
 import React from 'react';
@@ -30,6 +30,7 @@ export default function LocationList({ country, modality }: LocationListProps) {
         <Card>
             <CardHeader>
                 <Skeleton className="h-8 w-1/4" />
+                <Skeleton className="h-5 w-3/4 mt-2" />
             </CardHeader>
             <CardContent className="p-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-4">
@@ -48,6 +49,7 @@ export default function LocationList({ country, modality }: LocationListProps) {
         <Card>
             <CardHeader>
                 <CardTitle>Browse by State/Region</CardTitle>
+                <CardDescription>Browse practitioners by state/region to find the perfect match near you.</CardDescription>
             </CardHeader>
             <CardContent>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-0">
