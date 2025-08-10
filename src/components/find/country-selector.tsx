@@ -15,7 +15,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ChevronDown } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import CountryFlag from '../icons/country-flag';
+import Image from 'next/image';
 
 export default function CountrySelector() {
   const params = useParams();
@@ -60,7 +60,7 @@ export default function CountrySelector() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex items-center gap-2">
-          <CountryFlag countryCode={currentCountry.code} className="h-4 w-auto rounded-[3px]" />
+          <Image src={currentCountry.flagUrl} alt={`${currentCountry.name} flag`} width={22} height={16} className="rounded-sm" />
           <span>{currentCountry.name}</span>
           <ChevronDown className="h-4 w-4" />
         </Button>
@@ -70,10 +70,9 @@ export default function CountrySelector() {
           <DropdownMenuItem
             key={country.code}
             onClick={() => handleCountryChange(country.code)}
-            className="focus:bg-transparent focus:text-accent-foreground data-[highlighted]:bg-accent/50"
           >
             <div className="flex items-center gap-2">
-                <CountryFlag countryCode={country.code} className="h-4 w-auto rounded-[3px]" />
+                <Image src={country.flagUrl} alt={`${country.name} flag`} width={22} height={16} className="rounded-sm" />
                 <span>{country.name}</span>
             </div>
           </DropdownMenuItem>
