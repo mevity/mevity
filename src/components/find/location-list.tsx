@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -44,14 +45,6 @@ export default function LocationList({ country, modality }: LocationListProps) {
 
   return (
     <>
-        <div className="mb-6">
-            <h1 className="text-3xl font-bold font-headline mt-2">
-                Find {modality.name} in {country.name}
-            </h1>
-            <p className="text-lg text-muted-foreground mt-1">
-                Browse practitioners by state/region to find the perfect match near you.
-            </p>
-        </div>
         <Card>
             <CardHeader>
                 <CardTitle>Browse by State/Region</CardTitle>

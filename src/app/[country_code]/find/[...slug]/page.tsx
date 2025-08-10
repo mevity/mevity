@@ -49,7 +49,7 @@ const findStateByCode = (country: Country, stateCode: string): State | undefined
 }
 
 // Component for displaying a list of practitioners
-function PractitionerResults({ title, loading }: { title: string, loading: boolean }) {
+function PractitionerResults({ title, breadcrumbs, loading }: { title: string, breadcrumbs: React.ReactNode, loading: boolean }) {
   // This is a placeholder. In a real app, you would filter practitioners
   // based on the location and modality from the URL.
   const filteredPractitioners = practitioners;
@@ -88,16 +88,19 @@ function PractitionerResults({ title, loading }: { title: string, loading: boole
           {generateItemListStructuredData(filteredPractitioners)}
         </script>
       </Head>
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold font-headline mt-2">
-            {title}
-        </h1>
-        <p className="text-lg text-muted-foreground mt-1">
-            Find the best practitioners for your needs.
-        </p>
+       <div className="flex justify-between items-center">
+        <div>
+            <h1 className="text-3xl font-bold font-headline">
+                {title}
+            </h1>
+            <p className="text-lg text-muted-foreground mt-1">
+                Find the best practitioners for your needs.
+            </p>
+        </div>
+        {breadcrumbs}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {loading ? (
             Array.from({ length: 6 }).map((_, i) => <PractitionerCardSkeleton key={i} />)
         ) : (
@@ -295,13 +298,18 @@ export default function CatchAllFindPage() {
   if (slug.length === 1) {
     return (
         <PageContainer>
-             <div className="flex justify-between items-center mb-8">
-                <Link href={`/${countryCode}/find`}>
-                    <p className="text-sm text-muted-foreground hover:text-foreground">&larr; Back to all modalities</p>
-                </Link>
+             <div className="flex justify-between items-center">
+                <div>
+                  <h1 className="text-3xl font-bold font-headline">
+                      Find {modalityName} in {country.name}
+                  </h1>
+                  <p className="text-lg text-muted-foreground mt-1">
+                      Browse practitioners by state/region to find the perfect match near you.
+                  </p>
+                </div>
                 <RenderBreadcrumbs />
             </div>
-            <div className="pb-8">
+            <div className="pt-8">
                 <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
         </PageContainer>
@@ -309,29 +317,6 @@ export default function CatchAllFindPage() {
   }
   
   const state = slug.length === 2 ? findStateBySlug(country, locationSlug1) : findStateByCode(country, locationSlug1);
-  
-  const getBackLink = () => {
-    if (slug.length === 2) { // state page
-        return {
-            text: `← Back to all modalities`,
-            url: `/${countryCode}/find`
-        }
-    }
-     if (slug.length === 3 && state) { // city page
-         return {
-            text: `← Back to ${modalityName} in ${state.name}`,
-            url: `/${countryCode}/find/${modalitySlug}/${createSlug(state.name)}`
-        }
-    }
-    // practitioner results page
-    return {
-        text: `← Back to ${modalityName}`,
-        url: `/${countryCode}/find/${modalitySlug}`
-    }
-  }
-
-  const { text: backLinkText, url: backLinkUrl } = getBackLink();
-  
 
   // Scenario 2: /us/find/yoga/california (Modality and State SLUG)
   // Shows list of cities for that state/modality
@@ -339,13 +324,18 @@ export default function CatchAllFindPage() {
     if (state) {
       return (
         <PageContainer>
-            <div className="flex justify-between items-center mb-8">
-                 <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
-                    {backLinkText}
-                </Link>
+            <div className="flex justify-between items-center">
+                 <div>
+                    <h1 className="text-3xl font-bold font-headline">
+                        {modalityName} in {state.name}
+                    </h1>
+                    <p className="text-lg text-muted-foreground mt-1">
+                        Find practitioners by browsing cities below.
+                    </p>
+                </div>
                 <RenderBreadcrumbs />
             </div>
-             <div className="pb-8">
+             <div className="pt-8">
                 <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
         </PageContainer>
@@ -367,15 +357,7 @@ export default function CatchAllFindPage() {
 
     return (
         <PageContainer>
-             <div className="flex justify-between items-center mb-8">
-                <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
-                    {backLinkText}
-                </Link>
-                <RenderBreadcrumbs />
-            </div>
-            <div className="pb-8">
-                <PractitionerResults title={title} loading={loading} />
-            </div>
+            <PractitionerResults title={title} loading={loading} breadcrumbs={<RenderBreadcrumbs />} />
         </PageContainer>
     );
   }

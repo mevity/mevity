@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -21,15 +22,6 @@ export default function CityList({ countryCode, state, modality }: CityListProps
 
     return (
         <div>
-            <div className="mb-6">
-                <h1 className="text-3xl font-bold font-headline mt-2">
-                    {modality.name} in {state.name}
-                </h1>
-                <p className="text-lg text-muted-foreground mt-1">
-                    Find practitioners by browsing cities below.
-                </p>
-            </div>
-
             <Card>
                 <CardHeader>
                     <CardTitle>Browse by City</CardTitle>
