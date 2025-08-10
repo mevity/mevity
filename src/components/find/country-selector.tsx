@@ -64,8 +64,8 @@ export default function CountrySelector() {
             src={currentCountry.flagUrl}
             alt={`${currentCountry.name} flag`}
             title={`${currentCountry.name} flag`}
-            width={25}
-            height={18}
+            width={22}
+            height={16}
             className="rounded-[3px]"
           />
           <span>{currentCountry.name}</span>
@@ -84,8 +84,8 @@ export default function CountrySelector() {
                 src={country.flagUrl}
                 alt={`${country.name} flag`}
                 title={`${country.name} flag`}
-                width={25}
-                height={18}
+                width={22}
+                height={16}
                 className="rounded-[3px]"
                 />
                 <span>{country.name}</span>
