@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -62,7 +61,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const isTruncated = !isExpanded && !compact;
 
   return (
-    <Card className={cn(compact && "flex flex-col h-full")}>
+    <Card className={cn("flex flex-col h-full", compact && "flex flex-col h-full")}>
       <CardHeader>
         <div className="flex items-center gap-3">
           <AuthorLink>
@@ -81,7 +80,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent className={cn(compact && 'flex-grow flex flex-col', 'pb-4')}>
+      <CardContent className={cn('pb-4 flex-grow', compact && 'flex-grow flex flex-col')}>
         <div 
           className={cn("whitespace-pre-wrap relative", isTruncated && "cursor-pointer")}
           onClick={() => isTruncated && setIsExpanded(true)}
