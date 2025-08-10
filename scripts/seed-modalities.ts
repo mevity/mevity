@@ -143,8 +143,9 @@ async function seedDatabase() {
   let modalityCount = 0;
   try {
     for (const modality of allModalities) {
-      const modalityRef = doc(modalitiesCollection, modality.id);
-      await setDoc(modalityRef, modality);
+      const { id, ...modalityData } = modality;
+      const modalityRef = doc(modalitiesCollection, id);
+      await setDoc(modalityRef, modalityData);
       modalityCount++;
     }
     console.log(`[${modalityCount}/${allModalities.length}] Successfully seeded ${modalityCount} modalities.`);
