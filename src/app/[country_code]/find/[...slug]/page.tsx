@@ -89,14 +89,9 @@ function PractitionerResults({ title, breadcrumbs, loading }: { title: string, b
         </script>
       </Head>
        <div className="flex justify-between items-center">
-        <div>
-            <h1 className="text-3xl font-bold font-headline">
-                {title}
-            </h1>
-            <p className="text-lg text-muted-foreground mt-1">
-                Find the best practitioners for your needs.
-            </p>
-        </div>
+        <h1 className="text-3xl font-bold font-headline">
+            {title}
+        </h1>
         {breadcrumbs}
       </div>
 
@@ -299,14 +294,9 @@ export default function CatchAllFindPage() {
     return (
         <PageContainer>
              <div className="flex justify-between items-center">
-                <div>
-                  <h1 className="text-3xl font-bold font-headline">
-                      Find {modalityName} in {country.name}
-                  </h1>
-                  <p className="text-lg text-muted-foreground mt-1">
-                      Browse practitioners by state/region to find the perfect match near you.
-                  </p>
-                </div>
+                <h1 className="text-3xl font-bold font-headline">
+                    Find {modalityName} in {country.name}
+                </h1>
                 <RenderBreadcrumbs />
             </div>
             <div className="pt-8">
@@ -325,14 +315,9 @@ export default function CatchAllFindPage() {
       return (
         <PageContainer>
             <div className="flex justify-between items-center">
-                 <div>
-                    <h1 className="text-3xl font-bold font-headline">
-                        {modalityName} in {state.name}
-                    </h1>
-                    <p className="text-lg text-muted-foreground mt-1">
-                        Find practitioners by browsing cities below.
-                    </p>
-                </div>
+                <h1 className="text-3xl font-bold font-headline">
+                    {modalityName} in {state.name}
+                </h1>
                 <RenderBreadcrumbs />
             </div>
              <div className="pt-8">
