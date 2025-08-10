@@ -167,12 +167,6 @@ export default function HealthTopicPage() {
             {
             "@type": "ListItem",
             "position": 3,
-            "name": category.category,
-            "item": `https://mevity.com/health-topics#${category.id}`
-            },
-            {
-            "@type": "ListItem",
-            "position": 4,
             "name": topic.name
             }
         ]
@@ -209,10 +203,6 @@ export default function HealthTopicPage() {
                         <BreadcrumbSeparator />
                         <BreadcrumbItem>
                             <BreadcrumbLink href="/health-topics">Health Topics</BreadcrumbLink>
-                        </BreadcrumbItem>
-                         <BreadcrumbSeparator />
-                        <BreadcrumbItem>
-                            <BreadcrumbLink href={`/health-topics#${category.id}`}>{category.category}</BreadcrumbLink>
                         </BreadcrumbItem>
                         <BreadcrumbSeparator />
                         <BreadcrumbItem>
