@@ -24,6 +24,8 @@ export type Practitioner = BaseUser & {
   bio: string;
   followers: number;
   rating: number;
+  certifications?: string[];
+  healthTopics?: string[];
 };
 
 export type User = Practitioner | Member;
@@ -149,10 +151,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FEva.jpg?alt=media&token=bbf224b6-a703-4fc4-8b69-2b7d13fdbd94',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Mindfulness & Meditation',
+    specialty: 'Meditation Teachers',
     bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
     followers: 12500,
     rating: 4.9,
+    certifications: ['Certified Mindfulness Coach (CMC)', 'Meditation Specialist (MS-I)'],
+    healthTopics: ['Stress & Anxiety', 'Emotional Resilience', 'Mindfulness & Meditation'],
   },
   {
     id: '2',
@@ -726,4 +730,5 @@ export const messages: Record<string, Message[]> = {
     
 
     
+
 

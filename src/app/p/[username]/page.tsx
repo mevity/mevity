@@ -122,6 +122,30 @@ export default function PractitionerProfilePage() {
                     </Button>
                   </div>
                   <p className="mt-4 text-muted-foreground max-w-prose">{practitioner.bio}</p>
+                  
+                  {practitioner.healthTopics && (
+                    <div className="mt-6">
+                        <h3 className="text-sm font-semibold uppercase text-muted-foreground tracking-wider mb-3">Specialises in</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {practitioner.healthTopics.map(topic => (
+                                <Button key={topic} variant="secondary" size="sm" className="rounded-full cursor-default">
+                                    {topic}
+                                </Button>
+                            ))}
+                        </div>
+                    </div>
+                  )}
+
+                  {practitioner.certifications && (
+                    <div className="mt-6">
+                        <h3 className="text-sm font-semibold uppercase text-muted-foreground tracking-wider mb-3">Certifications</h3>
+                        <ul className="list-disc list-inside text-muted-foreground space-y-1">
+                            {practitioner.certifications.map(cert => (
+                                <li key={cert}>{cert}</li>
+                            ))}
+                        </ul>
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="flex flex-col md:flex-row items-center justify-between gap-4 mt-6 md:mt-8 pt-6 border-t">
