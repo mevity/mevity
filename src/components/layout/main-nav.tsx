@@ -129,7 +129,7 @@ export default function MainNav({ isActivityPanelOpen, setActivityPanelOpen }: M
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center justify-between px-2 py-1">
+        <div className="flex items-center justify-between px-2 pt-3 pb-1">
             <Logo className="w-24" />
           <div className="flex items-center gap-1">
             <ThemeToggle />
