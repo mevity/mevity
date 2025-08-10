@@ -214,8 +214,8 @@ export default function HealthTopicsPage() {
             {JSON.stringify(webpageJsonLd)}
         </script>
       </Head>
-      <div className="container mx-auto p-5 md:p-8 lg:p-10">
-        <div className="flex justify-between items-center pb-8">
+      <div className="container mx-auto px-5 md:px-8 lg:px-10">
+        <div className="flex justify-between items-center h-[72px] mb-2">
             <h1 className="text-3xl font-bold font-headline">Explore Health Topics</h1>
             <Breadcrumb>
                 <BreadcrumbList>
