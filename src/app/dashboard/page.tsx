@@ -13,6 +13,7 @@ import MemberDashboard from '@/components/dashboard/member-dashboard';
 import PractitionerDashboard from '@/components/dashboard/practitioner-dashboard';
 import DashboardStats from '@/components/dashboard/dashboard-stats';
 import type { Timestamp } from 'firebase/firestore';
+import PageContainer from '@/components/layout/page-container';
 
 export type Booking = {
   id: string;
@@ -52,28 +53,30 @@ export default function DashboardPage() {
 
   if (loading || authLoading) {
     return (
-      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16 space-y-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-                <Skeleton className="h-8 w-48" />
-                <Skeleton className="h-4 w-64 mt-2" />
+      <PageContainer>
+        <div className="space-y-6">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <Skeleton className="h-8 w-48" />
+                    <Skeleton className="h-4 w-64 mt-2" />
+                </div>
+                <Skeleton className="h-10 w-40" />
             </div>
-            <Skeleton className="h-10 w-40" />
+            <DashboardStats.Skeleton />
+            <Skeleton className="h-10 w-full" />
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <Skeleton className="h-48 w-full rounded-lg" />
+            <Skeleton className="h-48 w-full rounded-lg" />
+            <Skeleton className="h-48 w-full rounded-lg" />
+            </div>
         </div>
-        <DashboardStats.Skeleton />
-        <Skeleton className="h-10 w-full" />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-48 w-full rounded-lg" />
-          <Skeleton className="h-48 w-full rounded-lg" />
-          <Skeleton className="h-48 w-full rounded-lg" />
-        </div>
-      </div>
+      </PageContainer>
     );
   }
 
   if (!user) {
     return (
-      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+      <PageContainer>
         <Alert>
           <CalendarCheck className="h-4 w-4" />
           <AlertTitle>Please Log In</AlertTitle>
@@ -84,19 +87,19 @@ export default function DashboardPage() {
             </Button>
           </AlertDescription>
         </Alert>
-      </div>
+      </PageContainer>
     );
   }
 
   if (!appUser) {
     // This case would happen if a Firebase user exists but they don't have a profile in our database yet
      return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <PageContainer>
             <Alert variant="destructive">
                 <AlertTitle>Error</AlertTitle>
                 <AlertDescription>Could not load user profile. Please contact support.</AlertDescription>
             </Alert>
-        </div>
+        </PageContainer>
     );
   }
 

@@ -28,6 +28,7 @@ import { useFollow } from '@/contexts/FollowContext';
 import { Card, CardContent } from '@/components/ui/card';
 import Head from 'next/head';
 import EnrollmentDialog from '@/components/enrollment-dialog';
+import PageContainer from '@/components/layout/page-container';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
@@ -88,7 +89,7 @@ export default function PractitionerProfilePage() {
           {generateStructuredData()}
         </script>
       </Head>
-      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+      <PageContainer>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <div className="bg-card rounded-lg shadow-sm p-6 md:p-8 flex flex-col">
@@ -246,7 +247,7 @@ export default function PractitionerProfilePage() {
             }}
           />
         )}
-      </div>
+      </PageContainer>
     </>
   );
 }

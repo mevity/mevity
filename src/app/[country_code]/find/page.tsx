@@ -14,6 +14,7 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import { allModalities } from '@/lib/mock-data';
+import PageContainer from '@/components/layout/page-container';
 
 export default function PractitionersPage() {
   // In a real app, this would be fetched from Firestore, e.g.:
@@ -43,7 +44,7 @@ export default function PractitionersPage() {
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
     </Head>
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <div className="flex justify-between items-center mb-8">
         <div className="flex items-center gap-4">
           <h1 className="text-3xl font-bold font-headline">Find a Practitioner</h1>
@@ -64,7 +65,7 @@ export default function PractitionersPage() {
       <div className="pb-6 md:pb-8">
         <ModalityList modalities={modalities} />
       </div>
-    </div>
+    </PageContainer>
     </>
   );
 }

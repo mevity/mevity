@@ -9,6 +9,7 @@ import PostCard from '@/components/post-card';
 import { Users, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useGroup } from '@/contexts/GroupContext';
+import PageContainer from '@/components/layout/page-container';
 
 export default function GroupDetailPage() {
   const params = useParams();
@@ -24,7 +25,7 @@ export default function GroupDetailPage() {
   const groupPosts = posts;
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <div className="relative h-48 md:h-64 w-full bg-muted">
         <Image
           src={group.coverImageUrl}
@@ -77,6 +78,6 @@ export default function GroupDetailPage() {
           </TabsContent>
         </Tabs>
       </div>
-    </div>
+    </PageContainer>
   );
 }

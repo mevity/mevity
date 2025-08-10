@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { UserPlus } from 'lucide-react';
+import PageContainer from '@/components/layout/page-container';
 
 export default function FriendsPage() {
   const { friends, addFriend, getFriendStatus } = useFriend();
@@ -15,7 +16,7 @@ export default function FriendsPage() {
   const friendDetails = allMembers.filter(m => friends.includes(m.id));
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <h1 className="text-3xl font-bold mb-6 font-headline">Friends</h1>
       
       {friends.length === 0 ? (
@@ -51,6 +52,6 @@ export default function FriendsPage() {
             ))}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

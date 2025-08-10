@@ -8,12 +8,13 @@ import { Button } from '@/components/ui/button';
 import { groups } from '@/lib/mock-data';
 import { Users, Plus } from 'lucide-react';
 import { useGroup } from '@/contexts/GroupContext';
+import PageContainer from '@/components/layout/page-container';
 
 export default function GroupsPage() {
   const { isMember, toggleJoin } = useGroup();
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <h1 className="text-3xl font-bold mb-6 font-headline">Interest Groups</h1>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {groups.map((group) => (
@@ -54,6 +55,6 @@ export default function GroupsPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </PageContainer>
   );
 }

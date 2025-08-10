@@ -1,10 +1,11 @@
 
 import { UserProfileForm } from '@/components/settings/user-profile-form';
 import { Separator } from '@/components/ui/separator';
+import PageContainer from '@/components/layout/page-container';
 
 export default function SettingsProfilePage() {
   return (
-    <div className="space-y-6 container mx-auto p-5 md:p-8 lg:p-10 pt-16 max-w-2xl">
+    <PageContainer className="max-w-2xl">
       <div>
         <h3 className="text-lg font-medium">Profile</h3>
         <p className="text-sm text-muted-foreground">
@@ -13,6 +14,6 @@ export default function SettingsProfilePage() {
       </div>
       <Separator />
       <UserProfileForm />
-    </div>
+    </PageContainer>
   );
 }

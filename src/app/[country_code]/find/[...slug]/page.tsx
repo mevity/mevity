@@ -26,6 +26,7 @@ import React from 'react';
 import Head from 'next/head';
 import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
 import { generateDescription } from '@/lib/seo-utils';
+import PageContainer from '@/components/layout/page-container';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -271,11 +272,11 @@ export default function CatchAllFindPage() {
 
   if (loading && !country) {
     return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <PageContainer>
             <div className="pb-8">
                 <LocationList country={null} modality={{name: 'practitioners', slug: ''}} />
             </div>
-        </div>
+        </PageContainer>
     );
   }
   
@@ -293,7 +294,7 @@ export default function CatchAllFindPage() {
   // Shows list of states/regions for that modality
   if (slug.length === 1) {
     return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <PageContainer>
              <div className="flex justify-between items-center mb-8">
                 <Link href={`/${countryCode}/find`}>
                     <p className="text-sm text-muted-foreground hover:text-foreground">&larr; Back to all modalities</p>
@@ -303,7 +304,7 @@ export default function CatchAllFindPage() {
             <div className="pb-8">
                 <LocationList country={country} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
-        </div>
+        </PageContainer>
     );
   }
   
@@ -337,7 +338,7 @@ export default function CatchAllFindPage() {
   if (slug.length === 2) {
     if (state) {
       return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <PageContainer>
             <div className="flex justify-between items-center mb-8">
                  <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
                     {backLinkText}
@@ -347,7 +348,7 @@ export default function CatchAllFindPage() {
              <div className="pb-8">
                 <CityList countryCode={country.code} state={state} modality={{ name: modalityName, slug: modalitySlug }} />
             </div>
-        </div>
+        </PageContainer>
        )
     } else {
         return notFound();
@@ -365,7 +366,7 @@ export default function CatchAllFindPage() {
     const title = `${modalityName} in ${cityName}, ${stateName}`;
 
     return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <PageContainer>
              <div className="flex justify-between items-center mb-8">
                 <Link href={backLinkUrl} className="text-sm text-muted-foreground hover:text-foreground no-underline">
                     {backLinkText}
@@ -375,7 +376,7 @@ export default function CatchAllFindPage() {
             <div className="pb-8">
                 <PractitionerResults title={title} loading={loading} />
             </div>
-        </div>
+        </PageContainer>
     );
   }
   

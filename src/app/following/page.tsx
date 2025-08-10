@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Star, Plus } from 'lucide-react';
+import PageContainer from '@/components/layout/page-container';
 
 export default function FollowingPage() {
   const { followedPractitioners, isFollowing, toggleFollow } = useFollow();
@@ -15,7 +16,7 @@ export default function FollowingPage() {
   const followedPractitionerDetails = allPractitioners.filter(p => followedPractitioners.includes(p.id));
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <h1 className="text-3xl font-bold mb-6 font-headline">Following</h1>
       
       {followedPractitioners.length === 0 ? (
@@ -68,6 +69,6 @@ export default function FollowingPage() {
             ))}
         </div>
       )}
-    </div>
+    </PageContainer>
   );
 }

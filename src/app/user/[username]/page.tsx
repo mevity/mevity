@@ -21,6 +21,7 @@ import PostCard from '@/components/post-card';
 import type { Member } from '@/lib/mock-data';
 import { useFriend } from '@/contexts/FriendContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import PageContainer from '@/components/layout/page-container';
 
 export default function MemberProfilePage() {
   const params = useParams();
@@ -97,7 +98,7 @@ export default function MemberProfilePage() {
   );
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+    <PageContainer>
       <div className="bg-card rounded-lg shadow-sm p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
           <Avatar className="h-36 w-36">
@@ -177,6 +178,6 @@ export default function MemberProfilePage() {
           )}
         </TabsContent>
       </Tabs>
-    </div>
+    </PageContainer>
   );
 }
