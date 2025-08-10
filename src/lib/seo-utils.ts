@@ -84,9 +84,16 @@ export function generatePractitionerSEO(p: Practitioner): { title: string; descr
     const region = p.region;
     const modalitySingular = p.singularSpecialty;
     const modalityPlural = p.specialty;
+
+    // Helper to decide if a string should be lowercased
+    const isProperNoun = (s: string) => s.split(' ').length > 2 || s.toLowerCase() === 'yoga';
+    
     const specialisations = (p.healthTopics || [])
         .filter(spec => spec.toLowerCase() !== modalityPlural.toLowerCase())
+        .map(spec => isProperNoun(spec) ? spec : spec.toLowerCase())
         .slice(0, 2);
+        
+    const modalityPluralCased = isProperNoun(modalityPlural) ? modalityPlural : modalityPlural.toLowerCase();
 
     // Build Title
     let title = `${fullName} – ${modalitySingular}`;
@@ -113,16 +120,19 @@ export function generatePractitionerSEO(p: Practitioner): { title: string; descr
     }
 
     // Build Description
-    let description = `Connect with ${fullName}`;
+    let baseDesc = `connect with ${fullName}`;
     if (specialisations.length > 0) {
-        description += ` specialising in ${specialisations.join(' and ')}`;
+        baseDesc += ` specialising in ${specialisations.join(' and ')}`;
     }
-    description += ` and other ${modalityPlural}`;
+    baseDesc += ` and other ${modalityPluralCased}`;
     let locationForDesc = [city, region].filter(Boolean).join(', ');
     if (locationForDesc) {
-        description += ` in ${locationForDesc}`;
+        baseDesc += ` in ${locationForDesc}`;
     }
-    description += ` on Mevity. Book your session today.`;
+    baseDesc += ` on Mevity. book your session today.`;
+    
+    // Apply sentence case
+    let description = baseDesc.charAt(0).toUpperCase() + baseDesc.slice(1);
 
     if (description.length > 160) {
         description = description.substring(0, 157) + '...';
