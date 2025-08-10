@@ -30,20 +30,18 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
       </CardHeader>
       <CardContent className="divide-y">
         {recommendations.map((p) => (
-          <div key={p.id} className="flex items-start gap-4 py-4">
+          <div key={p.id} className="flex items-center gap-4 py-4">
             <Avatar className="h-12 w-12 flex-shrink-0">
               <AvatarImage src={p.avatarUrl} alt={p.name} />
               <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div className="flex flex-col items-start w-full">
-              <div className="w-full">
-                <Link href={`/p/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
-                <p className="text-sm text-muted-foreground">{p.singularSpecialty}</p>
-              </div>
+            <div className="flex-1">
+              <Link href={`/p/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
+              <p className="text-sm text-muted-foreground">{p.singularSpecialty}</p>
               <Button
                 variant={isFollowing(p.id) ? 'outline' : 'default'}
                 size="sm"
-                className="mt-2"
+                className="mt-2 rounded-full"
                 onClick={() => toggleFollow(p.id)}
               >
                 {!isFollowing(p.id) && <Plus className="mr-1 h-4 w-4" />}
