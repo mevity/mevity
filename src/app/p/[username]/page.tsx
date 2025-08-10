@@ -83,9 +83,21 @@ export default function PractitionerProfilePage() {
     return JSON.stringify(structuredData);
   }
   
-  const singularSpecialty = practitioner.specialty.endsWith('s') 
-    ? practitioner.specialty.slice(0, -1) 
-    : practitioner.specialty;
+  const getSingularSpecialty = (specialty: string) => {
+    if (specialty.endsWith('ies')) {
+      return specialty.slice(0, -3) + 'y';
+    }
+    if (specialty.endsWith('es')) {
+      return specialty.slice(0, -2);
+    }
+    if (specialty.endsWith('s')) {
+      return specialty.slice(0, -1);
+    }
+    return specialty;
+  }
+
+  const singularSpecialty = getSingularSpecialty(practitioner.specialty);
+
 
   return (
     <>
