@@ -212,7 +212,7 @@ export default function HealthTopicPage() {
                 </Breadcrumb>
             </div>
             {/* Hero Section */}
-            <div className="text-center p-8 bg-[#f6faf5] dark:bg-neutral-800/50 rounded-lg">
+            <div className="text-center p-8 bg-[#f6faf5] dark:bg-neutral-800/50 rounded-lg border">
                 <p className="text-primary font-semibold">{category.category}</p>
                 <h2 className="text-4xl font-bold font-headline mt-2">{topicName}: Guidance, Support & Resources</h2>
                 <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -260,7 +260,7 @@ export default function HealthTopicPage() {
                                 </CardContent>
                                 <div className="p-6 pt-0 flex items-center gap-2">
                                     <Link href={`/p/${p.username}`} passHref className="flex-1">
-                                        <Button className="w-full rounded-full">View Profile</Button>
+                                        <Button className="w-full">View Profile</Button>
                                     </Link>
                                 </div>
                             </Card>
@@ -296,11 +296,11 @@ export default function HealthTopicPage() {
                                 </CardContent>
                                 <div className="p-6 pt-0 flex items-center gap-2">
                                 <Link href={`/groups/${group.id}`} passHref className="flex-1">
-                                    <Button className="w-full rounded-full">
+                                    <Button className="w-full">
                                     View Group
                                     </Button>
                                 </Link>
-                                <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'} className="rounded-full">
+                                <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'default' : 'outline'}>
                                     {isMember(group.id) ? 'Joined' : 'Join'}
                                 </Button>
                                 </div>
