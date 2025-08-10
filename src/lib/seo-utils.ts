@@ -84,27 +84,14 @@ export function generatePractitionerSEO(p: Practitioner): { title: string; descr
     const region = p.region;
     const modalitySingular = p.singularSpecialty;
     const modalityPlural = p.specialty;
+    const allSpecialisations = p.healthTopics || [];
 
-    // Helper to decide if a string should be lowercased
-    const isProperNoun = (s: string) => s.split(' ').length > 2 || s.toLowerCase() === 'yoga';
-    
-    const specialisations = (p.healthTopics || [])
-        .filter(spec => spec.toLowerCase() !== modalityPlural.toLowerCase())
-        .map(spec => isProperNoun(spec) ? spec : spec.toLowerCase())
-        .slice(0, 2);
-        
-    const modalityPluralCased = isProperNoun(modalityPlural) ? modalityPlural : modalityPlural.toLowerCase();
-
-    // Build Title
-    let title = `${fullName} – ${modalitySingular}`;
+    // Title Generation
     let locationForTitle = [city, region].filter(Boolean).join(', ');
-    if (locationForTitle) {
-        title += ` in ${locationForTitle}`;
-    }
-    title += ' | Mevity';
+    let title = `${fullName} – ${modalitySingular}${locationForTitle ? ` in ${locationForTitle}` : ''} | Mevity`;
 
     if (title.length > 65) {
-        let shorterTitle = `${fullName} – ${modalitySingular} in ${city} | Mevity`;
+        let shorterTitle = `${fullName} – ${modalitySingular}${city ? ` in ${city}` : ''} | Mevity`;
         if (shorterTitle.length <= 65) {
             title = shorterTitle;
         } else {
@@ -119,19 +106,22 @@ export function generatePractitionerSEO(p: Practitioner): { title: string; descr
         }
     }
 
-    // Build Description
-    let baseDesc = `connect with ${fullName}`;
-    if (specialisations.length > 0) {
-        baseDesc += ` specialising in ${specialisations.join(' and ')}`;
-    }
-    baseDesc += ` and other ${modalityPluralCased}`;
-    let locationForDesc = [city, region].filter(Boolean).join(', ');
-    if (locationForDesc) {
-        baseDesc += ` in ${locationForDesc}`;
-    }
-    baseDesc += ` on Mevity. book your session today.`;
+    // Description Generation
+    const locationForDesc = [city, region].filter(Boolean).join(', ');
+    const modalityPluralLower = modalityPlural.toLowerCase();
     
-    // Apply sentence case
+    const specialisations = allSpecialisations
+        .filter(spec => spec.toLowerCase() !== modalityPluralLower)
+        .slice(0, 2);
+
+    let baseDesc;
+    if (specialisations.length > 0) {
+        const specsLower = specialisations.map(s => s.toLowerCase()).join(' and ');
+        baseDesc = `connect with ${fullName} specialising in ${specsLower} and other ${modalityPluralLower}${locationForDesc ? ` in ${locationForDesc}` : ''} on Mevity. Book your session today.`;
+    } else {
+        baseDesc = `connect with ${fullName} and other ${modalityPluralLower}${locationForDesc ? ` in ${locationForDesc}` : ''} on Mevity. Book your session today.`;
+    }
+    
     let description = baseDesc.charAt(0).toUpperCase() + baseDesc.slice(1);
 
     if (description.length > 160) {
