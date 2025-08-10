@@ -73,6 +73,61 @@ export function generateDescription(
   return sentence;
 }
 
+function clampAtWord(s: string, max: number): string {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max + 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : s.slice(0, max)).trimEnd() + "…";
+}
+
+function buildDescription(opts: {
+  fullName: string;
+  city?: string;
+  region?: string;
+  modalityPlural: string;
+  specs?: string[];
+  maxLen?: number;
+}) {
+    const max = opts.maxLen ?? 160;
+    const name = opts.fullName;
+    const place = [opts.city, opts.region].filter(Boolean).join(", ");
+    const specs = (opts.specs || []).filter(Boolean).map(s => s.toLowerCase());
+    const specsStr = specs.slice(0, 2).join(" and ");
+    const modPlural = opts.modalityPlural.toLowerCase();
+
+    let body = `Connect with ${name}`;
+    if (specsStr) body += ` specialising in ${specsStr}`;
+    body += ` and other ${modPlural}`;
+    if (place) body += ` in ${place}`;
+    body += ` on Mevity.`;
+
+    const ctas = [" Book your session today.", " Book your session.", " Book now."];
+    for (const cta of ctas) {
+        if (body.length + cta.length <= max) {
+            const finalDesc = body + cta;
+            return finalDesc.charAt(0).toUpperCase() + finalDesc.slice(1);
+        }
+    }
+
+    if (specs.length > 1) {
+        let shortBody = `Connect with ${name} specialising in ${specs[0]} and other ${modPlural}`;
+        if (place) shortBody += ` in ${place}`;
+        shortBody += ` on Mevity.`;
+
+        for (const cta of ctas) {
+            if (shortBody.length + cta.length <= max) {
+                const finalDesc = shortBody + cta;
+                return finalDesc.charAt(0).toUpperCase() + finalDesc.slice(1);
+            }
+        }
+        const clampedShortBody = clampAtWord(shortBody, max);
+        return clampedShortBody.charAt(0).toUpperCase() + clampedShortBody.slice(1);
+    }
+    
+    const clampedBody = clampAtWord(body, max);
+    return clampedBody.charAt(0).toUpperCase() + clampedBody.slice(1);
+}
+
 /**
  * Generates SEO meta title and description for a practitioner profile.
  * @param {Practitioner} p - The practitioner object.
@@ -107,26 +162,13 @@ export function generatePractitionerSEO(p: Practitioner): { title: string; descr
     }
 
     // Description Generation
-    const locationForDesc = [city, region].filter(Boolean).join(', ');
-    const modalityPluralLower = modalityPlural.toLowerCase();
-    
-    const specialisations = allSpecialisations
-        .filter(spec => spec.toLowerCase() !== modalityPluralLower)
-        .slice(0, 2);
-
-    let baseDesc;
-    if (specialisations.length > 0) {
-        const specsLower = specialisations.map(s => s.toLowerCase()).join(' and ');
-        baseDesc = `connect with ${fullName} specialising in ${specsLower} and other ${modalityPluralLower}${locationForDesc ? ` in ${locationForDesc}` : ''} on Mevity. Book your session today.`;
-    } else {
-        baseDesc = `connect with ${fullName} and other ${modalityPluralLower}${locationForDesc ? ` in ${locationForDesc}` : ''} on Mevity. Book your session today.`;
-    }
-    
-    let description = baseDesc.charAt(0).toUpperCase() + baseDesc.slice(1);
-
-    if (description.length > 160) {
-        description = description.substring(0, 157) + '...';
-    }
+    const description = buildDescription({
+        fullName: fullName,
+        city: city,
+        region: region,
+        modalityPlural: modalityPlural,
+        specs: allSpecialisations.filter(spec => spec.toLowerCase() !== modalityPlural.toLowerCase()),
+    });
 
     return { title, description };
 }
