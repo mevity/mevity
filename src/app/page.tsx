@@ -99,6 +99,10 @@ function LandingHeader() {
     );
 }
 
+const createSlug = (text: string) => {
+    return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
+};
+
 export default function LandingPage() {
     const router = useRouter();
     const [searchQuery, setSearchQuery] = useState('');
@@ -219,15 +223,15 @@ export default function LandingPage() {
                                                 </h4>
                                                 <div className="flex flex-wrap gap-2">
                                                     {popularHealthTopics.map(topic => (
-                                                        <Button 
-                                                            key={topic} 
-                                                            variant="outline" 
-                                                            size="sm" 
-                                                            className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
-                                                            onClick={() => handleSearch(topic)}
-                                                        >
-                                                            {topic}
-                                                        </Button>
+                                                        <Link key={topic} href={`/health-topics/${createSlug(topic)}`}>
+                                                            <Button 
+                                                                variant="outline" 
+                                                                size="sm" 
+                                                                className="text-muted-foreground bg-white hover:bg-accent/10 hover:text-muted-foreground hover:border-muted-foreground/50 dark:bg-background dark:hover:bg-accent/10 dark:hover:border-border h-auto py-1"
+                                                            >
+                                                                {topic}
+                                                            </Button>
+                                                        </Link>
                                                     ))}
                                                 </div>
                                             </div>
