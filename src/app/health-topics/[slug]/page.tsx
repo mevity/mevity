@@ -32,6 +32,7 @@ import {
 } from '@/components/ui/breadcrumb';
 import React from 'react';
 import PageContainer from '@/components/layout/page-container';
+import PractitionerCard from '@/components/practitioner-card';
 
 const createSlug = (text: string) => {
   if (!text) return '';
@@ -235,35 +236,7 @@ export default function HealthTopicPage() {
                 <TabsContent value="practitioners" className="mt-6">
                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                         {featuredPractitioners.map((p) => (
-                             <Card key={p.id} className="flex flex-col p-4">
-                                <CardHeader className="items-center text-center">
-                                <Avatar className="h-24 w-24 mb-4">
-                                    <AvatarImage src={p.avatarUrl} alt={p.name} />
-                                    <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
-                                </Avatar>
-                                <CardTitle>{p.name}</CardTitle>
-                                <CardDescription>{p.specialty}</CardDescription>
-                                </CardHeader>
-                                <CardContent className="flex-grow">
-                                <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                                    <div className="text-center">
-                                    <p className="font-bold">{p.followers.toLocaleString()}</p>
-                                    <p className="text-muted-foreground">Followers</p>
-                                    </div>
-                                    <div className="text-center">
-                                    <div className="flex items-center justify-center font-bold">
-                                        {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
-                                    </div>
-                                    <p className="text-muted-foreground">Rating</p>
-                                    </div>
-                                </div>
-                                </CardContent>
-                                <div className="p-6 pt-0 flex items-center gap-2">
-                                    <Link href={`/p/${p.username}`} passHref className="flex-1">
-                                        <Button className="w-full">View Profile</Button>
-                                    </Link>
-                                </div>
-                            </Card>
+                             <PractitionerCard key={p.id} practitioner={p} />
                         ))}
                     </div>
                 </TabsContent>

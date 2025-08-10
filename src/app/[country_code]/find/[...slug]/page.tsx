@@ -24,9 +24,9 @@ import {
 } from '@/components/ui/breadcrumb';
 import React from 'react';
 import Head from 'next/head';
-import PractitionerCardSkeleton from '@/components/find/practitioner-card-skeleton';
 import { generateDescription } from '@/lib/seo-utils';
 import PageContainer from '@/components/layout/page-container';
+import PractitionerCard from '@/components/practitioner-card';
 
 // Helper to create URL-friendly slugs
 const createSlug = (text: string) => {
@@ -97,41 +97,10 @@ function PractitionerResults({ title, breadcrumbs, loading }: { title: string, b
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
         {loading ? (
-            Array.from({ length: 6 }).map((_, i) => <PractitionerCardSkeleton key={i} />)
+            Array.from({ length: 6 }).map((_, i) => <PractitionerCard.Skeleton key={i} />)
         ) : (
             filteredPractitioners.map((p) => (
-            <Card key={p.id} className="flex flex-col p-4">
-                <CardHeader className="items-center text-center">
-                <Avatar className="h-24 w-24 mb-4">
-                    <AvatarImage src={p.avatarUrl} alt={p.name} />
-                    <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <CardTitle>{p.name}</CardTitle>
-                <CardDescription>{p.specialty}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                <p className="text-muted-foreground text-sm text-center">
-                    {p.bio}
-                </p>
-                <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                    <div className="text-center">
-                    <p className="font-bold">{p.followers.toLocaleString()}</p>
-                    <p className="text-muted-foreground">Followers</p>
-                    </div>
-                    <div className="text-center">
-                    <div className="flex items-center justify-center font-bold">
-                        {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
-                    </div>
-                    <p className="text-muted-foreground">Rating</p>
-                    </div>
-                </div>
-                </CardContent>
-                <div className="p-6 pt-0 flex items-center gap-2">
-                <Link href={`/p/${p.username}`} passHref className="flex-1">
-                    <Button className="w-full rounded-full">View Profile</Button>
-                </Link>
-                </div>
-            </Card>
+              <PractitionerCard key={p.id} practitioner={p} />
             ))
         )}
       </div>

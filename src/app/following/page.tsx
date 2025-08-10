@@ -4,14 +4,12 @@
 import { useFollow } from '@/contexts/FollowContext';
 import { practitioners as allPractitioners } from '@/lib/mock-data';
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Star, Plus } from 'lucide-react';
 import PageContainer from '@/components/layout/page-container';
+import PractitionerCard from '@/components/practitioner-card';
 
 export default function FollowingPage() {
-  const { followedPractitioners, isFollowing, toggleFollow } = useFollow();
+  const { followedPractitioners } = useFollow();
   
   const followedPractitionerDetails = allPractitioners.filter(p => followedPractitioners.includes(p.id));
 
@@ -29,42 +27,7 @@ export default function FollowingPage() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {followedPractitionerDetails.map((p) => (
-                <Card key={p.id} className="flex flex-col p-4">
-                <CardHeader className="items-center text-center">
-                  <Avatar className="h-24 w-24 mb-4">
-                    <AvatarImage src={p.avatarUrl} alt={p.name} />
-                    <AvatarFallback>{p.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <CardTitle>{p.name}</CardTitle>
-                  <CardDescription>{p.specialty}</CardDescription>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <div className="flex justify-center items-center gap-4 mt-4 text-sm">
-                    <div className="text-center">
-                      <p className="font-bold">{p.followers.toLocaleString()}</p>
-                      <p className="text-muted-foreground">Followers</p>
-                    </div>
-                    <div className="text-center">
-                      <div className="flex items-center justify-center font-bold">
-                        {p.rating} <Star className="h-3 w-3 ml-1 fill-yellow-400 text-yellow-400" />
-                      </div>
-                      <p className="text-muted-foreground">Rating</p>
-                    </div>
-                  </div>
-                </CardContent>
-                <div className="p-6 pt-0 flex items-center gap-2">
-                   <Link href={`/p/${p.username}`} passHref className="flex-1">
-                    <Button className="w-full">View Profile</Button>
-                  </Link>
-                  <Button
-                    variant={isFollowing(p.id) ? 'outline' : 'default'}
-                    onClick={() => toggleFollow(p.id)}
-                  >
-                    {!isFollowing(p.id) && <Plus className="h-4 w-4" />}
-                    {isFollowing(p.id) ? 'Unfollow' : 'Follow'}
-                  </Button>
-                </div>
-              </Card>
+                <PractitionerCard key={p.id} practitioner={p} />
             ))}
         </div>
       )}
