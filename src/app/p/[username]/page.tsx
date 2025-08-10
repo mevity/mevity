@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { users, posts, courses, events, reviews } from '@/lib/mock-data';
 import Image from 'next/image';
@@ -42,6 +42,12 @@ export default function PractitionerProfilePage() {
   const practitioner = users.find(
     (p) => p.role === 'practitioner' && (p.username === username || p.id === username)
   ) as Practitioner | undefined;
+
+  useEffect(() => {
+    if (practitioner) {
+      document.title = `${practitioner.name} – ${practitioner.singularSpecialty} in ${practitioner.city} | Mevity`;
+    }
+  }, [practitioner]);
 
   if (!practitioner) {
     notFound();

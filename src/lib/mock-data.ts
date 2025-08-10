@@ -24,6 +24,8 @@ export type Practitioner = BaseUser & {
   bio: string;
   followers: number;
   rating: number;
+  city: string;
+  country: string;
   certifications?: string[];
   healthTopics?: string[];
 };
@@ -157,6 +159,8 @@ export const users: User[] = [
     bio: 'Guiding individuals to find peace and clarity through evidence-based mindfulness practices. Certified meditation coach with over 15 years of experience.',
     followers: 12500,
     rating: 4.9,
+    city: 'New York',
+    country: 'USA',
     certifications: ['Certified Mindfulness Coach (CMC)', 'Meditation Specialist (MS-I)'],
     healthTopics: ['Stress & Anxiety', 'Emotional Resilience', 'Mindfulness & Meditation'],
   },
@@ -172,6 +176,8 @@ export const users: User[] = [
     bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
     followers: 48200,
     rating: 4.8,
+    city: 'London',
+    country: 'UK',
     certifications: ['Certified Clinical Aromatherapist (CCA)'],
     healthTopics: ['Stress & Anxiety', 'Sleep Support', 'Emotional Resilience'],
   },
@@ -187,6 +193,8 @@ export const users: User[] = [
     bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
     followers: 8900,
     rating: 4.9,
+    city: 'Toronto',
+    country: 'Canada',
     certifications: ['Registered Yoga Teacher (RYT 500)'],
     healthTopics: ['Mobility & Flexibility', 'Stress & Anxiety', 'Strength & Conditioning'],
   },
@@ -202,6 +210,8 @@ export const users: User[] = [
     bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
     followers: 15000,
     rating: 5.0,
+    city: 'Los Angeles',
+    country: 'USA',
     certifications: ['Certified Functional Nutrition Counselor (CFNC)'],
     healthTopics: ['Gut Health', 'Inflammation Reduction', 'Food Allergies & Intolerances'],
   },
@@ -217,6 +227,8 @@ export const users: User[] = [
     bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
     followers: 22000,
     rating: 4.9,
+    city: 'Sydney',
+    country: 'Australia',
     certifications: ['Certified Health Coach (CHC)'],
     healthTopics: ['Weight Management', 'Healthy Eating & Meal Planning', 'Behavioral Change'],
   },
@@ -232,6 +244,8 @@ export const users: User[] = [
     bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
     followers: 31000,
     rating: 4.8,
+    city: 'Vancouver',
+    country: 'Canada',
     certifications: ['Certified Personal Trainer (CPT)', 'Precision Nutrition Level 1 (PN1)'],
     healthTopics: ['Weight Management', 'Hormone Balance', 'Strength & Conditioning'],
   },
@@ -247,6 +261,8 @@ export const users: User[] = [
     bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
     followers: 18000,
     rating: 4.9,
+    city: 'Auckland',
+    country: 'New Zealand',
     certifications: ['Institute for Functional Medicine Certified Practitioner (IFMCP)'],
     healthTopics: ['Metabolic Health', 'Thyroid Health', 'Nutrition for Energy'],
   },
