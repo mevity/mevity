@@ -18,7 +18,7 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
   const { isFollowing, toggleFollow } = useFollow();
 
   return (
-    <Card className="flex flex-col p-4">
+    <Card className="flex flex-col p-5 md:p-6">
       <CardHeader className="items-center text-center">
         <Avatar className="h-24 w-24 mb-4">
           <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} />
