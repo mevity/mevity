@@ -47,7 +47,7 @@ export default function ModalityList({ modalities }: ModalityListProps) {
             <CardHeader className="bg-muted/30 p-8">
                 <div className="flex items-center justify-between">
                     <div>
-                        <CardTitle className="text-3xl font-bold font-headline">Find Trusted Wellness & Alternative Health Practitioners by Category</CardTitle>
+                        <CardTitle>Find Trusted Wellness & Alternative Health Practitioners by Category</CardTitle>
                         <CardDescription className="max-w-2xl mt-2 text-base">
                             Explore our comprehensive directory of wellness and alternative health practices, organized by category, to easily find the right practitioner for your needs today.
                         </CardDescription>
