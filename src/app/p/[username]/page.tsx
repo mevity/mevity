@@ -83,22 +83,6 @@ export default function PractitionerProfilePage() {
     return JSON.stringify(structuredData);
   }
   
-  const getSingularSpecialty = (specialty: string) => {
-    if (specialty.endsWith('ies')) {
-      return specialty.slice(0, -3) + 'y';
-    }
-    if (specialty.endsWith('es')) {
-      return specialty.slice(0, -2);
-    }
-    if (specialty.endsWith('s')) {
-      return specialty.slice(0, -1);
-    }
-    return specialty;
-  }
-
-  const singularSpecialty = getSingularSpecialty(practitioner.specialty);
-
-
   return (
     <>
       <Head>
@@ -126,7 +110,7 @@ export default function PractitionerProfilePage() {
                   <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div>
                       <h1 className="text-2xl md:text-3xl font-bold font-headline">{practitioner.name}</h1>
-                      <p className="text-md md:text-lg text-primary">{singularSpecialty}</p>
+                      <p className="text-md md:text-lg text-primary">{practitioner.singularSpecialty}</p>
                     </div>
                     <Button
                       onClick={() => toggleFollow(practitioner.id)}
@@ -292,3 +276,5 @@ export default function PractitionerProfilePage() {
     </>
   );
 }
+
+    
