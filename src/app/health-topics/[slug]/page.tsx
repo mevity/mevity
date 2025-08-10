@@ -199,7 +199,7 @@ export default function HealthTopicPage() {
             </script>
         </Head>
         <PageContainer>
-            <div className="flex justify-end items-center mb-8 h-16">
+            <div className="flex justify-end items-center mb-8">
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>

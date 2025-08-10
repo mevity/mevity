@@ -211,7 +211,7 @@ export default function HealthTopicsPage() {
         </script>
       </Head>
       <PageContainer>
-        <div className="flex justify-between items-center mb-8 h-16">
+        <div className="flex justify-between items-center mb-8">
             <h1 className="text-3xl font-bold font-headline">Explore Health Topics</h1>
             <Breadcrumb>
                 <BreadcrumbList>
