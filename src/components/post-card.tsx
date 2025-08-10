@@ -80,7 +80,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
           </div>
         </div>
       </CardHeader>
-      <CardContent className={cn('pb-4 flex-grow', compact && 'flex-grow flex flex-col')}>
+      <CardContent className={cn('pb-4 flex-grow', compact && 'flex flex-col')}>
         <div 
           className={cn("whitespace-pre-wrap relative", isTruncated && "cursor-pointer")}
           onClick={() => isTruncated && setIsExpanded(true)}
