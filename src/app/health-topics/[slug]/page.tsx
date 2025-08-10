@@ -124,6 +124,7 @@ export default function HealthTopicPage() {
     if (loading) {
         return (
             <div className="container mx-auto p-5 md:p-8 lg:p-10 space-y-8">
+                 <div className="h-16" />
                 <div className="text-center py-12 bg-muted/30 rounded-lg">
                     <Skeleton className="h-10 w-3/4 mx-auto" />
                     <Skeleton className="h-5 w-1/2 mx-auto mt-4" />
@@ -198,8 +199,7 @@ export default function HealthTopicPage() {
             </script>
         </Head>
         <div className="container mx-auto p-5 md:p-8 lg:p-10">
-             <div className="flex justify-between items-center pb-8">
-                <div />
+             <div className="flex justify-end items-center h-16">
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>

@@ -14,6 +14,7 @@ export default function BookmarksPage() {
 
   return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
+      <div className="h-16" />
       <h1 className="text-3xl font-bold mb-6 font-headline">Your Saved Items</h1>
 
       {bookmarkedPosts.length === 0 ? (

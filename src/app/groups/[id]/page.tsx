@@ -25,6 +25,7 @@ export default function GroupDetailPage() {
 
   return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
+      <div className="h-16" />
       <div className="relative h-48 md:h-64 w-full bg-muted">
         <Image
           src={group.coverImageUrl}

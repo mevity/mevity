@@ -98,6 +98,7 @@ export default function MemberProfilePage() {
 
   return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
+      <div className="h-16" />
       <div className="bg-card rounded-lg shadow-sm p-8">
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8">
           <Avatar className="h-36 w-36">

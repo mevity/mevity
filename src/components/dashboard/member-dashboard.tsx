@@ -83,7 +83,7 @@ export default function MemberDashboard({ member }: MemberDashboardProps) {
 
   return (
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+      <div className="flex flex-col md:flex-row justify-between items-center h-16">
         <div>
           <h1 className="text-3xl font-bold font-headline">My Dashboard</h1>
           <p className="text-muted-foreground mt-1">

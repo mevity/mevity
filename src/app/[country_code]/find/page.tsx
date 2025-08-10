@@ -44,7 +44,7 @@ export default function PractitionersPage() {
         <meta name="description" content={pageDescription} />
     </Head>
     <div className="container mx-auto p-5 md:p-8 lg:p-10">
-      <div className="flex justify-between items-center pb-6 md:pb-8">
+      <div className="flex justify-between items-center h-16">
         <div className="flex items-center gap-4">
           <h1 className="text-3xl font-bold font-headline">Find a Practitioner</h1>
           <CountrySelector />
