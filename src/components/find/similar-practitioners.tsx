@@ -38,7 +38,7 @@ export default function SimilarPractitioners({ currentPractitionerId }: SimilarP
             <div className="flex flex-col items-start w-full">
               <div className="w-full">
                 <Link href={`/p/${p.username}`} className="font-semibold hover:underline block">{p.name}</Link>
-                <p className="text-sm text-muted-foreground">{p.specialty}</p>
+                <p className="text-sm text-muted-foreground">{p.singularSpecialty}</p>
               </div>
               <Button
                 variant={isFollowing(p.id) ? 'outline' : 'default'}
