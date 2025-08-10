@@ -1,6 +1,5 @@
 
-
-import type { Modality } from './mock-data';
+import type { Modality, Practitioner } from './mock-data';
 
 export type ModalityMapping = {
   adjective: string;
@@ -72,4 +71,62 @@ export function generateDescription(
   }
 
   return sentence;
+}
+
+/**
+ * Generates SEO meta title and description for a practitioner profile.
+ * @param {Practitioner} p - The practitioner object.
+ * @returns {{title: string, description: string}}
+ */
+export function generatePractitionerSEO(p: Practitioner): { title: string; description: string } {
+    const fullName = p.name || "This Practitioner";
+    const city = p.city;
+    const region = p.region;
+    const modalitySingular = p.singularSpecialty;
+    const modalityPlural = p.specialty;
+    const specialisations = (p.healthTopics || [])
+        .filter(spec => spec.toLowerCase() !== modalityPlural.toLowerCase())
+        .slice(0, 2);
+
+    // Build Title
+    let title = `${fullName} – ${modalitySingular}`;
+    let locationForTitle = [city, region].filter(Boolean).join(', ');
+    if (locationForTitle) {
+        title += ` in ${locationForTitle}`;
+    }
+    title += ' | Mevity';
+
+    if (title.length > 65) {
+        let shorterTitle = `${fullName} – ${modalitySingular} in ${city} | Mevity`;
+        if (shorterTitle.length <= 65) {
+            title = shorterTitle;
+        } else {
+            shorterTitle = `${fullName} – ${modalitySingular} | Mevity`;
+            if (shorterTitle.length <= 65) {
+                title = shorterTitle;
+            } else {
+                const availableChars = 65 - ` – ${modalitySingular} | Mevity`.length;
+                const shortenedName = fullName.length > availableChars ? fullName.substring(0, availableChars - 1) + '…' : fullName;
+                title = `${shortenedName} – ${modalitySingular} | Mevity`;
+            }
+        }
+    }
+
+    // Build Description
+    let description = `Connect with ${fullName}`;
+    if (specialisations.length > 0) {
+        description += ` specialising in ${specialisations.join(' and ')}`;
+    }
+    description += ` and other ${modalityPlural}`;
+    let locationForDesc = [city, region].filter(Boolean).join(', ');
+    if (locationForDesc) {
+        description += ` in ${locationForDesc}`;
+    }
+    description += ` on Mevity. Book your session today.`;
+
+    if (description.length > 160) {
+        description = description.substring(0, 157) + '...';
+    }
+
+    return { title, description };
 }

@@ -26,6 +26,7 @@ export type Practitioner = BaseUser & {
   rating: number;
   city: string;
   country: string;
+  region: string;
   certifications?: string[];
   healthTopics?: string[];
 };
@@ -161,6 +162,7 @@ export const users: User[] = [
     rating: 4.9,
     city: 'New York',
     country: 'USA',
+    region: 'NY',
     certifications: ['Certified Mindfulness Coach (CMC)', 'Meditation Specialist (MS-I)'],
     healthTopics: ['Stress & Anxiety', 'Emotional Resilience', 'Mindfulness & Meditation'],
   },
@@ -178,6 +180,7 @@ export const users: User[] = [
     rating: 4.8,
     city: 'London',
     country: 'UK',
+    region: 'England',
     certifications: ['Certified Clinical Aromatherapist (CCA)'],
     healthTopics: ['Stress & Anxiety', 'Sleep Support', 'Emotional Resilience'],
   },
@@ -195,6 +198,7 @@ export const users: User[] = [
     rating: 4.9,
     city: 'Toronto',
     country: 'Canada',
+    region: 'ON',
     certifications: ['Registered Yoga Teacher (RYT 500)'],
     healthTopics: ['Mobility & Flexibility', 'Stress & Anxiety', 'Strength & Conditioning'],
   },
@@ -212,6 +216,7 @@ export const users: User[] = [
     rating: 5.0,
     city: 'Los Angeles',
     country: 'USA',
+    region: 'CA',
     certifications: ['Certified Functional Nutrition Counselor (CFNC)'],
     healthTopics: ['Gut Health', 'Inflammation Reduction', 'Food Allergies & Intolerances'],
   },
@@ -229,6 +234,7 @@ export const users: User[] = [
     rating: 4.9,
     city: 'Sydney',
     country: 'Australia',
+    region: 'NSW',
     certifications: ['Certified Health Coach (CHC)'],
     healthTopics: ['Weight Management', 'Healthy Eating & Meal Planning', 'Behavioral Change'],
   },
@@ -246,6 +252,7 @@ export const users: User[] = [
     rating: 4.8,
     city: 'Vancouver',
     country: 'Canada',
+    region: 'BC',
     certifications: ['Certified Personal Trainer (CPT)', 'Precision Nutrition Level 1 (PN1)'],
     healthTopics: ['Weight Management', 'Hormone Balance', 'Strength & Conditioning'],
   },
@@ -263,6 +270,7 @@ export const users: User[] = [
     rating: 4.9,
     city: 'Auckland',
     country: 'New Zealand',
+    region: 'Auckland',
     certifications: ['Institute for Functional Medicine Certified Practitioner (IFMCP)'],
     healthTopics: ['Metabolic Health', 'Thyroid Health', 'Nutrition for Energy'],
   },

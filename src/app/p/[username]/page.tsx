@@ -30,6 +30,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import Head from 'next/head';
 import EnrollmentDialog from '@/components/enrollment-dialog';
 import PageContainer from '@/components/layout/page-container';
+import { generatePractitionerSEO } from '@/lib/seo-utils';
 
 export default function PractitionerProfilePage() {
   const params = useParams();
@@ -45,7 +46,16 @@ export default function PractitionerProfilePage() {
 
   useEffect(() => {
     if (practitioner) {
-      document.title = `${practitioner.name} – ${practitioner.singularSpecialty} in ${practitioner.city} | Mevity`;
+      const { title, description } = generatePractitionerSEO(practitioner);
+      document.title = title;
+      
+      let metaDesc = document.querySelector('meta[name="description"]');
+      if (!metaDesc) {
+        metaDesc = document.createElement('meta');
+        metaDesc.setAttribute('name', 'description');
+        document.head.appendChild(metaDesc);
+      }
+      metaDesc.setAttribute('content', description);
     }
   }, [practitioner]);
 
