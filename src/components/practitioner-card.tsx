@@ -48,7 +48,7 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
         <Button
           variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
           onClick={() => toggleFollow(practitioner.id)}
-          className="w-full sm:w-auto"
+          className="w-full sm:flex-shrink-0"
         >
           {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
           {isFollowing(practitioner.id) ? 'Unfollow' : 'Follow'}
