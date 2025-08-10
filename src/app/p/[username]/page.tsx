@@ -128,7 +128,7 @@ export default function PractitionerProfilePage() {
                         <h3 className="text-sm font-semibold uppercase text-muted-foreground tracking-wider mb-3">Specialises in</h3>
                         <div className="flex flex-wrap gap-2">
                             {practitioner.healthTopics.map(topic => (
-                                <Button key={topic} variant="secondary" size="sm" className="rounded-full cursor-default">
+                                <Button key={topic} variant="secondary" size="sm" className="rounded-full cursor-default text-[#356a35] hover:text-[#356a35]">
                                     {topic}
                                 </Button>
                             ))}
