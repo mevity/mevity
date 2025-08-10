@@ -15,8 +15,7 @@ export default function FriendsPage() {
   const friendDetails = allMembers.filter(m => friends.includes(m.id));
 
   return (
-    <div className="container mx-auto p-5 md:p-8 lg:p-10">
-      <div className="h-16" />
+    <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
       <h1 className="text-3xl font-bold mb-6 font-headline">Friends</h1>
       
       {friends.length === 0 ? (

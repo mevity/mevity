@@ -52,8 +52,7 @@ export default function DashboardPage() {
 
   if (loading || authLoading) {
     return (
-      <div className="container mx-auto p-5 md:p-8 lg:p-10 space-y-6">
-        <div className="h-16" />
+      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16 space-y-6">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
                 <Skeleton className="h-8 w-48" />
@@ -74,8 +73,7 @@ export default function DashboardPage() {
 
   if (!user) {
     return (
-      <div className="container mx-auto p-5 md:p-8 lg:p-10">
-        <div className="h-16" />
+      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
         <Alert>
           <CalendarCheck className="h-4 w-4" />
           <AlertTitle>Please Log In</AlertTitle>
@@ -93,8 +91,7 @@ export default function DashboardPage() {
   if (!appUser) {
     // This case would happen if a Firebase user exists but they don't have a profile in our database yet
      return (
-        <div className="container mx-auto p-5 md:p-8 lg:p-10">
-            <div className="h-16" />
+        <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
             <Alert variant="destructive">
                 <AlertTitle>Error</AlertTitle>
                 <AlertDescription>Could not load user profile. Please contact support.</AlertDescription>

@@ -1,8 +1,7 @@
 
 'use client';
 
-import { useEffect, useState, useMemo, useCallback } from 'react';
-import Link from 'next/link';
+import { useEffect, useState, useCallback } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
@@ -86,122 +85,6 @@ export default function HealthTopicsPage() {
         }
     };
     
-    const balanceHealthTopics = useCallback(async (sections: EnrichedHealthTopicCategory[], {
-        maxShortfallLines = 3,
-        lineHeightPx = 24,
-        gridId = 'healthTopicsGrid',
-        measureId = 'measureBin'
-    } = {}) => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-
-        let bin = document.getElementById(measureId);
-        if (!bin) {
-            bin = document.createElement('div');
-            bin.id = measureId;
-            bin.className = "absolute -left-[9999px] top-0 invisible pointer-events-none";
-            bin.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(bin);
-        }
-
-        const getColumnCount = () => {
-            if (typeof window === 'undefined') return 3;
-            if (window.innerWidth <= 640) return 1;
-            if (window.innerWidth <= 1024) return 2;
-            return 3;
-        };
-        const cols = getColumnCount();
-
-        const sectionHTML = (s: EnrichedHealthTopicCategory) => `
-            <div class="mb-6 break-inside-avoid">
-                <h3 class="text-lg font-bold font-headline mb-3 text-card-foreground">${s.category}</h3>
-                <ul class="space-y-0">
-                    ${(s.topics || []).map(topic => `
-                        <li class="border-b border-border">
-                             <a href="/health-topics/${topic.slug}" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                                ${topic.name}
-                            </a>
-                        </li>`).join('')}
-                </ul>
-            </div>`;
-        
-        if (cols === 1) {
-            grid.className = 'grid grid-cols-1 gap-x-8 items-start';
-            grid.innerHTML = `<div class="health-topic-col">${sections.map(sectionHTML).join('')}</div>`;
-            return;
-        }
-
-        const gridRect = grid.getBoundingClientRect();
-        const styles = getComputedStyle(grid);
-        const gap = parseFloat(styles.columnGap || styles.gap || '32') || 32;
-        const colWidth = (gridRect.width - gap * (cols - 1)) / cols;
-        
-        grid.className = `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start`;
-
-        bin.style.width = `${colWidth}px`;
-        if (styles.font) bin.style.font = styles.font;
-        bin.style.lineHeight = styles.lineHeight;
-
-        if (document.fonts && document.fonts.status !== 'loaded') {
-            try { await document.fonts.ready; } catch {}
-        }
-
-        bin.innerHTML = sections.map(sectionHTML).join('');
-        const nodes = Array.from(bin.children) as HTMLElement[];
-        const blocks = nodes.map((el, i) => ({
-            idx: i,
-            height: el.getBoundingClientRect().height,
-            html: el.outerHTML
-        }));
-        bin.innerHTML = '';
-
-        if (!blocks.length) return;
-
-        const columns = Array.from({ length: cols }, () => ({ blocks: [] as any[], height: 0 }));
-
-        blocks.sort((a, b) => b.height - a.height);
-        
-        for (const block of blocks) {
-            const lightestColumn = columns.reduce((prev, curr) => (curr.height < prev.height ? curr : prev));
-            lightestColumn.blocks.push(block);
-            lightestColumn.height += block.height;
-        }
-        
-        grid.innerHTML = columns
-            .map(col => `<div class="health-topic-col">${col.blocks.map(b=>b.html).join('')}</div>`)
-            .join('');
-
-    }, []);
-
-    useEffect(() => {
-        if (loading || healthTopics.length === 0) return;
-        
-        const debounce = (func: Function, delay: number) => {
-            let timeout: NodeJS.Timeout;
-            return (...args: any[]) => {
-                clearTimeout(timeout);
-                timeout = setTimeout(() => func(...args), delay);
-            };
-        };
-
-        const handleResize = debounce(() => balanceHealthTopics(healthTopics), 150);
-
-        balanceHealthTopics(healthTopics);
-        window.addEventListener('resize', handleResize);
-        if (document.fonts) {
-            document.fonts.ready.then(() => balanceHealthTopics(healthTopics));
-        }
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            const bin = document.getElementById('measureBin');
-            if (bin && bin.parentElement === document.body) {
-                document.body.removeChild(bin);
-            }
-        };
-    }, [healthTopics, loading, balanceHealthTopics]);
-
-
     return (
     <>
       <Head>
@@ -214,8 +97,8 @@ export default function HealthTopicsPage() {
             {JSON.stringify(webpageJsonLd)}
         </script>
       </Head>
-      <div className="container mx-auto px-5 md:px-8 lg:px-10">
-        <div className="flex justify-between items-center h-16 mb-2">
+      <div className="container mx-auto p-5 md:p-8 lg:p-10 pt-16">
+        <div className="flex justify-between items-center mb-8">
             <h1 className="text-3xl font-bold font-headline">Explore Health Topics</h1>
             <Breadcrumb>
                 <BreadcrumbList>
@@ -251,8 +134,21 @@ export default function HealthTopicsPage() {
                         ))}
                     </div>
                 ) : (
-                    <div id="healthTopicsGrid" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
-                       {/* Content is dynamically injected by the balanceHealthTopics script */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 items-start">
+                        {healthTopics.map((category) => (
+                            <div key={category.id} className="mb-6 break-inside-avoid">
+                                <h3 className="text-lg font-bold font-headline mb-3 text-card-foreground">{category.category}</h3>
+                                <ul className="space-y-0">
+                                    {category.topics.map(topic => (
+                                        <li key={topic.slug} className="border-b border-border">
+                                            <Link href={`/health-topics/${topic.slug}`} className="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
+                                                {topic.name}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                 )}
             </CardContent>
