@@ -42,13 +42,13 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
         </div>
       </CardContent>
       <div className="p-6 pt-0 flex flex-col sm:flex-row items-center gap-2">
-        <Link href={`/p/${practitioner.username}`} passHref className="w-full sm:w-auto flex-1">
+        <Link href={`/p/${practitioner.username}`} passHref className="w-full sm:w-auto">
           <Button className="w-full">View Profile</Button>
         </Link>
         <Button
           variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
           onClick={() => toggleFollow(practitioner.id)}
-          className="w-full sm:w-auto flex-1"
+          className="w-full sm:w-auto"
         >
           {!isFollowing(practitioner.id) && <Plus className="h-4 w-4" />}
           {isFollowing(practitioner.id) ? 'Unfollow' : 'Follow'}
