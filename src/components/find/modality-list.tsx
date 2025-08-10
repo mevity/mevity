@@ -33,19 +33,10 @@ export default function ModalityList({ modalities }: ModalityListProps) {
         }));
     }, [modalities]);
 
-    const renderModalityLink = (item: { name: string; slug: string }) => {
-        const href = `/${countryCode}/find/${item.slug}`;
-        return `
-            <a href="${href}" data-next-link="true" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                ${item.name}
-            </a>
-        `;
-    };
-
     return (
         <Card className="relative">
             <CardHeader className="bg-muted/30 p-6">
-                <div>
+                 <div>
                     <CardTitle>Find Trusted Wellness & Alternative Health Practitioners by Category</CardTitle>
                     <CardDescription className="max-w-2xl mt-2 text-base">
                         Explore our comprehensive directory of wellness and alternative health practices, organized by category, to easily find the right practitioner for your needs today.
@@ -55,8 +46,8 @@ export default function ModalityList({ modalities }: ModalityListProps) {
             <CardContent className="p-8">
                 <MasonryGrid
                     sections={sections}
-                    renderItem={renderModalityLink}
-                    gridId="modalitiesGrid"
+                    basePath="find"
+                    countryCode={countryCode}
                 />
             </CardContent>
         </Card>

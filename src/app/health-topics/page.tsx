@@ -64,15 +64,6 @@ export default function HealthTopicsPage() {
         }));
     }, [healthTopics]);
 
-    const renderHealthTopicLink = (item: { name: string; slug: string }) => {
-        const href = `/health-topics/${item.slug}`;
-        return `
-             <a href="${href}" data-next-link="true" class="block py-2 text-muted-foreground transition-colors duration-300 hover:text-card-foreground">
-                ${item.name}
-            </a>
-        `;
-    };
-
     const pageTitle = "Health & Wellness Topics – Explore Conditions, Support & Resources | Mevity";
     const pageDescription = "Browse health and wellness topics on Mevity. Find expert guidance, resources, and practitioners for the areas that matter most to you.";
 
@@ -155,8 +146,7 @@ export default function HealthTopicsPage() {
                 ) : (
                     <MasonryGrid
                         sections={sections}
-                        renderItem={renderHealthTopicLink}
-                        gridId="healthTopicsGrid"
+                        basePath="health-topics"
                     />
                 )}
             </CardContent>
