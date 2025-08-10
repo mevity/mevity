@@ -60,7 +60,7 @@ export default function CountrySelector() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex items-center gap-2">
-          <Image src={currentCountry.flagUrl} alt={`${currentCountry.name} flag`} width={22} height={16} className="rounded-sm" />
+          <Image src={currentCountry.flagUrl} alt={`${currentCountry.name} flag`} width={22} height={16} className="rounded-[3px]" />
           <span>{currentCountry.name}</span>
           <ChevronDown className="h-4 w-4" />
         </Button>
@@ -72,7 +72,7 @@ export default function CountrySelector() {
             onClick={() => handleCountryChange(country.code)}
           >
             <div className="flex items-center gap-2">
-                <Image src={country.flagUrl} alt={`${country.name} flag`} width={22} height={16} className="rounded-sm" />
+                <Image src={country.flagUrl} alt={`${country.name} flag`} width={22} height={16} className="rounded-[3px]" />
                 <span>{country.name}</span>
             </div>
           </DropdownMenuItem>
