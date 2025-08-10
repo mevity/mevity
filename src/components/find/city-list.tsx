@@ -25,7 +25,7 @@ export default function CityList({ countryCode, state, modality }: CityListProps
             <Card>
                 <CardHeader className="bg-muted/30 p-8">
                     <CardTitle>Browse by City</CardTitle>
-                    <CardDescription>Find {modality.name} practitioners in a specific city within {state.name}.</CardDescription>
+                    <CardDescription className="text-base">Find {modality.name} practitioners in a specific city within {state.name}.</CardDescription>
                 </CardHeader>
                 <CardContent className="p-8">
                     <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-0">
