@@ -237,7 +237,7 @@ export default function CreatePost() {
                 <Button variant="ghost" size="icon" className="rounded-full text-muted-foreground">
                     <Clock className="h-5 w-5" />
                 </Button>
-              <Button onClick={handlePost} disabled={isModerating} className="rounded-full">
+              <Button onClick={handlePost} disabled={isModerating}>
                 {isModerating && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 {isModerating ? 'Checking...' : 'Post'}
               </Button>

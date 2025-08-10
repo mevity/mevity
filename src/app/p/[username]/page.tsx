@@ -115,7 +115,7 @@ export default function PractitionerProfilePage() {
                     <Button
                       onClick={() => toggleFollow(practitioner.id)}
                       variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
-                      className="rounded-full w-full md:w-auto"
+                      className="w-full md:w-auto"
                     >
                       {!isFollowing(practitioner.id) && <Plus className="h-4 w-4 mr-2" />}
                       {isFollowing(practitioner.id) ? 'Following' : 'Follow'}
@@ -138,13 +138,13 @@ export default function PractitionerProfilePage() {
                       </div>
                   </div>
                   <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 w-full md:w-auto">
-                      <Button asChild variant="outline" className="rounded-full flex-1 md:flex-none">
+                      <Button asChild variant="outline" className="flex-1 md:flex-none">
                         <Link href="/messages">
                           <MessageCircle className="h-4 w-4 mr-2" />
                           Message
                         </Link>
                       </Button>
-                      <Button onClick={() => setIsBookingOpen(true)} className="rounded-full flex-1 md:flex-none bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
+                      <Button onClick={() => setIsBookingOpen(true)} className="flex-1 md:flex-none bg-accent text-accent-foreground hover:bg-primary hover:text-primary-foreground border border-transparent hover:border-input">Book a Session</Button>
                   </div>
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function PractitionerProfilePage() {
                   <div className="flex flex-col md:flex-row justify-between items-center mb-4 gap-4">
                       <h2 className="text-2xl font-bold font-headline text-center md:text-left">What people are saying</h2>
                       <div className="flex items-center gap-2 w-full md:w-auto">
-                          <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)} className="rounded-full flex-1 md:flex-none">Write a Review</Button>
+                          <Button variant="outline" onClick={() => setIsReviewDialogOpen(true)} className="flex-1 md:flex-none">Write a Review</Button>
                           <CarouselPrevious className="relative top-auto left-auto -translate-y-0" />
                           <CarouselNext className="relative top-auto right-auto -translate-y-0" />
                       </div>

@@ -47,7 +47,7 @@ export default function GroupDetailPage() {
       <div className="py-8">
         <div className="flex justify-between items-center mb-6">
             <p className="text-muted-foreground max-w-prose">{group.description}</p>
-            <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'outline' : 'default'} className="rounded-full">
+            <Button onClick={() => toggleJoin(group.id)} variant={isMember(group.id) ? 'outline' : 'default'}>
               {!isMember(group.id) && <Plus className="h-4 w-4" />}
               {isMember(group.id) ? 'Leave Group' : 'Join Group'}
             </Button>

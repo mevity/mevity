@@ -107,19 +107,19 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         )}
       </CardContent>
       <CardFooter className="flex justify-around border-t p-2">
-        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={handleLike}>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2" onClick={handleLike}>
             <Heart className={cn("h-5 w-5", isLiked && "fill-red-500 text-red-500")} />
             <span className="font-semibold text-muted-foreground">{formatCount(likeCount)}</span>
         </Button>
-        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={() => !compact && setShowComments(!showComments)}>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2" onClick={() => !compact && setShowComments(!showComments)}>
             <MessageCircle className="h-5 w-5" />
             <span className="font-semibold text-muted-foreground">{formatCount(comments.length)}</span>
         </Button>
-        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full" onClick={handleBookmark}>
+        <Button variant="ghost" size="sm" className="flex items-center gap-2" onClick={handleBookmark}>
             <Bookmark className={cn("h-5 w-5", isBookmarked(post.id) && "fill-current")} />
             <span className="font-semibold text-muted-foreground">{formatCount(7342)}</span>
         </Button>
-        <Button variant="ghost" size="sm" className="flex items-center gap-2 rounded-full">
+        <Button variant="ghost" size="sm" className="flex items-center gap-2">
             <Share2 className="h-5 w-5" />
             <span className="font-semibold text-muted-foreground">{formatCount(post.shares)}</span>
         </Button>

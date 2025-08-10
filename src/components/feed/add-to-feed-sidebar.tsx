@@ -32,7 +32,7 @@ export default function AddToFeedSidebar() {
               <Button
                 variant="outline"
                 size="sm"
-                className="mt-2 rounded-full"
+                className="mt-2"
                 onClick={() => toggleFollow(p.id)}
               >
                 <Plus className="mr-1 h-4 w-4" />

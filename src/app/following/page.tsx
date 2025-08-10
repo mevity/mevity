@@ -54,12 +54,11 @@ export default function FollowingPage() {
                 </CardContent>
                 <div className="p-6 pt-0 flex items-center gap-2">
                    <Link href={`/p/${p.username}`} passHref className="flex-1">
-                    <Button className="w-full rounded-full">View Profile</Button>
+                    <Button className="w-full">View Profile</Button>
                   </Link>
                   <Button
                     variant={isFollowing(p.id) ? 'outline' : 'default'}
                     onClick={() => toggleFollow(p.id)}
-                    className="rounded-full"
                   >
                     {!isFollowing(p.id) && <Plus className="h-4 w-4" />}
                     {isFollowing(p.id) ? 'Unfollow' : 'Follow'}
