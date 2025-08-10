@@ -9,17 +9,17 @@ body {
 @layer base {
   :root {
     --background: 45 25% 95%;
-    --foreground: 117 15% 25%;
+    --foreground: 0 0% 13%;
     --card: 0 0% 100%;
-    --card-foreground: 117 15% 25%;
+    --card-foreground: 0 0% 13%;
     --popover: 0 0% 100%;
-    --popover-foreground: 117 15% 25%;
+    --popover-foreground: 0 0% 13%;
     --primary: 120 39% 31%;
     --primary-foreground: 110 33% 98%;
     --secondary: 110 30% 90%;
-    --secondary-foreground: 117 15% 25%;
+    --secondary-foreground: 0 0% 13%;
     --muted: 110 30% 90%;
-    --muted-foreground: 117 15% 45%;
+    --muted-foreground: 0 0% 45%;
     --accent: 0 0% 13%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84.2% 60.2%;
