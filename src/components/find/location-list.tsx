@@ -28,7 +28,7 @@ export default function LocationList({ country, modality }: LocationListProps) {
            <Skeleton className="h-6 w-1/2 mt-2" />
         </div>
         <Card>
-            <CardHeader>
+            <CardHeader className="bg-muted/30 p-8">
                 <Skeleton className="h-8 w-1/4" />
                 <Skeleton className="h-5 w-3/4 mt-2" />
             </CardHeader>
@@ -47,11 +47,11 @@ export default function LocationList({ country, modality }: LocationListProps) {
   return (
     <>
         <Card>
-            <CardHeader>
+            <CardHeader className="bg-muted/30 p-8">
                 <CardTitle>Browse by State/Region</CardTitle>
                 <CardDescription>Browse practitioners by state/region to find the perfect match near you.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-8">
                 <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-x-6 gap-y-0">
                 {country.states.map((state) => (
                     <li key={state.name} className="border-b">
