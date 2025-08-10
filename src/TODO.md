@@ -28,6 +28,7 @@ This file tracks our progress against the project vision and roadmap.
 
 ### Practitioner Offerings & Monetization
 - [ ] Develop subscription tiers and monetization features.
+    - [ ] Implement practitioner schedule management UI.
 
 ### AI & Personalization
 - [ ] Implement an AI-powered post summary feature.
