@@ -82,6 +82,10 @@ export default function PractitionerProfilePage() {
     };
     return JSON.stringify(structuredData);
   }
+  
+  const singularSpecialty = practitioner.specialty.endsWith('s') 
+    ? practitioner.specialty.slice(0, -1) 
+    : practitioner.specialty;
 
   return (
     <>
@@ -110,7 +114,7 @@ export default function PractitionerProfilePage() {
                   <div className="flex flex-col md:flex-row justify-between items-center gap-4">
                     <div>
                       <h1 className="text-2xl md:text-3xl font-bold font-headline">{practitioner.name}</h1>
-                      <p className="text-md md:text-lg text-primary">{practitioner.specialty}</p>
+                      <p className="text-md md:text-lg text-primary">{singularSpecialty}</p>
                     </div>
                     <Button
                       onClick={() => toggleFollow(practitioner.id)}
