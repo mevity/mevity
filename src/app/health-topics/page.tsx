@@ -23,7 +23,7 @@ const createSlug = (text: string) => {
   return text.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-');
 }
 
-type EnrichedHealthTopicCategory = HealthTopicCategory & {
+interface EnrichedHealthTopicCategory extends HealthTopicCategory {
   id: string;
   topics: (HealthTopic & { slug: string })[];
 };
@@ -162,7 +162,7 @@ export default function HealthTopicsPage() {
                 shortest.arr.unshift(smallestInTallest);
             }
              grid.innerHTML = [c1, c2, c3]
-                .map(col => `<div class="health-topic-col">${col.map(b => b.html).join('')}</div>`)
+                .map(col => `<div class="health-topic-col">${col.blocks.map(b => b.html).join('')}</div>`)
                 .join('');
         } else {
              grid.innerHTML = columns
