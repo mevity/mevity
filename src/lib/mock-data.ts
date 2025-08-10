@@ -1,5 +1,4 @@
 
-
 import type { Message, Conversation } from "@/contexts/MessageContext";
 
 export type UserRole = 'practitioner' | 'member';
@@ -165,10 +164,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FLaura.jpg?alt=media&token=71034207-8fa5-4d3c-8317-4ec09d47f683',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Essential Oils & Aromatherapy',
+    specialty: 'Aromatherapists',
     bio: 'Your source for high-quality essential oils and expert knowledge. We provide courses and workshops for all levels.',
     followers: 48200,
     rating: 4.8,
+    certifications: ['Certified Clinical Aromatherapist (CCA)'],
+    healthTopics: ['Stress & Anxiety', 'Sleep Support', 'Emotional Resilience'],
   },
   {
     id: '3',
@@ -177,10 +178,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FAdam.jpg?alt=media&token=2ff98f9a-c7de-4088-81c9-c9452e4913d4',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Yoga & Flexibility',
+    specialty: 'Yoga Instructors',
     bio: 'Hatha and Vinyasa yoga instructor focused on improving flexibility, strength, and mind-body connection. Join my daily live sessions!',
     followers: 8900,
     rating: 4.9,
+    certifications: ['Registered Yoga Teacher (RYT 500)'],
+    healthTopics: ['Mobility & Flexibility', 'Stress & Anxiety', 'Strength & Conditioning'],
   },
    {
     id: '4',
@@ -189,10 +192,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FJane.jpg?alt=media&token=15afa75b-5f66-406c-84ec-b8d661d06852',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Gut Health',
+    specialty: 'Functional Nutritionists',
     bio: 'Helping you heal your gut and transform your health through personalized nutrition and lifestyle changes.',
     followers: 15000,
     rating: 5.0,
+    certifications: ['Certified Functional Nutrition Counselor (CFNC)'],
+    healthTopics: ['Gut Health', 'Inflammation Reduction', 'Food Allergies & Intolerances'],
   },
   {
     id: '5',
@@ -201,10 +206,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FCharles.jpg?alt=media&token=8dc57599-4db5-4bb4-bed7-08aa124dc08c',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Weight Loss',
+    specialty: 'Weight Loss Coaches',
     bio: 'A holistic approach to weight loss that addresses the root causes and helps you build a healthy relationship with food.',
     followers: 22000,
     rating: 4.9,
+    certifications: ['Certified Health Coach (CHC)'],
+    healthTopics: ['Weight Management', 'Healthy Eating & Meal Planning', 'Behavioral Change'],
   },
     {
     id: '6',
@@ -213,10 +220,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FEmily.jpg?alt=media&token=8cb43075-9ff0-4bd0-ac61-6342c78b3769',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Weight Loss',
+    specialty: 'Weight Loss Coaches',
     bio: 'Certified personal trainer and nutritionist specializing in sustainable weight loss and hormone balance.',
     followers: 31000,
     rating: 4.8,
+    certifications: ['Certified Personal Trainer (CPT)', 'Precision Nutrition Level 1 (PN1)'],
+    healthTopics: ['Weight Management', 'Hormone Balance', 'Strength & Conditioning'],
   },
   {
     id: '7',
@@ -225,10 +234,12 @@ export const users: User[] = [
     avatarUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Platform%2FTina.jpg?alt=media&token=c44e10dc-4991-4721-9c21-62b114299d8f',
     bannerUrl: 'https://placehold.co/600x200.png',
     role: 'practitioner',
-    specialty: 'Metabolic Health',
+    specialty: 'Functional Medicine Practitioners',
     bio: 'Empowering you to take control of your metabolic health for lasting energy and vitality.',
     followers: 18000,
     rating: 4.9,
+    certifications: ['Institute for Functional Medicine Certified Practitioner (IFMCP)'],
+    healthTopics: ['Metabolic Health', 'Thyroid Health', 'Nutrition for Energy'],
   },
   {
     id: '8',
@@ -732,3 +743,6 @@ export const messages: Record<string, Message[]> = {
     
 
 
+
+
+    
