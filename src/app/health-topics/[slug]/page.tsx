@@ -222,7 +222,7 @@ export default function HealthTopicPage() {
                 </Breadcrumb>
             </div>
             {/* Hero Section */}
-            <div className="text-center p-8 bg-muted/30 rounded-lg">
+            <div className="text-center p-8 bg-[#f6faf5] dark:bg-neutral-800/50 rounded-lg">
                 <p className="text-primary font-semibold">{category.category}</p>
                 <h2 className="text-4xl font-bold font-headline mt-2">{topicName}: Guidance, Support & Resources</h2>
                 <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
