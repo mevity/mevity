@@ -41,7 +41,7 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
           </div>
         </div>
       </CardContent>
-      <div className="p-6 pt-0 flex flex-col sm:flex-row items-center gap-2">
+      <div className="p-6 pt-0 flex flex-col sm:flex-row items-center sm:justify-center gap-2">
         <Link href={`/p/${practitioner.username}`} passHref className="w-full sm:w-auto">
           <Button className="w-full">View Profile</Button>
         </Link>
