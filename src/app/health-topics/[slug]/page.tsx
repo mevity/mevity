@@ -194,7 +194,7 @@ export default function HealthTopicPage() {
         </Head>
         <PageContainer>
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-3xl font-bold font-headline">{topicName}: Guidance, Support & Resources</h1>
+                <h1 className="text-3xl font-bold font-headline">{topicName}</h1>
                 <Breadcrumb>
                     <BreadcrumbList>
                         <BreadcrumbItem>
