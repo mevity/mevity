@@ -6,11 +6,10 @@ import { collection, doc, setDoc } from 'firebase/firestore';
 import { db } from '../src/lib/firebase';
 import { allModalities, type Country, healthTopicsData } from '../src/lib/mock-data';
 
-const countries: Omit<Country, 'id'>[] = [
+const countries: Omit<Country, 'id' | 'flagUrl'>[] = [
   {
     name: 'United States',
     code: 'us',
-    flagUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Icons%2Funited-states-flag-icon.svg?alt=media&token=26f2f2fd-2245-4e33-bc1b-1a874c54013b',
     states: [
       { name: 'Alabama', code: 'AL', cities: [{ name: 'Birmingham' }, { name: 'Montgomery' }, { name: 'Huntsville' }, { name: 'Mobile' }, { name: 'Tuscaloosa' }, { name: 'Hoover' }, { name: 'Dothan' }, { name: 'Auburn' }] },
       { name: 'Alaska', code: 'AK', cities: [{ name: 'Anchorage' }, { name: 'Fairbanks' }, { name: 'Juneau' }, { name: 'Wasilla' }, { name: 'Sitka' }, { name: 'Ketchikan' }] },
@@ -67,7 +66,6 @@ const countries: Omit<Country, 'id'>[] = [
   {
     name: 'Canada',
     code: 'ca',
-    flagUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Icons%2Fcanada-flag-icon.svg?alt=media&token=b09b3898-5110-4907-9964-8640c2bb4902',
     states: [
       { name: 'Alberta', code: 'AB', cities: [{ name: 'Calgary' }, { name: 'Edmonton' }, { name: 'Red Deer' }, { name: 'Lethbridge' }, { name: 'St. Albert' }, { name: 'Medicine Hat' }, { name: 'Grande Prairie' }, { name: 'Airdrie' }, { name: 'Banff' }, { name: 'Jasper' }, { name: 'Fort McMurray' }] },
       { name: 'British Columbia', code: 'BC', cities: [{ name: 'Vancouver' }, { name: 'Surrey' }, { name: 'Burnaby' }, { name: 'Richmond' }, { name: 'Abbotsford' }, { name: 'Coquitlam' }, { name: 'Kelowna' }, { name: 'Victoria' }, { name: 'Whistler' }, { name: 'Kamloops' }, { name: 'Nanaimo' }, { name: 'Prince George' }] },
@@ -84,7 +82,6 @@ const countries: Omit<Country, 'id'>[] = [
   {
     name: 'United Kingdom',
     code: 'gb',
-    flagUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Icons%2Funited-kingdom-flag-icon.svg?alt=media&token=d478f3fc-f563-4f22-bd02-d5476bc32606',
     states: [
       { name: 'England', code: 'ENG', cities: [{ name: 'London' }, { name: 'Birmingham' }, { name: 'Manchester' }, { name: 'Liverpool' }, { name: 'Bristol' }, { name: 'Sheffield' }, { name: 'Leeds' }, { name: 'Leicester' }, { name: 'Coventry' }, { name: 'Nottingham' }, { name: 'Newcastle upon Tyne' }, { name: 'Brighton' }, { name: 'Oxford' }, { name: 'Cambridge' }, { name: 'York' }, { name: 'Bath' }, { name: 'Exeter' }, { name: 'Norwich' }, { name: 'Southampton' }, { name: 'Portsmouth' }, { name: 'Reading' }, { name: 'Derby' }, { name: 'Plymouth' }, { name: 'Stoke-on-Trent' }] },
       { name: 'Scotland', code: 'SCT', cities: [{ name: 'Glasgow' }, { name: 'Edinburgh' }, { name: 'Aberdeen' }, { name: 'Dundee' }, { name: 'Paisley' }, { name: 'Inverness' }, { name: 'Stirling' }, { name: 'Perth' }, { name: 'Falkirk' }] },
@@ -95,7 +92,6 @@ const countries: Omit<Country, 'id'>[] = [
   {
     name: 'Australia',
     code: 'au',
-    flagUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Icons%2Faustralia-flag-icon.svg?alt=media&token=be5244c2-f2c1-4b55-ae90-35238e640b64',
     states: [
       { name: 'Australian Capital Territory', code: 'ACT', cities: [{ name: 'Canberra' }, { name: 'Belconnen' }, { name: 'Gungahlin' }, { name: 'Tuggeranong' }] },
       { name: 'New South Wales', code: 'NSW', cities: [{ name: 'Sydney' }, { name: 'Newcastle' }, { name: 'Wollongong' }, { name: 'Central Coast' }, { name: 'Coffs Harbour' }, { name: 'Wagga Wagga' }, { name: 'Tamworth' }, { name: 'Byron Bay' }, { name: 'Port Macquarie' }, { name: 'Orange' }, { name: 'Bathurst' }, { name: 'Dubbo' }] },
@@ -110,7 +106,6 @@ const countries: Omit<Country, 'id'>[] = [
   {
     name: 'New Zealand',
     code: 'nz',
-    flagUrl: 'https://firebasestorage.googleapis.com/v0/b/mevity-connect.firebasestorage.app/o/Icons%2Fnew-zealand-flag-icon.svg?alt=media&token=5ba9e283-9fe3-4142-814d-854d88718bbd',
     states: [
       { name: 'Auckland', code: 'AUK', cities: [{ name: 'Auckland' }, { name: 'Manukau City' }, { name: 'North Shore' }, { name: 'Waitakere' }] },
       { name: 'Bay of Plenty', code: 'BOP', cities: [{ name: 'Tauranga' }, { name: 'Rotorua' }, { name: 'Whakatane' }] },
