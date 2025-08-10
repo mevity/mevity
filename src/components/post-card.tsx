@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -61,7 +62,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const isTruncated = !isExpanded && !compact;
 
   return (
-    <Card className={cn("flex flex-col h-full", compact && "flex flex-col h-full")}>
+    <Card className={cn("flex flex-col", compact && "flex flex-col")}>
       <CardHeader>
         <div className="flex items-center gap-3">
           <AuthorLink>
