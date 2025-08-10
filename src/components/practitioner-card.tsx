@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardTitle, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Star, Plus } from 'lucide-react';
@@ -18,17 +18,17 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
   const { isFollowing, toggleFollow } = useFollow();
 
   return (
-    <Card className="flex flex-col p-5 md:p-6">
-      <CardHeader className="items-center text-center">
+    <Card className="flex flex-col p-5 md:p-6 items-center text-center">
+      <div className="flex flex-col items-center text-center">
         <Avatar className="h-24 w-24 mb-4">
           <AvatarImage src={practitioner.avatarUrl} alt={practitioner.name} />
           <AvatarFallback>{practitioner.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <CardTitle>{practitioner.name}</CardTitle>
         <CardDescription>{practitioner.specialty}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex-grow">
-        <div className="flex justify-center items-center gap-4 mt-4 text-sm">
+      </div>
+      <div className="flex-grow flex items-center justify-center">
+        <div className="flex justify-center items-center gap-4 my-4 text-sm">
           <div className="text-center">
             <p className="font-bold">{practitioner.followers.toLocaleString()}</p>
             <p className="text-muted-foreground">Followers</p>
@@ -40,10 +40,10 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
             <p className="text-muted-foreground">Rating</p>
           </div>
         </div>
-      </CardContent>
-      <div className="p-6 pt-0 flex flex-col sm:flex-row items-center sm:justify-center gap-2">
+      </div>
+      <div className="flex flex-col sm:flex-row items-center sm:justify-center gap-2 w-full">
         <Link href={`/p/${practitioner.username}`} passHref className="w-full sm:w-auto">
-          <Button className="w-full">View Profile</Button>
+          <Button className="w-full sm:w-auto">View Profile</Button>
         </Link>
         <Button
           variant={isFollowing(practitioner.id) ? 'outline' : 'default'}
@@ -60,14 +60,14 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
 
 PractitionerCard.Skeleton = function PractitionerCardSkeleton() {
   return (
-    <Card className="flex flex-col p-4">
-      <CardHeader className="items-center text-center">
+    <Card className="flex flex-col p-5 md:p-6 items-center">
+      <div className="flex flex-col items-center text-center">
         <Skeleton className="h-24 w-24 rounded-full mb-4" />
         <Skeleton className="h-6 w-3/4" />
         <Skeleton className="h-4 w-1/2 mt-1" />
-      </CardHeader>
-      <CardContent className="flex-grow">
-        <div className="flex justify-center items-center gap-4 mt-4">
+      </div>
+      <div className="flex-grow flex items-center justify-center">
+        <div className="flex justify-center items-center gap-4 my-4">
           <div className="text-center space-y-1">
             <Skeleton className="h-5 w-12" />
             <Skeleton className="h-4 w-16" />
@@ -77,10 +77,10 @@ PractitionerCard.Skeleton = function PractitionerCardSkeleton() {
             <Skeleton className="h-4 w-12" />
           </div>
         </div>
-      </CardContent>
-      <div className="p-6 pt-0 flex items-center gap-2">
-        <Skeleton className="h-10 w-full" />
-        <Skeleton className="h-10 w-24" />
+      </div>
+      <div className="flex flex-col sm:flex-row items-center sm:justify-center gap-2 w-full">
+        <Skeleton className="h-10 w-full sm:w-28" />
+        <Skeleton className="h-10 w-full sm:w-28" />
       </div>
     </Card>
   );
