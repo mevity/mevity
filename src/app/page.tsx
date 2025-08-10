@@ -33,7 +33,7 @@ function LandingHeader() {
                     </div>
                     <nav className="hidden md:flex items-center gap-2 text-base">
                         <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
-                        <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
+                        <Link href="/health-topics" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Health Topics</Link>
                         <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
                     </nav>
                     <div className="flex items-center gap-2">
@@ -73,7 +73,7 @@ function LandingHeader() {
                                 </SheetHeader>
                                 <nav className="flex flex-col gap-4 text-lg mt-8">
                                     <Link href="/us/find" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Find Practitioners</Link>
-                                    <Link href="/groups" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Explore Groups</Link>
+                                    <Link href="/health-topics" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Health Topics</Link>
                                     <Link href="#" className="px-3 py-2 rounded-md text-foreground/80 hover:text-foreground transition-colors font-semibold">Wellness Hub</Link>
                                      <DropdownMenu>
                                         <DropdownMenuTrigger asChild>
