@@ -28,7 +28,7 @@ export default function AddToFeedSidebar() {
             </Avatar>
             <div className="flex-1">
               <Link href={`/p/${p.username}`} className="font-semibold hover:underline">{p.name}</Link>
-              <p className="text-sm text-muted-foreground">{p.specialty}</p>
+              <p className="text-sm text-muted-foreground">{p.singularSpecialty}</p>
               <Button
                 variant="outline"
                 size="sm"

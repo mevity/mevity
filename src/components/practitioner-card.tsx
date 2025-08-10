@@ -25,7 +25,7 @@ export default function PractitionerCard({ practitioner }: PractitionerCardProps
           <AvatarFallback>{practitioner.name.charAt(0)}</AvatarFallback>
         </Avatar>
         <CardTitle>{practitioner.name}</CardTitle>
-        <CardDescription>{practitioner.specialty}</CardDescription>
+        <CardDescription>{practitioner.singularSpecialty}</CardDescription>
       </div>
       <div className="flex-grow flex items-center justify-center">
         <div className="flex justify-center items-center gap-4 my-4 text-sm">
