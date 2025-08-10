@@ -9,7 +9,7 @@ type PageContainerProps = {
 
 export default function PageContainer({ children, className }: PageContainerProps) {
   return (
-    <div className={cn("container mx-auto p-5 md:p-8 lg:p-10 pt-16", className)}>
+    <div className={cn("container mx-auto pt-5 px-5 pb-5 md:pt-8 md:px-8 md:pb-8 lg:pt-10 lg:px-10 lg:pb-10", className)}>
       {children}
     </div>
   );
